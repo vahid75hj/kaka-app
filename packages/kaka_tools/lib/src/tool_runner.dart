@@ -21,8 +21,18 @@ class ToolRunner {
     this.currentMonth,
     this.recurring,
     this.addMonths = gregorianAddMonths,
+    this.portfolio,
+    this.rates,
+    this.baseCurrency = Currency.irr,
     DateTime Function()? clock,
   }) : _now = clock ?? DateTime.now;
+
+  /// Optional: without it the portfolio tools report no holdings.
+  final PortfolioRepository? portfolio;
+
+  /// Optional: exchange rates for converting to [baseCurrency].
+  final ExchangeRateRepository? rates;
+  final Currency baseCurrency;
 
   /// Optional: without it `list_recurring` returns an empty list.
   final RecurringRepository? recurring;
@@ -52,6 +62,9 @@ class ToolRunner {
         'summarize_spending' => await _summarize(args),
         'list_budgets' => await _listBudgets(args),
         'list_recurring' => await _listRecurring(),
+        'list_holdings' => await _listHoldings(args),
+        'portfolio_summary' => await _portfolioSummary(),
+        'get_price' => await _getPrice(args),
         'add_transaction' => await _addDraft(args),
         _ => _error('unknown_tool', name),
       };
@@ -120,6 +133,126 @@ class ToolRunner {
       if (out.length >= limit) break;
     }
     return {'transactions': out};
+  }
+
+  Future<
+    ({
+      List<HoldingView> views,
+      CurrencyConverter fx,
+      Map<String, String> platforms,
+      List<Instrument> instruments,
+      List<PriceQuote> prices,
+    })
+  >
+  _portfolioState() async {
+    final repo = portfolio;
+    final fx = CurrencyConverter(baseCurrency, await rates?.getAll() ?? const []);
+    if (repo == null) {
+      return (
+        views: <HoldingView>[],
+        fx: fx,
+        platforms: <String, String>{},
+        instruments: <Instrument>[],
+        prices: <PriceQuote>[],
+      );
+    }
+    final instruments = await repo.instruments();
+    final prices = await repo.watchPrices().first;
+    final r = CostBasis.compute(instruments, await repo.events());
+    final platforms = {for (final p in await repo.watchPlatforms().first) p.id: p.name};
+    return (
+      views: PortfolioValuation.views(r, prices, now: _now()),
+      fx: fx,
+      platforms: platforms,
+      instruments: instruments,
+      prices: prices,
+    );
+  }
+
+  Map<String, Object?> _quote(PriceQuote? q, Instrument i) => q == null
+      ? {'price': null, 'reason': 'no_price'}
+      : {
+          'price': money(q.price),
+          'per_unit': i.unitEn,
+          'as_of': q.asOf.toIso8601String().substring(0, 10),
+          'source': q.source,
+          'stale': _now().difference(q.asOf) > staleAfterFor(i.assetClass),
+        };
+
+  Future<Map<String, Object?>> _listHoldings(Map<String, Object?> args) async {
+    final s = await _portfolioState();
+    final q = (args['query'] as String?)?.toLowerCase().trim();
+    return {
+      'base_currency': baseCurrency.code,
+      'holdings': [
+        for (final v in s.views)
+          if (q == null ||
+              q.isEmpty ||
+              v.instrument.nameEn.toLowerCase().contains(q) ||
+              v.instrument.nameFa.contains(q) ||
+              v.instrument.symbol.toLowerCase() == q)
+            {
+              'instrument_id': v.instrument.id,
+              'name': v.instrument.nameEn.isEmpty ? v.instrument.nameFa : v.instrument.nameEn,
+              if (v.instrument.nameFa.isNotEmpty) 'name_fa': v.instrument.nameFa,
+              'symbol': v.instrument.symbol,
+              'class': v.instrument.assetClass.name,
+              'platform': v.state.platformId == null ? null : s.platforms[v.state.platformId],
+              'quantity': Qty.format(v.state.qty, v.instrument.qtyScale),
+              'unit': v.instrument.unitEn,
+              'cost': money(v.cost),
+              'cost_unknown': v.state.costUnknown,
+              if (v.averageCost != null) 'average_cost': money(v.averageCost!),
+              ..._quote(v.price, v.instrument),
+              if (v.marketValue != null) 'market_value': money(v.marketValue!),
+              if (v.unrealized(s.fx) != null) 'unrealized_base': money(v.unrealized(s.fx)!),
+              'realized': money(v.realized),
+              'income': money(v.income),
+            },
+      ],
+    };
+  }
+
+  Future<Map<String, Object?>> _portfolioSummary() async {
+    final s = await _portfolioState();
+    final balances = await ledger.watchBalances().first;
+    final nw = NetWorth.of(balances, [for (final v in s.views) v.bestValue], s.fx);
+    final (holdingsTotal, holdingsUnconverted) = PortfolioValuation.total(s.views, s.fx);
+    var unrealized = 0;
+    for (final v in s.views) {
+      unrealized += v.unrealized(s.fx)?.minor ?? 0;
+    }
+    final accountsOnly = NetWorth.of(balances, const [], s.fx);
+    return {
+      'base_currency': baseCurrency.code,
+      'net_worth': money(nw.total),
+      'accounts_total': money(accountsOnly.total),
+      'holdings_value': money(holdingsTotal),
+      'unrealized_gain': money(Money(unrealized, baseCurrency)),
+      'holdings_count': s.views.length,
+      'missing_prices': s.views.where((v) => v.price == null).length,
+      'stale_prices': s.views.where((v) => v.isStale).length,
+      'not_converted': [
+        for (final m in {...nw.unconverted, ...holdingsUnconverted}) money(m),
+      ],
+      'note':
+          'Holdings without a price are counted at cost. Values are approximate; prices come only from the user\'s stored quotes.',
+    };
+  }
+
+  Future<Map<String, Object?>> _getPrice(Map<String, Object?> args) async {
+    final want = (args['instrument'] as String? ?? '').trim();
+    if (want.isEmpty) throw const FormatException('instrument required');
+    final s = await _portfolioState();
+    final w = want.toLowerCase();
+    final i =
+        s.instruments.where((i) => i.symbol.toLowerCase() == w || i.id == want).firstOrNull ??
+        s.instruments
+            .where((i) => i.nameEn.toLowerCase().contains(w) || (i.nameFa.isNotEmpty && i.nameFa.contains(want)))
+            .firstOrNull;
+    if (i == null) return _error('not_found', want);
+    final q = PortfolioValuation.latestPrices(s.prices)[i.id];
+    return {'instrument_id': i.id, 'name': i.nameEn.isEmpty ? i.nameFa : i.nameEn, 'symbol': i.symbol, ..._quote(q, i)};
   }
 
   Future<Map<String, Object?>> _listRecurring() async {

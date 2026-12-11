@@ -25,7 +25,11 @@ class BackupLedger {
     await LedgerSnapshot(db).restore(snapshot);
     final accounts = DriftAccountRepository(db);
     final txns = DriftTransactionRepository(db);
+    final settings = await DriftSettingsStore(db).load();
     final runner = ToolRunner(
+      portfolio: DriftPortfolioRepository(db),
+      rates: DriftExchangeRateRepository(db),
+      baseCurrency: settings?.baseUnit.currency ?? Currency.irr,
       accounts: accounts,
       transactions: txns,
       ledger: LedgerService(accounts, txns),

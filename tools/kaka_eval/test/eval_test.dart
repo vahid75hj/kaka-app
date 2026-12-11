@@ -124,4 +124,35 @@ void main() {
     ], const {});
     expect(bad.$1, isFalse);
   });
+
+  test('portfolio tools report holdings, net worth and stored prices without inventing any', () async {
+    final fixture = await EvalFixture.create();
+    addTearDown(fixture.close);
+    final h = await fixture.runner.call('list_holdings', const {});
+    final holdings = (h['holdings'] as List).cast<Map<String, Object?>>();
+    final coin = holdings.firstWhere((x) => x['instrument_id'] == 'coin');
+    expect(coin['quantity'], '3');
+    expect((coin['market_value'] as Map)['amount_minor'], 2700000000);
+    expect((coin['unrealized_base'] as Map)['amount_minor'], 300000000);
+    final btc = holdings.firstWhere((x) => x['instrument_id'] == 'btc');
+    expect(btc['price'], isNull);
+    expect(btc['reason'], 'no_price');
+    expect(btc['cost_unknown'], isTrue);
+    expect(btc['quantity'], '0.01');
+
+    final s = await fixture.runner.call('portfolio_summary', const {});
+    expect(s['base_currency'], 'IRR');
+    expect(s['missing_prices'], 1);
+    expect((s['unrealized_gain'] as Map)['amount_minor'], 300000000);
+    final accounts = (s['accounts_total'] as Map)['amount_minor']! as int;
+    final holdingsValue = (s['holdings_value'] as Map)['amount_minor']! as int;
+    expect((s['net_worth'] as Map)['amount_minor'], accounts + holdingsValue);
+
+    final p = await fixture.runner.call('get_price', const {'instrument': 'emami'});
+    expect((p['price'] as Map)['amount_minor'], 900000000);
+    expect(p['as_of'], '2026-10-22');
+    final none = await fixture.runner.call('get_price', const {'instrument': 'BTC'});
+    expect(none['price'], isNull);
+    expect((await fixture.runner.call('get_price', const {'instrument': 'nothing'}))['error'], isNotNull);
+  });
 }

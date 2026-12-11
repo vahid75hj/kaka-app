@@ -538,7 +538,7 @@ price_quotes(id, instrument_id, currency_or_instrument, price_minor, price_scale
 | کار | اندازه | شرح |
 |---|---|---|
 | P4.1 | M | income، split، gift، reinvest، receivable، و پروفایل کارمزد Platform. ✅ سود نقدی، سود به شکل واحد/بازسرمایه‌گذاری (income با مقدار، ارزش = cost)، split و هدیه‌ی دریافتی/داده‌شده از v0.6.0 هست و با تست دفترکل پوشش دارد. ✅ طلب و بدهی اشخاص (schema v9: `accounts.role` = receivable/payable؛ حساب دارایی/بدهی عادی، ثبت، تسویه‌ی جزئی، باطل از تاریخچه، داخل ارزش خالص). ✅ پروفایل کارمزد Platform (schema v10: `buy_fee_ppm`/`sell_fee_ppm`، درصد کارمزد خرید و کارمزد+مالیات فروش؛ فقط فرم را از پیش پر می‌کند و با ویرایش کاربر کنار می‌رود). |
-| P4.2 | M | ابزارهای AI و MCP و ۲۵ مورد eval |
+| P4.2 | M | ابزارهای AI و MCP و ۲۵ مورد eval. ✅ ابزارهای خواندنی `list_holdings`، `portfolio_summary`، `get_price` (قیمت فقط از جدول؛ بدون قیمت = null) در اپ و `kaka-mcp`، با ۶ مورد eval و تست fixture. ⏳ `draft_trade`، `record_price` و بقیه‌ی موردهای eval مانده. |
 | P4.3 | S | Sheets و گزارش ماهانه |
 
 ### فاز ۵، نسخه‌ی v0.10.0 (اختیاری): واردکردن و تحلیل (M)

@@ -73,6 +73,9 @@ final toolRunnerProvider = Provider<ToolRunner>((ref) {
     ledger: ref.watch(ledgerProvider),
     budgets: ref.watch(budgetRepositoryProvider),
     recurring: ref.watch(recurringRepositoryProvider),
+    portfolio: ref.watch(portfolioRepositoryProvider),
+    rates: ref.watch(exchangeRateRepositoryProvider),
+    baseCurrency: ref.watch(settingsProvider.select((s) => s.baseUnit.currency)),
     addMonths: monthAdderFor(ref.watch(settingsProvider).calendar),
     currentMonth: (now) {
       final f = ref.read(formatProvider);

@@ -81,8 +81,45 @@ class EvalFixture {
       ),
     );
 
+    // Portfolio: 3 Emami coins with a price, 0.01 BTC with unknown cost and no price.
+    final portfolioRepo = DriftPortfolioRepository(db);
+    final rates = DriftExchangeRateRepository(db);
+    final portfolio = PortfolioService(portfolioRepo, ledger, accounts, clock: () => evalToday);
+    await portfolio.saveInstrument(
+      InstrumentCatalog.entries.firstWhere((e) => e.id == 'coin_emami').toInstrument('coin').copyWith(symbol: 'EMAMI'),
+    );
+    await portfolio.saveInstrument(InstrumentCatalog.entries.firstWhere((e) => e.id == 'btc').toInstrument('btc'));
+    await portfolio.record(
+      instrumentId: 'coin',
+      kind: EventKind.buy,
+      currency: Currency.irr,
+      qty: 3,
+      gross: 2400000000,
+      at: DateTime(2026, 10, 3),
+    );
+    await portfolio.record(
+      instrumentId: 'btc',
+      kind: EventKind.opening,
+      currency: Currency.usd,
+      qty: 1000000,
+      costMode: CostMode.unknown,
+      at: DateTime(2026, 10, 3),
+    );
+    await portfolio.setPrice('coin', const Money(900000000, Currency.irr), DateTime(2026, 10, 22));
+    await rates.upsert(
+      ExchangeRate(
+        id: 'usd',
+        currency: Currency.usd,
+        base: Currency.irr,
+        date: DateTime(2026, 10, 22),
+        rate: Decimal.parse('1050000'),
+      ),
+    );
+
     late final EvalFixture fixture;
     final runner = ToolRunner(
+      portfolio: portfolioRepo,
+      rates: rates,
       accounts: accounts,
       transactions: txns,
       ledger: ledger,

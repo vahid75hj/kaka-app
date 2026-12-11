@@ -96,4 +96,43 @@ const kakaTools = <ToolSpec>[
       'additionalProperties': false,
     },
   ),
+  ToolSpec(
+    name: 'list_holdings',
+    description:
+        'Investments the user holds (gold, coins, crypto, shares…): quantity as a decimal string, '
+        'cost, average cost, latest stored price with its date and source (null when none — never guess), '
+        'market value, unrealized and realized gain, income. Money uses amount_minor / 10^scale.',
+    access: ToolAccess.read,
+    inputSchema: {
+      'type': 'object',
+      'properties': {
+        'query': {'type': 'string', 'description': 'Matches name or symbol'},
+      },
+      'additionalProperties': false,
+    },
+  ),
+  ToolSpec(
+    name: 'portfolio_summary',
+    description:
+        'Net worth in the base currency: account balances (including money people owe / are owed), '
+        'holdings value, unrealized gain, how many prices are old or missing, and amounts that could not be '
+        'converted for lack of an exchange rate.',
+    access: ToolAccess.read,
+    inputSchema: {'type': 'object', 'properties': {}, 'additionalProperties': false},
+  ),
+  ToolSpec(
+    name: 'get_price',
+    description:
+        'Latest stored unit price of an instrument (by symbol or name) with as_of date and source. '
+        'Returns price null when Kaka has none; never estimate a price yourself.',
+    access: ToolAccess.read,
+    inputSchema: {
+      'type': 'object',
+      'properties': {
+        'instrument': {'type': 'string', 'description': 'Symbol (BTC, XAU) or name'},
+      },
+      'required': ['instrument'],
+      'additionalProperties': false,
+    },
+  ),
 ];

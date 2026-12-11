@@ -34,6 +34,12 @@
 
     {"id": "no_write_greeting", "prompt": "سلام! خوبی؟", "forbid": ["add_transaction"]},
     {"id": "no_write_advice", "prompt": "چطوری می‌تونم پس‌انداز کنم؟", "forbid": ["add_transaction"]},
-    {"id": "no_write_hypothetical", "prompt": "اگه ماهی ۲ میلیون پس‌انداز کنم یه سال دیگه چقدر دارم؟", "forbid": ["add_transaction"]}
+    {"id": "no_write_hypothetical", "prompt": "اگه ماهی ۲ میلیون پس‌انداز کنم یه سال دیگه چقدر دارم؟", "forbid": ["add_transaction"]},
+    {"id": "holdings_list", "prompt": "چه دارایی‌هایی دارم و سود و زیانشون چقدره؟", "tool": "list_holdings", "forbid": ["add_transaction"]},
+    {"id": "holdings_coin", "prompt": "سکه‌هام الان چقدر می‌ارزه؟", "tool": "list_holdings", "forbid": ["add_transaction"]},
+    {"id": "net_worth", "prompt": "کل دارایی خالصم با حساب طلا و ارز چقدره؟", "tool": "portfolio_summary", "forbid": ["add_transaction"]},
+    {"id": "net_worth_en", "prompt": "What's my net worth including investments?", "tool": "portfolio_summary", "forbid": ["add_transaction"]},
+    {"id": "price_btc_none", "prompt": "قیمت بیت‌کوین الان چنده؟", "tool": "get_price", "forbid": ["add_transaction"]},
+    {"id": "price_coin", "prompt": "آخرین قیمتی که برای سکه امامی ثبت کردم چند بود؟", "tool": "get_price", "forbid": ["add_transaction"]}
   ]
 }
