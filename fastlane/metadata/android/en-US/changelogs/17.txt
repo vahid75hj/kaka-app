@@ -1,0 +1,1 @@
+Price formulas, custom price sources, People (who owes whom), platform fee profiles, opt-in catalog updates, AI portfolio tools that only draft for your confirmation, annualized return (XIRR), monthly portfolio report + CSV, and trade CSV import with undo. Upgrading keeps all data.
