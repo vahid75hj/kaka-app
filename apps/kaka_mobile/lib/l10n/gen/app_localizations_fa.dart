@@ -1691,4 +1691,38 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get platformFeeInvalid => 'کارمزد باید درصدی بین ۰ تا ۱۰۰ باشد (حداکثر ۴ رقم اعشار)';
+
+  @override
+  String get catalogUpdates => 'به‌روزرسانی فهرست منابع از گیت‌هاب';
+
+  @override
+  String get catalogUpdatesHint =>
+      'پیش‌فرض خاموش. فقط وقتی «بررسی» را بزنی فهرست مشترک دانلود می‌شود (هیچ اطلاعاتی از تو فرستاده نمی‌شود). منبع‌های تازه خاموش می‌مانند و منبع‌های خودت هرگز تغییر نمی‌کنند.';
+
+  @override
+  String catalogVersion(String v) {
+    return 'نسخهٔ فهرست: $v';
+  }
+
+  @override
+  String get catalogCheck => 'بررسی به‌روزرسانی';
+
+  @override
+  String get catalogReset => 'برگشت به فهرست داخلی';
+
+  @override
+  String catalogUpToDate(String v) {
+    return 'به‌روز است ($v)';
+  }
+
+  @override
+  String catalogUpdated(String v, int n) {
+    return 'به نسخهٔ $v به‌روز شد ($n منبع)';
+  }
+
+  @override
+  String get catalogInvalid => 'فهرست دانلودشده نامعتبر بود و کنار گذاشته شد';
+
+  @override
+  String get catalogCheckFailed => 'بررسی نشد';
 }

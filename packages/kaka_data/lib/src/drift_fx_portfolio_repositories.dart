@@ -350,3 +350,25 @@ class DriftPriceFormulaStore {
   Future<void> delete(String instrumentId) =>
       (_db.delete(_db.priceFormulas)..where((r) => r.instrumentId.equals(instrumentId))).go();
 }
+
+/// Opt-in downloaded price-source catalog (settings rows; no schema change).
+class DriftPriceCatalogStore {
+  DriftPriceCatalogStore(this._db);
+  final KakaDatabase _db;
+  static const _optIn = 'price_catalog_updates';
+  static const _remote = 'price_catalog_remote';
+
+  Stream<String?> _watch(String key) =>
+      (_db.select(_db.settings)..where((s) => s.key.equals(key))).watch().map((r) => r.isEmpty ? null : r.first.value);
+
+  Stream<bool> watchOptIn() => _watch(_optIn).map((v) => v == 'true');
+  Stream<String?> watchRemote() => _watch(_remote);
+
+  Future<void> setOptIn(bool on) =>
+      _db.into(_db.settings).insertOnConflictUpdate(SettingRow(key: _optIn, value: on ? 'true' : 'false'));
+
+  Future<void> saveRemote(String json) =>
+      _db.into(_db.settings).insertOnConflictUpdate(SettingRow(key: _remote, value: json));
+
+  Future<void> clearRemote() => (_db.delete(_db.settings)..where((s) => s.key.equals(_remote))).go();
+}

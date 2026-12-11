@@ -236,11 +236,34 @@ final userPriceSourcesProvider = StreamProvider<List<PriceSource>>((ref) {
   });
 });
 
-final priceCatalogProvider = FutureProvider<PriceCatalog>((ref) async {
+final priceCatalogStoreProvider = Provider<DriftPriceCatalogStore>(
+  (ref) => DriftPriceCatalogStore(ref.watch(databaseProvider)),
+);
+final priceCatalogOptInProvider = StreamProvider<bool>((ref) => ref.watch(priceCatalogStoreProvider).watchOptIn());
+final priceCatalogRemoteProvider = StreamProvider<String?>((ref) => ref.watch(priceCatalogStoreProvider).watchRemote());
+
+/// The bundled catalog, without user sources or downloads.
+final bundledPriceCatalogProvider = FutureProvider<PriceCatalog>((ref) async {
   final json = await rootBundle.loadString('packages/kaka_prices/assets/price_sources.v1.json');
-  final bundled = PriceCatalog.parseStrict(json, builtin: true);
+  return PriceCatalog.parseStrict(json, builtin: true);
+});
+
+final priceCatalogProvider = FutureProvider<PriceCatalog>((ref) async {
+  var base = await ref.watch(bundledPriceCatalogProvider.future);
+  // A downloaded list (opt-in) replaces the bundled one only when it is valid and newer.
+  final remote = ref.watch(priceCatalogOptInProvider).value == true
+      ? ref.watch(priceCatalogRemoteProvider).value
+      : null;
+  if (remote != null) {
+    try {
+      final r = PriceCatalogUpdater.accept(base, remote);
+      if (!r.upToDate) base = r.catalog;
+    } on FormatException {
+      // keep the bundled list
+    }
+  }
   final user = ref.watch(userPriceSourcesProvider).value ?? const <PriceSource>[];
-  return bundled.mergeUser(user);
+  return base.mergeUser(user);
 });
 
 // ---- composite price formulas (v8) ----

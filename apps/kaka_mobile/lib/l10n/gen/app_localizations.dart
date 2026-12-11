@@ -3211,6 +3211,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Fee must be a percent between 0 and 100 (up to 4 decimals)'**
   String get platformFeeInvalid;
+
+  /// No description provided for @catalogUpdates.
+  ///
+  /// In en, this message translates to:
+  /// **'Update the source list from GitHub'**
+  String get catalogUpdates;
+
+  /// No description provided for @catalogUpdatesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Off by default. Only when you tap Check: downloads the shared list (no data about you is sent). New sources stay off; your own sources are never changed.'**
+  String get catalogUpdatesHint;
+
+  /// No description provided for @catalogVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'List version: {v}'**
+  String catalogVersion(String v);
+
+  /// No description provided for @catalogCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Check for updates'**
+  String get catalogCheck;
+
+  /// No description provided for @catalogReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the built-in list'**
+  String get catalogReset;
+
+  /// No description provided for @catalogUpToDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Already up to date ({v})'**
+  String catalogUpToDate(String v);
+
+  /// No description provided for @catalogUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated to {v} ({n} sources)'**
+  String catalogUpdated(String v, int n);
+
+  /// No description provided for @catalogInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'The downloaded list was invalid and was ignored'**
+  String get catalogInvalid;
+
+  /// No description provided for @catalogCheckFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not check'**
+  String get catalogCheckFailed;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

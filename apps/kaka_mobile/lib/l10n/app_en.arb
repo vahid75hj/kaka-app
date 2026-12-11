@@ -775,5 +775,38 @@
   "platformBuyFee": "Default buy fee (optional)",
   "platformSellFee": "Default sell fee + tax (optional)",
   "platformFeeHint": "Percent of the trade total, e.g. 0.25. Only pre-fills the fee in buy/sell forms.",
-  "platformFeeInvalid": "Fee must be a percent between 0 and 100 (up to 4 decimals)"
+  "platformFeeInvalid": "Fee must be a percent between 0 and 100 (up to 4 decimals)",
+  "catalogUpdates": "Update the source list from GitHub",
+  "catalogUpdatesHint": "Off by default. Only when you tap Check: downloads the shared list (no data about you is sent). New sources stay off; your own sources are never changed.",
+  "catalogVersion": "List version: {v}",
+  "@catalogVersion": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "catalogCheck": "Check for updates",
+  "catalogReset": "Use the built-in list",
+  "catalogUpToDate": "Already up to date ({v})",
+  "@catalogUpToDate": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "catalogUpdated": "Updated to {v} ({n} sources)",
+  "@catalogUpdated": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "catalogInvalid": "The downloaded list was invalid and was ignored",
+  "catalogCheckFailed": "Could not check"
 }

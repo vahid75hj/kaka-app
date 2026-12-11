@@ -3,6 +3,7 @@
 library;
 
 export 'src/catalog.dart';
+export 'src/catalog_update.dart';
 export 'src/extract.dart';
 export 'src/fetch.dart';
 export 'src/formula.dart';

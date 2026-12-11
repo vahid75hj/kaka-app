@@ -87,6 +87,12 @@ Parsers are **data only** — never executable code. Unknown `kind` values are s
 
 Only the symbol (and URL template) is requested. Holdings, identity, and amounts are never sent.
 
+## به‌روزرسانی فهرست از گیت‌هاب / Updating the list from GitHub (opt-in)
+
+منابع قیمت → «به‌روزرسانی فهرست منابع از گیت‌هاب» (پیش‌فرض خاموش) → «بررسی به‌روزرسانی». فقط با زدن تو یک GET ساده به فایل همین ریپو زده می‌شود.
+
+Off by default. When on, **Check for updates** does one plain GET (no parameters) of `packages/kaka_prices/assets/price_sources.v1.json` on `main`. The download must pass the same strict validation as the bundled list, must have a newer `catalog_version`, and must keep every source off by default; otherwise it is ignored. Your own (imported/edited) sources always win over downloaded ones with the same id. «Use the built-in list» drops the download. Stored in settings rows (no schema change).
+
 ## منابع پیش‌فرض بسته‌شده / Bundled defaults (all off)
 
 See `packages/kaka_prices/assets/price_sources.v1.json`. Verified where possible from the build host (2026-11-05): CoinGecko, Kraken, Frankfurter, Coinbase XAU. Nobitex and tgju ship as optional community templates (Iran-reachable / HTML); enable at your own choice.

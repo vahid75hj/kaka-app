@@ -1698,4 +1698,38 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get platformFeeInvalid => 'Fee must be a percent between 0 and 100 (up to 4 decimals)';
+
+  @override
+  String get catalogUpdates => 'Update the source list from GitHub';
+
+  @override
+  String get catalogUpdatesHint =>
+      'Off by default. Only when you tap Check: downloads the shared list (no data about you is sent). New sources stay off; your own sources are never changed.';
+
+  @override
+  String catalogVersion(String v) {
+    return 'List version: $v';
+  }
+
+  @override
+  String get catalogCheck => 'Check for updates';
+
+  @override
+  String get catalogReset => 'Use the built-in list';
+
+  @override
+  String catalogUpToDate(String v) {
+    return 'Already up to date ($v)';
+  }
+
+  @override
+  String catalogUpdated(String v, int n) {
+    return 'Updated to $v ($n sources)';
+  }
+
+  @override
+  String get catalogInvalid => 'The downloaded list was invalid and was ignored';
+
+  @override
+  String get catalogCheckFailed => 'Could not check';
 }

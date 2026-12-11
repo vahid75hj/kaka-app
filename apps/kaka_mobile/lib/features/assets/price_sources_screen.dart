@@ -103,6 +103,7 @@ class _PriceSourcesScreenState extends ConsumerState<PriceSourcesScreen> {
             padding: const EdgeInsets.symmetric(vertical: 8),
             child: Text(l.priceSourcesHint, style: TextStyle(color: c.textMuted)),
           ),
+          _CatalogUpdateCard(catalog: catalog),
           if (catalog == null)
             const Center(
               child: Padding(padding: EdgeInsets.all(24), child: CircularProgressIndicator()),
@@ -278,5 +279,98 @@ class _BindInstrumentsScreenState extends ConsumerState<_BindInstrumentsScreen> 
           symbol: sym,
           priority: existing?.priority ?? 100,
         );
+  }
+}
+
+/// Opt-in, manual update of the shared source list from the project's GitHub.
+class _CatalogUpdateCard extends ConsumerStatefulWidget {
+  const _CatalogUpdateCard({required this.catalog});
+  final PriceCatalog? catalog;
+
+  @override
+  ConsumerState<_CatalogUpdateCard> createState() => _CatalogUpdateCardState();
+}
+
+class _CatalogUpdateCardState extends ConsumerState<_CatalogUpdateCard> {
+  var _busy = false;
+  String? _status;
+
+  Future<void> _check() async {
+    final l = context.l10n;
+    final current = widget.catalog;
+    if (current == null) return;
+    setState(() {
+      _busy = true;
+      _status = null;
+    });
+    final updater = PriceCatalogUpdater();
+    try {
+      final r = await updater.check(current);
+      if (r.upToDate) {
+        _status = l.catalogUpToDate(current.catalogVersion);
+      } else {
+        await ref.read(priceCatalogStoreProvider).saveRemote(r.json!);
+        _status = l.catalogUpdated(r.catalog.catalogVersion, r.catalog.sources.length);
+      }
+    } on FormatException {
+      _status = l.catalogInvalid;
+    } on Object catch (e) {
+      _status = '${l.catalogCheckFailed}: $e';
+    } finally {
+      updater.close();
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final c = KakaColors.of(context);
+    final on = ref.watch(priceCatalogOptInProvider).value ?? false;
+    final hasRemote = ref.watch(priceCatalogRemoteProvider).value != null;
+    return Card(
+      margin: const EdgeInsets.only(bottom: 12),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(12, 4, 12, 8),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            SwitchListTile(
+              contentPadding: EdgeInsets.zero,
+              title: Text(l.catalogUpdates),
+              subtitle: Text(l.catalogUpdatesHint, style: TextStyle(color: c.textMuted, fontSize: 12)),
+              value: on,
+              onChanged: (v) => ref.read(priceCatalogStoreProvider).setOptIn(v),
+            ),
+            if (widget.catalog != null)
+              Text(
+                l.catalogVersion(widget.catalog!.catalogVersion),
+                style: TextStyle(color: c.textMuted, fontSize: 12),
+              ),
+            Wrap(
+              spacing: 8,
+              children: [
+                OutlinedButton.icon(
+                  onPressed: on && !_busy ? _check : null,
+                  icon: _busy
+                      ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2))
+                      : const Icon(Icons.sync, size: 18),
+                  label: Text(l.catalogCheck),
+                ),
+                if (hasRemote)
+                  TextButton(
+                    onPressed: () async {
+                      await ref.read(priceCatalogStoreProvider).clearRemote();
+                      setState(() => _status = null);
+                    },
+                    child: Text(l.catalogReset),
+                  ),
+              ],
+            ),
+            if (_status != null) Text(_status!, style: TextStyle(color: c.textMuted)),
+          ],
+        ),
+      ),
+    );
   }
 }
