@@ -544,5 +544,15 @@
   "draftReviewTrade": "بررسی معامله",
   "draftSavePrice": "ثبت قیمت",
   "draftPriceSaved": "قیمت ثبت شد",
-  "draftAssetMissing": "این دارایی دیگر وجود ندارد"
+  "draftAssetMissing": "این دارایی دیگر وجود ندارد",
+  "annualReturn": "بازده سالانه (XIRR)",
+  "annualReturnUnknown": "داده کافی نیست",
+  "annualReturnSkipped": "{count} دارایی حساب نشد (بدون قیمت یا بهای نامعلوم)",
+  "@annualReturnSkipped": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  }
 }

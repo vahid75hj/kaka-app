@@ -813,5 +813,15 @@
   "draftReviewTrade": "Review trade",
   "draftSavePrice": "Save price",
   "draftPriceSaved": "Price saved",
-  "draftAssetMissing": "This asset no longer exists"
+  "draftAssetMissing": "This asset no longer exists",
+  "annualReturn": "Annualized return (XIRR)",
+  "annualReturnUnknown": "Not enough data",
+  "annualReturnSkipped": "{count} assets left out (no price or unknown cost)",
+  "@annualReturnSkipped": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  }
 }

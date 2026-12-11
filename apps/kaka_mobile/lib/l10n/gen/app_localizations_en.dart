@@ -1747,4 +1747,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get draftAssetMissing => 'This asset no longer exists';
+
+  @override
+  String get annualReturn => 'Annualized return (XIRR)';
+
+  @override
+  String get annualReturnUnknown => 'Not enough data';
+
+  @override
+  String annualReturnSkipped(String count) {
+    return '$count assets left out (no price or unknown cost)';
+  }
 }

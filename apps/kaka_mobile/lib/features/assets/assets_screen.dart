@@ -73,6 +73,13 @@ class _AssetsScreenState extends ConsumerState<AssetsScreen> {
     final hide = settings.hideAmounts;
     final fx = ref.watch(converterProvider);
     final views = ref.watch(holdingViewsProvider);
+    final xirrFlows = Xirr.portfolioFlows(
+      ref.watch(portfolioEventsProvider).value ?? const <PortfolioEvent>[],
+      views,
+      fx,
+      DateTime.now(),
+    );
+    final xirr = Xirr.solve(xirrFlows.flows);
     final platforms = {for (final p in ref.watch(platformsProvider).value ?? const <AssetPlatform>[]) p.id: p};
     final (total, unconverted) = PortfolioValuation.total(views, fx);
     var unrealized = 0;
@@ -164,6 +171,18 @@ class _AssetsScreenState extends ConsumerState<AssetsScreen> {
                     '  ${percentText(f, unrealized, unrealizedCost)}',
                     style: TextStyle(color: unrealized >= 0 ? c.positive : c.negative),
                   ),
+                ],
+                if (xirr != null) ...[
+                  const SizedBox(height: 4),
+                  Text(
+                    '${l.annualReturn}: ${ratePercentText(f, xirr)}',
+                    style: TextStyle(color: xirr >= 0 ? c.positive : c.negative),
+                  ),
+                  if (xirrFlows.skipped.isNotEmpty)
+                    Text(
+                      l.annualReturnSkipped(f.digits('${xirrFlows.skipped.length}')),
+                      style: TextStyle(color: c.textMuted, fontSize: 12),
+                    ),
                 ],
                 if (stale > 0)
                   TextButton.icon(

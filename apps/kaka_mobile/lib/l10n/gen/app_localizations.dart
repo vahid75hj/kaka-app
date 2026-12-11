@@ -3295,6 +3295,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This asset no longer exists'**
   String get draftAssetMissing;
+
+  /// No description provided for @annualReturn.
+  ///
+  /// In en, this message translates to:
+  /// **'Annualized return (XIRR)'**
+  String get annualReturn;
+
+  /// No description provided for @annualReturnUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough data'**
+  String get annualReturnUnknown;
+
+  /// No description provided for @annualReturnSkipped.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} assets left out (no price or unknown cost)'**
+  String annualReturnSkipped(String count);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

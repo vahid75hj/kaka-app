@@ -1740,4 +1740,15 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get draftAssetMissing => 'این دارایی دیگر وجود ندارد';
+
+  @override
+  String get annualReturn => 'بازده سالانه (XIRR)';
+
+  @override
+  String get annualReturnUnknown => 'داده کافی نیست';
+
+  @override
+  String annualReturnSkipped(String count) {
+    return '$count دارایی حساب نشد (بدون قیمت یا بهای نامعلوم)';
+  }
 }

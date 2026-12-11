@@ -19,6 +19,15 @@ String percentText(AppFormat f, int part, int whole) {
   return f.digits('$sign${a ~/ 10}.${a % 10}%');
 }
 
+/// Annual rate (0.123 → "+12.3%"), with an explicit sign; capped display for huge values.
+String ratePercentText(AppFormat f, double rate) {
+  final p = (rate * 1000).round();
+  if (p.abs() > 9999999) return f.digits(rate > 0 ? '>+999999%' : '−100%');
+  final sign = p > 0 ? '+' : (p < 0 ? '−' : '');
+  final a = p.abs();
+  return f.digits('$sign${a ~/ 10}.${a % 10}%');
+}
+
 IconData classIcon(AssetClass c) => switch (c) {
   AssetClass.metal => Icons.diamond_outlined,
   AssetClass.coin => Icons.toll_outlined,

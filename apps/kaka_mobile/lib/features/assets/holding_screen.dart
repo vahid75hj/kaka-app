@@ -65,6 +65,8 @@ class HoldingScreen extends ConsumerWidget {
       ),
     );
     final gain = view.unrealizedNative;
+    final flows = Xirr.holdingFlows(events, view, DateTime.now());
+    final xirr = flows == null ? null : Xirr.solve(flows);
 
     return Scaffold(
       appBar: AppBar(
@@ -108,6 +110,11 @@ class HoldingScreen extends ConsumerWidget {
                 row(
                   l.realizedGain,
                   '${m(Money(h.realized, h.currency), signed: true)}${h.realizedIncomplete ? ' (${l.partlyUnknown})' : ''}',
+                ),
+                row(
+                  l.annualReturn,
+                  xirr == null ? l.annualReturnUnknown : ratePercentText(f, xirr),
+                  color: xirr == null ? null : (xirr >= 0 ? c.positive : c.negative),
                 ),
                 if (h.income != 0) row(l.investmentIncome, m(Money(h.income, h.currency))),
                 if (h.fees != 0) row(l.feesPaid, m(Money(h.fees, h.currency))),
