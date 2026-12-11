@@ -1,7 +1,7 @@
 name: kaka_mobile
 description: "A new Flutter project."
 publish_to: 'none'
-version: 0.8.1+15
+version: 0.8.2+16
 
 resolution: workspace
 

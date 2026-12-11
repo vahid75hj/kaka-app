@@ -1,0 +1,1 @@
+Composite price formulas: derive a price from other prices and rates (e.g. 18k gram = XAU * 0.75 / 31.1034768 * USD). Exact, never guessed.
