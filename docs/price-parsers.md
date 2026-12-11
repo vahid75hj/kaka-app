@@ -95,4 +95,4 @@ On the Unit prices screen, the ƒ button next to an asset sets a composite price
 - Tokens: your assets' **symbols** (latest unit price in its own currency), **currency codes** (latest exchange rate: 1 unit in your base currency), and decimal numbers. Only `*` and `/` (also `×` `÷`), left to right. Persian digits work.
 - Exact arithmetic (BigInt fractions), rounded once to the result currency's minor units.
 - A missing leg means **no price**, never a guess. The derived quote is dated by its **oldest** leg and stored with source `formula`; old derived quotes are never used as inputs. Chains (a formula using another formula's asset) work; cycles are refused.
-- Recomputed after a manual price, after «Update prices», and when the formula is saved. Stored in `price_formulas` (schema v8) and included in backups.
+- Recomputed after a manual price, after «Update prices», when an exchange rate is added or deleted, and when the formula is saved. Stored in `price_formulas` (schema v8) and included in backups.

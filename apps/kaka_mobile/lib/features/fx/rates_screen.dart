@@ -7,6 +7,7 @@ import '../../core/date_picker.dart';
 import '../../core/l10n_x.dart';
 import '../../core/money_input.dart';
 import '../../core/widgets.dart';
+import '../assets/formula_prices.dart';
 
 /// Manual exchange rates per date: "1 USD = x base".
 class RatesScreen extends ConsumerWidget {
@@ -48,7 +49,10 @@ class RatesScreen extends ConsumerWidget {
                     trailing: IconButton(
                       tooltip: l.delete,
                       icon: const Icon(Icons.delete_outline_rounded),
-                      onPressed: () => ref.read(exchangeRateRepositoryProvider).delete(r.id),
+                      onPressed: () async {
+                        await ref.read(exchangeRateRepositoryProvider).delete(r.id);
+                        await recomputeFormulaPrices(ref);
+                      },
                     ),
                   ),
               ],
@@ -120,6 +124,8 @@ Future<void> _addRate(BuildContext context, WidgetRef ref) async {
                         rate: parseUserRate(f, rate.text),
                       ),
                     );
+                // Composite prices that use this currency follow the new rate.
+                await recomputeFormulaPrices(ref);
                 if (dialogContext.mounted) Navigator.pop(dialogContext);
               } on DomainException {
                 setState(() => error = l.errAmount);

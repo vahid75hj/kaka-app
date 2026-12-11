@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show ProviderListenable;
 import 'package:kaka_domain/kaka_domain.dart';
 
 import '../../app/providers.dart';
@@ -9,7 +10,11 @@ import '../../theme/kaka_colors.dart';
 
 /// Re-derives every composite price from the latest stored legs and saves
 /// the results as `formula` quotes. Returns how many prices were derived.
-Future<int> recomputeFormulaPrices(WidgetRef ref) async {
+Future<int> recomputeFormulaPrices(WidgetRef ref) => recomputeFormulaPricesWith(ref.read);
+
+/// Same, for anything that can read providers (a `ProviderContainer` in tests).
+Future<int> recomputeFormulaPricesWith(T Function<T>(ProviderListenable<T> provider) read) async {
+  final ref = (read: read);
   final formulas = await ref.read(priceFormulaStoreProvider).getAll();
   if (formulas.isEmpty) return 0;
   final repo = ref.read(portfolioRepositoryProvider);
