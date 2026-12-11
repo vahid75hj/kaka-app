@@ -560,7 +560,7 @@
   "sold": "فروش",
   "noPortfolioActivity": "این ماه فعالیتی روی دارایی‌ها نبوده.",
   "exportEventsCsv": "خروجی همه‌ی رویدادهای دارایی (CSV)",
-  "portfolioReportNote": "مبالغ به ارز پایه و با نرخ امروز است.",
+  "portfolioReportNote": "مبالغ به ارز پایه و با نرخ ثبت‌شده در همان تاریخ یا پیش از آن است.",
   "eventCount": "{count} رویداد",
   "@eventCount": {
     "placeholders": {
@@ -622,5 +622,6 @@
     }
   },
   "notMapped": "—",
-  "duplicateTag": "تکراری"
+  "duplicateTag": "تکراری",
+  "todayRateFallback": "برخی مبالغ از همه‌ی نرخ‌های ثبت‌شده قدیمی‌ترند و با نرخ امروز حساب شده‌اند."
 }

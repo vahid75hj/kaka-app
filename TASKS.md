@@ -85,7 +85,7 @@ Phases: **MVP-1** = first usable APK · **MVP-2** = v0.1 feature-complete · **L
 - [x] Opt-in price-source list update from GitHub (manual check, validated, newer only, never overrides user sources)
 - [x] AI/MCP portfolio read tools: list_holdings, portfolio_summary, get_price (+6 eval cases)
 - [x] AI draft_trade / record_price → drafts in Questions only (price must appear in the user's words; schema v11) + 13 eval cases
-- [x] XIRR annualized return per holding and for the portfolio (base currency at today's rates; holdings without price / with unknown cost are left out and counted)
+- [x] XIRR annualized return per holding and for the portfolio (each flow at the stored FX rate on/before its date, latest rate as labelled fallback; holdings without price / with unknown cost are left out and counted)
 - [x] Monthly portfolio report (bought/sold/realized/income/fees per asset) + all-events CSV via share sheet
 - [x] Trade CSV import: column mapping (en/fa, exchange exports, pairs), preview, duplicates skipped, all-or-nothing batch with Undo (voids the batch)
 - [ ] later: platform-linked cash accounts, loans module, real-device QA
@@ -103,3 +103,6 @@ Phases: **MVP-1** = first usable APK · **MVP-2** = v0.1 feature-complete · **L
 - [ ] Sheets API reachability from Iran (with/without VPN)
 - [ ] Free, stable rate sources (international + Iranian open market)
 - [ ] Do ChatGPT/Claude connectors support writing to Sheets?
+
+- [ ] deferred: background price schedule — WorkManager crashed the app on Galaxy S21 FE (Android 16); do not reintroduce without a device test
+- [ ] later (owner decision): loan module

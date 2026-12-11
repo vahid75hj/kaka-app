@@ -61,4 +61,14 @@ class CurrencyConverter {
     if (m.currency == base) return m;
     return rateFor(m.currency, on: on)?.convert(m);
   }
+
+  /// Converts with the stored rate nearest on/before [on]; when none is that old,
+  /// falls back to the latest rate and reports `fallback: true`. `null` when no rate at all.
+  ({Money money, bool fallback})? toBaseAsOf(Money m, DateTime on) {
+    if (m.currency == base) return (money: m, fallback: false);
+    final dated = rateFor(m.currency, on: on);
+    if (dated != null) return (money: dated.convert(m), fallback: false);
+    final latest = rateFor(m.currency);
+    return latest == null ? null : (money: latest.convert(m), fallback: true);
+  }
 }

@@ -87,10 +87,11 @@ abstract final class Xirr {
     return flows;
   }
 
-  /// Whole-portfolio flows in [fx]'s base currency at today's rates (transfers between
-  /// platforms cancel out and are skipped). Holdings whose flows are unknown or cannot be
+  /// Whole-portfolio flows in [fx]'s base currency: each flow at the stored rate nearest
+  /// on/before its date (`todayRateUsed` when some had to use the latest rate instead);
+  /// today's value at the latest rate. Transfers between platforms cancel out and are skipped. Holdings whose flows are unknown or cannot be
   /// converted are left out and returned in `skipped` (instrument ids).
-  static ({List<CashFlow> flows, Set<String> skipped}) portfolioFlows(
+  static ({List<CashFlow> flows, Set<String> skipped, bool todayRateUsed}) portfolioFlows(
     Iterable<PortfolioEvent> events,
     Iterable<HoldingView> views,
     CurrencyConverter fx,
@@ -107,6 +108,7 @@ abstract final class Xirr {
     }
     final flows = <CashFlow>[];
     final skipped = <String>{};
+    var todayRateUsed = false;
     for (final g in groups.entries) {
       final local = <CashFlow>[];
       var ok = true;
@@ -129,22 +131,26 @@ abstract final class Xirr {
       }
       final currency = g.value.first.currency;
       final converted = <CashFlow>[];
+      var fellBack = false;
       for (final c in ok ? local : const <CashFlow>[]) {
-        final b = fx.toBase(Money(c.amount, currency));
-        if (b == null) {
+        final m = Money(c.amount, currency);
+        final b = identical(c.at, now) ? (money: fx.toBase(m), fallback: false) : fx.toBaseAsOf(m, c.at);
+        if (b == null || b.money == null) {
           ok = false;
           break;
         }
-        converted.add(CashFlow(c.at, b.minor));
+        fellBack |= b.fallback;
+        converted.add(CashFlow(c.at, b.money!.minor));
       }
       if (ok) {
+        todayRateUsed |= fellBack;
         flows.addAll(converted);
       } else {
         skipped.add(g.value.first.instrumentId);
       }
     }
     flows.sort((a, b) => a.at.compareTo(b.at));
-    return (flows: flows, skipped: skipped);
+    return (flows: flows, skipped: skipped, todayRateUsed: todayRateUsed);
   }
 
   static const _unknown = -0x7fffffffffff;

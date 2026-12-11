@@ -3347,7 +3347,7 @@ abstract class AppLocalizations {
   /// No description provided for @portfolioReportNote.
   ///
   /// In en, this message translates to:
-  /// **'Amounts in the base currency at today\'s exchange rates.'**
+  /// **'Amounts in the base currency at the stored exchange rate on or before each date.'**
   String get portfolioReportNote;
 
   /// No description provided for @eventCount.
@@ -3469,6 +3469,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'duplicate'**
   String get duplicateTag;
+
+  /// No description provided for @todayRateFallback.
+  ///
+  /// In en, this message translates to:
+  /// **'Some amounts are older than every stored rate and use today\'s rate.'**
+  String get todayRateFallback;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

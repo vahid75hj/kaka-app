@@ -128,6 +128,8 @@ class _PortfolioReportScreenState extends ConsumerState<PortfolioReportScreen> {
             padding: const EdgeInsets.only(top: 6),
             child: Text(l.portfolioReportNote, style: TextStyle(color: c.textMuted, fontSize: 12)),
           ),
+          if (report.todayRateUsed)
+            Text(l.todayRateFallback, style: TextStyle(color: Colors.orange.shade800, fontSize: 12)),
           const SizedBox(height: 12),
           if (report.rows.isEmpty)
             Text(l.noPortfolioActivity, style: TextStyle(color: c.textMuted))

@@ -186,6 +186,8 @@ class _AssetsScreenState extends ConsumerState<AssetsScreen> {
                     '${l.annualReturn}: ${ratePercentText(f, xirr)}',
                     style: TextStyle(color: xirr >= 0 ? c.positive : c.negative),
                   ),
+                  if (xirrFlows.todayRateUsed)
+                    Text(l.todayRateFallback, style: TextStyle(color: c.textMuted, fontSize: 12)),
                   if (xirrFlows.skipped.isNotEmpty)
                     Text(
                       l.annualReturnSkipped(f.digits('${xirrFlows.skipped.length}')),

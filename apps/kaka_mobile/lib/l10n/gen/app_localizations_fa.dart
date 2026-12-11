@@ -1768,7 +1768,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get exportEventsCsv => 'خروجی همه‌ی رویدادهای دارایی (CSV)';
 
   @override
-  String get portfolioReportNote => 'مبالغ به ارز پایه و با نرخ امروز است.';
+  String get portfolioReportNote => 'مبالغ به ارز پایه و با نرخ ثبت‌شده در همان تاریخ یا پیش از آن است.';
 
   @override
   String eventCount(String count) {
@@ -1842,4 +1842,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get duplicateTag => 'تکراری';
+
+  @override
+  String get todayRateFallback => 'برخی مبالغ از همه‌ی نرخ‌های ثبت‌شده قدیمی‌ترند و با نرخ امروز حساب شده‌اند.';
 }

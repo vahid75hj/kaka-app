@@ -147,6 +147,10 @@ void main() {
     final accounts = (s['accounts_total'] as Map)['amount_minor']! as int;
     final holdingsValue = (s['holdings_value'] as Map)['amount_minor']! as int;
     expect((s['net_worth'] as Map)['amount_minor'], accounts + holdingsValue);
+    expect(s['annualized_return_pct'], isA<double>());
+    expect(s['annualized_return_skipped_assets'], 1); // BTC: unknown cost, no price
+    expect(coin['annualized_return_pct'], isA<double>());
+    expect(btc['annualized_return_pct'], isNull);
 
     final p = await fixture.runner.call('get_price', const {'instrument': 'emami'});
     expect((p['price'] as Map)['amount_minor'], 900000000);

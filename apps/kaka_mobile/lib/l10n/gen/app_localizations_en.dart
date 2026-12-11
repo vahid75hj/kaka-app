@@ -1775,7 +1775,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get exportEventsCsv => 'Export all asset events (CSV)';
 
   @override
-  String get portfolioReportNote => 'Amounts in the base currency at today\'s exchange rates.';
+  String get portfolioReportNote => 'Amounts in the base currency at the stored exchange rate on or before each date.';
 
   @override
   String eventCount(String count) {
@@ -1849,4 +1849,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get duplicateTag => 'duplicate';
+
+  @override
+  String get todayRateFallback => 'Some amounts are older than every stored rate and use today\'s rate.';
 }

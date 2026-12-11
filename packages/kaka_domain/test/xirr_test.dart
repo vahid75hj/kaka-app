@@ -129,4 +129,50 @@ void main() {
     expect([for (final f in p.flows) f.amount], [-1000, 1100]);
     expect(Xirr.solve(p.flows), closeTo(0.10, 1e-9));
   });
+
+  test('portfolio flows use the rate on/before each date; today\'s value the latest rate', () {
+    ExchangeRate rate(String id, DateTime d, String r) =>
+        ExchangeRate(id: id, currency: Currency.usd, base: Currency.irr, date: d, rate: Decimal.parse(r));
+    final fx = CurrencyConverter(Currency.irr, [
+      rate('a', DateTime(2025, 1, 1), '600000'),
+      rate('b', DateTime(2026, 1, 1), '1000000'),
+    ]);
+    const btc = Instrument(
+      id: 'btc',
+      assetClass: AssetClass.crypto,
+      nameFa: 'بیت',
+      nameEn: 'BTC',
+      unitFa: '',
+      unitEn: '',
+      qtyScale: 0,
+    );
+    PortfolioEvent buy(String id, DateTime at) => PortfolioEvent(
+      id: id,
+      instrumentId: 'btc',
+      kind: EventKind.buy,
+      at: at,
+      currency: Currency.usd,
+      qty: 1,
+      gross: 10000,
+    );
+    final now = DateTime(2026, 6, 1);
+    List<HoldingView> views(List<PortfolioEvent> ev) => [
+      for (final h in CostBasis.compute([btc], ev).holdings.values)
+        HoldingView(
+          h,
+          PriceQuote(id: 'p', instrumentId: 'btc', price: const Money(5500, Currency.usd), asOf: now),
+          staleAfter: const Duration(days: 3),
+          now: now,
+        ),
+    ];
+    final ev = [buy('x', DateTime(2025, 6, 1))];
+    final p = Xirr.portfolioFlows(ev, views(ev), fx, now);
+    expect([for (final f in p.flows) f.amount], [-60000000, 55000000]);
+    expect(p.todayRateUsed, isFalse);
+
+    final old = [buy('y', DateTime(2024, 6, 1))];
+    final q = Xirr.portfolioFlows(old, views(old), fx, now);
+    expect(q.flows.first.amount, -100000000); // no rate that old: latest, flagged
+    expect(q.todayRateUsed, isTrue);
+  });
 }

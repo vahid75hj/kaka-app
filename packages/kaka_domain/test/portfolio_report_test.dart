@@ -97,4 +97,34 @@ void main() {
     expect(lines[4], contains(',yes,x'));
     expect(lines.last, contains("\"'=HYPERLINK(\"\"x\"\")\""));
   });
+
+  test('month report converts at the rate on/before each event', () {
+    final fx = CurrencyConverter(Currency.irr, [
+      ExchangeRate(
+        id: 'a',
+        currency: Currency.usd,
+        base: Currency.irr,
+        date: DateTime(2026, 9, 1),
+        rate: Decimal.parse('900000'),
+      ),
+      ExchangeRate(
+        id: 'b',
+        currency: Currency.usd,
+        base: Currency.irr,
+        date: DateTime(2026, 12, 1),
+        rate: Decimal.parse('1100000'),
+      ),
+    ]);
+    final r = PortfolioMonthReport.build(
+      [_coin, _btc],
+      events,
+      fx,
+      from: DateTime(2026, 10, 1),
+      to: DateTime(2026, 11, 1),
+    );
+    final btc = r.rows.firstWhere((x) => x.instrument.id == 'btc');
+    expect(btc.bought, 45000000); // $50.00 at 900,000 (rate of 1 Sep), not today's 1,100,000
+    expect(r.unconverted, isEmpty);
+    expect(r.todayRateUsed, isFalse);
+  });
 }

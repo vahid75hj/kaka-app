@@ -116,7 +116,7 @@ const kakaTools = <ToolSpec>[
     description:
         'Net worth in the base currency: account balances (including money people owe / are owed), '
         'holdings value, unrealized gain, how many prices are old or missing, and amounts that could not be '
-        'converted for lack of an exchange rate.',
+        'converted for lack of an exchange rate, and the annualized return (XIRR, percent; null = not enough data).',
     access: ToolAccess.read,
     inputSchema: {'type': 'object', 'properties': {}, 'additionalProperties': false},
   ),

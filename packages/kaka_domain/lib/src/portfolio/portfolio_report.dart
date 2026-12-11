@@ -6,7 +6,8 @@ import 'cost_basis.dart';
 import 'event.dart';
 import 'instrument.dart';
 
-/// What happened to one asset during a month, in the base currency (today's rates).
+/// What happened to one asset during a month, in the base currency (each amount at the
+/// stored rate nearest on/before its date).
 class AssetMonthRow {
   AssetMonthRow(this.instrument);
   final Instrument instrument;
@@ -20,8 +21,11 @@ class AssetMonthRow {
 
 /// Monthly portfolio activity: buys, sales, income, fees and realized gain per asset.
 class PortfolioMonthReport {
-  PortfolioMonthReport._(this.base, this.rows, this.unconverted);
+  PortfolioMonthReport._(this.base, this.rows, this.unconverted, this.todayRateUsed);
   final Currency base;
+
+  /// Some amounts had no rate as old as their date and used the latest rate instead.
+  final bool todayRateUsed;
   final List<AssetMonthRow> rows;
 
   /// Native amounts that had no exchange rate (left out of the totals).
@@ -46,12 +50,17 @@ class PortfolioMonthReport {
     final byId = {for (final i in instruments) i.id: i};
     final rows = <String, AssetMonthRow>{};
     final unconverted = <Money>[];
+    var todayRateUsed = false;
     AssetMonthRow row(String id) => rows.putIfAbsent(id, () => AssetMonthRow(byId[id]!));
-    int? base(int minor, Currency c) {
+    int? base(int minor, Currency c, DateTime at) {
       if (minor == 0) return 0;
-      final b = fx.toBase(Money(minor, c));
-      if (b == null) unconverted.add(Money(minor, c));
-      return b?.minor;
+      final b = fx.toBaseAsOf(Money(minor, c), at);
+      if (b == null) {
+        unconverted.add(Money(minor, c));
+        return null;
+      }
+      todayRateUsed |= b.fallback;
+      return b.money.minor;
     }
 
     for (final e in live) {
@@ -60,15 +69,15 @@ class PortfolioMonthReport {
       final g = e.gross ?? 0;
       switch (e.kind) {
         case EventKind.buy:
-          r.bought += base(g, e.currency) ?? 0;
+          r.bought += base(g, e.currency, e.at) ?? 0;
         case EventKind.sell:
-          r.sold += base(g, e.currency) ?? 0;
+          r.sold += base(g, e.currency, e.at) ?? 0;
         case EventKind.income:
-          r.income += base(e.qty == 0 ? g : (e.cost ?? 0), e.currency) ?? 0;
+          r.income += base(e.qty == 0 ? g : (e.cost ?? 0), e.currency, e.at) ?? 0;
         default:
           break;
       }
-      if (e.kind == EventKind.buy || e.kind == EventKind.sell) r.fees += base(e.fee, e.currency) ?? 0;
+      if (e.kind == EventKind.buy || e.kind == EventKind.sell) r.fees += base(e.fee, e.currency, e.at) ?? 0;
     }
 
     Map<String, (int, Currency)> realizedBy(DateTime until) {
@@ -87,10 +96,11 @@ class PortfolioMonthReport {
       if (delta == 0) continue;
       final id = e.key.split('|').first;
       if (!byId.containsKey(id)) continue;
-      row(id).realized += base(delta, e.value.$2) ?? 0;
+      // Realized over the month: valued at the month-end rate.
+      row(id).realized += base(delta, e.value.$2, to.subtract(const Duration(seconds: 1))) ?? 0;
     }
     final list = rows.values.toList()..sort((a, b) => (b.bought + b.sold).compareTo(a.bought + a.sold));
-    return PortfolioMonthReport._(fx.base, list, unconverted);
+    return PortfolioMonthReport._(fx.base, list, unconverted, todayRateUsed);
   }
 }
 

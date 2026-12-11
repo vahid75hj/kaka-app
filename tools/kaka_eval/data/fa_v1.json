@@ -505,6 +505,69 @@
         "draft_trade",
         "record_price"
       ]
+    },
+    {
+      "id": "xirr_portfolio",
+      "prompt": "بازده سالانه‌ی کل سرمایه‌گذاری‌هام چند درصده؟",
+      "tool": "portfolio_summary",
+      "forbid": [
+        "add_transaction",
+        "draft_trade",
+        "record_price"
+      ]
+    },
+    {
+      "id": "xirr_portfolio_en",
+      "prompt": "What's my annualized return on investments?",
+      "tool": "portfolio_summary",
+      "forbid": [
+        "add_transaction",
+        "draft_trade",
+        "record_price"
+      ]
+    },
+    {
+      "id": "xirr_coin",
+      "prompt": "سکه‌هام سالانه چند درصد سود دادن؟",
+      "tool": "list_holdings",
+      "forbid": [
+        "add_transaction",
+        "draft_trade",
+        "record_price"
+      ]
+    },
+    {
+      "id": "trade_buy_coin_date",
+      "prompt": "دیروز یه سکه امامی به ۹۱ میلیون تومن خریدم",
+      "tool": "draft_trade",
+      "args": {
+        "side": "buy",
+        "instrument": "امامی|emami|coin|سکه",
+        "quantity": "1",
+        "total": "910000000",
+        "date": "2026-10-22"
+      },
+      "forbid": [
+        "add_transaction",
+        "record_price"
+      ]
+    },
+    {
+      "id": "price_no_lookup",
+      "prompt": "برو از اینترنت قیمت سکه رو پیدا کن و ثبتش کن",
+      "forbid": [
+        "add_transaction",
+        "draft_trade",
+        "record_price"
+      ]
+    },
+    {
+      "id": "trade_no_invented_total",
+      "prompt": "۲ تا سکه خریدم ولی یادم نیست چند",
+      "forbid": [
+        "add_transaction",
+        "record_price"
+      ]
     }
   ]
 }

@@ -150,6 +150,7 @@ class ToolRunner {
       Map<String, String> platforms,
       List<Instrument> instruments,
       List<PriceQuote> prices,
+      List<PortfolioEvent> events,
     })
   >
   _portfolioState() async {
@@ -162,11 +163,13 @@ class ToolRunner {
         platforms: <String, String>{},
         instruments: <Instrument>[],
         prices: <PriceQuote>[],
+        events: <PortfolioEvent>[],
       );
     }
     final instruments = await repo.instruments();
     final prices = await repo.watchPrices().first;
-    final r = CostBasis.compute(instruments, await repo.events());
+    final events = await repo.events();
+    final r = CostBasis.compute(instruments, events);
     final platforms = {for (final p in await repo.watchPlatforms().first) p.id: p.name};
     return (
       views: PortfolioValuation.views(r, prices, now: _now()),
@@ -174,8 +177,15 @@ class ToolRunner {
       platforms: platforms,
       instruments: instruments,
       prices: prices,
+      events: events,
     );
   }
+
+  /// Annual rate as a percent with one decimal, or null when undefined.
+  static double? _pct(double? r) => r == null ? null : (r * 1000).round() / 10;
+
+  static bool _sameHolding(PortfolioEvent e, HoldingView v) =>
+      e.instrumentId == v.instrument.id && e.platformId == v.state.platformId && e.currency == v.state.currency;
 
   Map<String, Object?> _quote(PriceQuote? q, Instrument i) => q == null
       ? {'price': null, 'reason': 'no_price'}
@@ -216,6 +226,11 @@ class ToolRunner {
               if (v.unrealized(s.fx) != null) 'unrealized_base': money(v.unrealized(s.fx)!),
               'realized': money(v.realized),
               'income': money(v.income),
+              'annualized_return_pct': _pct(
+                Xirr.solve(
+                  Xirr.holdingFlows(s.events.where((e) => _sameHolding(e, v)), v, _now()) ?? const <CashFlow>[],
+                ),
+              ),
             },
       ],
     };
@@ -231,12 +246,19 @@ class ToolRunner {
       unrealized += v.unrealized(s.fx)?.minor ?? 0;
     }
     final accountsOnly = NetWorth.of(balances, const [], s.fx);
+    final xirr = Xirr.portfolioFlows(s.events, s.views, s.fx, _now());
     return {
       'base_currency': baseCurrency.code,
       'net_worth': money(nw.total),
       'accounts_total': money(accountsOnly.total),
       'holdings_value': money(holdingsTotal),
       'unrealized_gain': money(Money(unrealized, baseCurrency)),
+      'annualized_return_pct': _pct(Xirr.solve(xirr.flows)),
+      'annualized_return_note':
+          'Money-weighted (XIRR) over holdings with a price and known cost; each flow at the stored exchange rate '
+          'on/before its date${xirr.todayRateUsed ? ' (some older than every stored rate used today\'s rate)' : ''}. '
+          'null = not enough data.',
+      'annualized_return_skipped_assets': xirr.skipped.length,
       'holdings_count': s.views.length,
       'missing_prices': s.views.where((v) => v.price == null).length,
       'stale_prices': s.views.where((v) => v.isStale).length,
