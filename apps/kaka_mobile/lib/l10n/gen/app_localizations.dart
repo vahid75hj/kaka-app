@@ -2339,7 +2339,7 @@ abstract class AppLocalizations {
   /// No description provided for @incomeInKindHint.
   ///
   /// In en, this message translates to:
-  /// **'Staking, airdrop, dividend paid in shares'**
+  /// **'Staking, airdrop, reinvested dividend or dividend paid in shares; the value you enter becomes their cost'**
   String get incomeInKindHint;
 
   /// No description provided for @investmentIncome.

@@ -1206,7 +1206,8 @@ class AppLocalizationsFa extends AppLocalizations {
   String get incomeInKind => 'به صورت واحد دریافت شد';
 
   @override
-  String get incomeInKindHint => 'استیکینگ، ایردراپ، سود به شکل سهم';
+  String get incomeInKindHint =>
+      'استیکینگ، ایردراپ، سود نقدی که دوباره سرمایه‌گذاری شد یا سود به شکل سهم؛ ارزشی که وارد می‌کنی قیمت تمام‌شده‌شان می‌شود';
 
   @override
   String get investmentIncome => 'سود سرمایه‌گذاری';

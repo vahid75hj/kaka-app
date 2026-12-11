@@ -543,7 +543,7 @@
   "hideAmounts": "Hide amounts",
   "showAmounts": "Show amounts",
   "incomeInKind": "Received as units",
-  "incomeInKindHint": "Staking, airdrop, dividend paid in shares",
+  "incomeInKindHint": "Staking, airdrop, reinvested dividend or dividend paid in shares; the value you enter becomes their cost",
   "investmentIncome": "Investment income",
   "lastPrice": "Last price",
   "longPressToVoid": "Long-press an entry to void it.",

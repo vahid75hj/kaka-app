@@ -1215,7 +1215,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get incomeInKind => 'Received as units';
 
   @override
-  String get incomeInKindHint => 'Staking, airdrop, dividend paid in shares';
+  String get incomeInKindHint =>
+      'Staking, airdrop, reinvested dividend or dividend paid in shares; the value you enter becomes their cost';
 
   @override
   String get investmentIncome => 'Investment income';

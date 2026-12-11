@@ -348,6 +348,61 @@ void main() {
       expect(await balance(PortfolioAccounts.realizedGain(irr)), 294666667);
     });
 
+    test('cash dividend, reinvested dividend and gifts post to the right accounts', () async {
+      await svc.record(
+        instrumentId: 'coin',
+        kind: EventKind.buy,
+        currency: irr,
+        qty: 2,
+        gross: 1600000000,
+        cash: bank,
+        at: DateTime(2026, 1, 1),
+      );
+      // Cash dividend into the bank: income, no quantity, cost unchanged.
+      await svc.record(
+        instrumentId: 'coin',
+        kind: EventKind.income,
+        currency: irr,
+        qty: 0,
+        gross: 10000000,
+        cash: bank,
+        at: DateTime(2026, 1, 2),
+      );
+      // Reinvested dividend (paid in units): income at the stated value, which becomes cost.
+      await svc.record(
+        instrumentId: 'coin',
+        kind: EventKind.income,
+        currency: irr,
+        qty: 1,
+        cost: 820000000,
+        costMode: CostMode.custom,
+        at: DateTime(2026, 1, 3),
+      );
+      expect(await balance('bank'), 5000000000 - 1600000000 + 10000000);
+      expect(await balance(PortfolioAccounts.holdings('coin', irr)), 1600000000 + 820000000);
+      expect(await balance(PortfolioAccounts.investmentIncome(irr)), 10000000 + 820000000);
+
+      // Gift received at a stated cost, then one coin given away: no gain or loss.
+      await svc.record(
+        instrumentId: 'coin',
+        kind: EventKind.giftIn,
+        currency: irr,
+        qty: 1,
+        cost: 780000000,
+        costMode: CostMode.custom,
+        at: DateTime(2026, 1, 4),
+      );
+      await svc.record(instrumentId: 'coin', kind: EventKind.giftOut, currency: irr, qty: 1, at: DateTime(2026, 1, 5));
+      final h = (await svc.compute()).holdings.values.single;
+      expect(h.qty, 3);
+      // Average cost: 3,200,000,000 over 4 coins; the gift takes 800,000,000 out at cost.
+      expect(h.cost, 2400000000);
+      expect(await balance(PortfolioAccounts.holdings('coin', irr)), 2400000000);
+      expect(h.realized, 0, reason: 'a gift out realizes nothing');
+      expect(h.income, 830000000);
+      expect(await balance(PortfolioAccounts.realizedGain(irr)), 0);
+    });
+
     test('net worth counts holdings at market value, not twice', () async {
       await runExample1();
       final res = await svc.compute();
