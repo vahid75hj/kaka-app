@@ -1526,4 +1526,95 @@ class AppLocalizationsEn extends AppLocalizations {
   String formulaDerivedCount(int n) {
     return '$n composite prices updated';
   }
+
+  @override
+  String get priceSourceNew => 'New price source';
+
+  @override
+  String get priceSourceEdit => 'Edit price source';
+
+  @override
+  String get priceSourceCopyHint => 'Built-in sources can\'t be changed; this saves your own copy.';
+
+  @override
+  String get priceSourceNameEn => 'Name (English)';
+
+  @override
+  String get priceSourceNameFa => 'Name (Persian)';
+
+  @override
+  String get priceSourceKind => 'Type';
+
+  @override
+  String get priceKindJson => 'JSON API';
+
+  @override
+  String get priceKindCsv => 'CSV file';
+
+  @override
+  String get priceKindHtml => 'Web page (opens only when you tap)';
+
+  @override
+  String priceSourceUrl(String sym) {
+    return 'URL ($sym = symbol)';
+  }
+
+  @override
+  String get priceSourceExtractJson => 'Price path (JSONPath)';
+
+  @override
+  String get priceSourceAsOf => 'Date path (optional)';
+
+  @override
+  String get priceSourceExtractCsv => 'Column name or col:N';
+
+  @override
+  String get priceSourceCss => 'CSS selector';
+
+  @override
+  String get priceSourceRegex => 'Regex with (?<price>…) (optional)';
+
+  @override
+  String get priceSourceAttr => 'Read attribute (optional)';
+
+  @override
+  String get priceSourceQuote => 'Price currency code';
+
+  @override
+  String get priceSourceClasses => 'Meant for';
+
+  @override
+  String get priceSourceNotes => 'Notes (optional)';
+
+  @override
+  String get priceSourceTestHint => 'Test once with a symbol. Only the symbol is sent; nothing is saved as a price.';
+
+  @override
+  String get priceSourceTest => 'Test';
+
+  @override
+  String get priceSourceTestNeedsSymbol => 'Enter a symbol to test';
+
+  @override
+  String get priceSourceTestFailed => 'Test failed';
+
+  @override
+  String priceSourceErr(String code) {
+    String _temp0 = intl.Intl.selectLogic(code, {
+      'name': 'Give it a name',
+      'id': 'Invalid id',
+      'url': 'URL is required',
+      'url_scheme': 'URL must start with https:// or http://',
+      'extract': 'Price path is required',
+      'css_or_regex': 'Give a CSS selector or a regex',
+      'regex': 'The regex is invalid',
+      'regex_price_group': 'The regex needs a group named price: (?<price>…)',
+      'quote': 'Currency code must be 3–5 capital letters, e.g. USD',
+      'other': 'Check the fields',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get priceSourceAdd => 'New source';
 }

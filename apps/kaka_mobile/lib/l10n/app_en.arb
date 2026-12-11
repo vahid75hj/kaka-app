@@ -697,5 +697,44 @@
         "type": "int"
       }
     }
+  },
+  "priceSourceNew": "New price source",
+  "priceSourceEdit": "Edit price source",
+  "priceSourceCopyHint": "Built-in sources can't be changed; this saves your own copy.",
+  "priceSourceNameEn": "Name (English)",
+  "priceSourceNameFa": "Name (Persian)",
+  "priceSourceKind": "Type",
+  "priceKindJson": "JSON API",
+  "priceKindCsv": "CSV file",
+  "priceKindHtml": "Web page (opens only when you tap)",
+  "priceSourceUrl": "URL ({sym} = symbol)",
+  "priceSourceExtractJson": "Price path (JSONPath)",
+  "priceSourceAsOf": "Date path (optional)",
+  "priceSourceExtractCsv": "Column name or col:N",
+  "priceSourceCss": "CSS selector",
+  "priceSourceRegex": "Regex with (?<price>…) (optional)",
+  "priceSourceAttr": "Read attribute (optional)",
+  "priceSourceQuote": "Price currency code",
+  "priceSourceClasses": "Meant for",
+  "priceSourceNotes": "Notes (optional)",
+  "priceSourceTestHint": "Test once with a symbol. Only the symbol is sent; nothing is saved as a price.",
+  "priceSourceTest": "Test",
+  "priceSourceTestNeedsSymbol": "Enter a symbol to test",
+  "priceSourceTestFailed": "Test failed",
+  "priceSourceErr": "{code, select, name{Give it a name} id{Invalid id} url{URL is required} url_scheme{URL must start with https:// or http://} extract{Price path is required} css_or_regex{Give a CSS selector or a regex} regex{The regex is invalid} regex_price_group{The regex needs a group named price: (?<price>…)} quote{Currency code must be 3–5 capital letters, e.g. USD} other{Check the fields}}",
+  "@priceSourceErr": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "priceSourceAdd": "New source",
+  "@priceSourceUrl": {
+    "placeholders": {
+      "sym": {
+        "type": "String"
+      }
+    }
   }
 }

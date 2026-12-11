@@ -299,6 +299,47 @@ class PriceCatalog {
   }
 
   /// Validates without accepting unknown kinds (strict, for the bundled file).
+  /// First problem with [s] as a machine code, or null when it is usable:
+  /// `id`, `url`, `url_scheme`, `extract`, `css_or_regex`, `regex`, `regex_price_group`, `quote`.
+  static String? validateSource(PriceSource s) {
+    if (s.id.isEmpty || !RegExp(r'^[a-z0-9_\-]+$').hasMatch(s.id)) return 'id';
+    if (s.kind == PriceSourceKind.manual) return null;
+    if (s.url.trim().isEmpty) return 'url';
+    final probe = Uri.tryParse(s.url.replaceAll(RegExp(r'\{(sym|quote|id)\}'), 'x'));
+    if (probe == null || !(probe.isScheme('https') || probe.isScheme('http')) || probe.host.isEmpty) {
+      return 'url_scheme';
+    }
+    if ((s.kind == PriceSourceKind.httpJson || s.kind == PriceSourceKind.httpCsv) && s.extract.trim().isEmpty) {
+      return 'extract';
+    }
+    if (s.kind == PriceSourceKind.httpHtml) {
+      if (s.cssSelector.trim().isEmpty && s.regex.trim().isEmpty) return 'css_or_regex';
+      if (s.regex.trim().isNotEmpty) {
+        try {
+          final re = RegExp(s.regex);
+          if (!RegExp(r'\(\?<price>').hasMatch(s.regex)) return 'regex_price_group';
+          re.hasMatch('');
+        } on FormatException {
+          return 'regex';
+        }
+      }
+    }
+    if (!RegExp(r'^[A-Z]{3,5}$').hasMatch(s.quoteCurrency)) return 'quote';
+    return null;
+  }
+
+  /// Turns a free-text name into a source id (`my_source`); never empty.
+  static String slugId(String name, {Set<String> taken = const {}}) {
+    var base = name.toLowerCase().replaceAll(RegExp(r'[^a-z0-9]+'), '_').replaceAll(RegExp(r'^_+|_+$'), '');
+    if (base.isEmpty) base = 'source';
+    base = 'user_$base';
+    var id = base;
+    for (var n = 2; taken.contains(id); n++) {
+      id = '${base}_$n';
+    }
+    return id;
+  }
+
   static PriceCatalog parseStrict(String source, {bool builtin = true}) {
     final decoded = jsonDecode(source);
     if (decoded is! Map) throw const FormatException('Price catalog must be a JSON object');
@@ -312,16 +353,8 @@ class PriceCatalog {
         if (item is Map) PriceSource.fromJson(item.cast<String, Object?>(), builtin: builtin),
     ];
     for (final s in sources) {
-      if (s.id.isEmpty) throw const FormatException('source id required');
-      if (s.kind != PriceSourceKind.manual && s.url.isEmpty) {
-        throw FormatException('source ${s.id}: url required');
-      }
-      if (s.kind == PriceSourceKind.httpJson && s.extract.isEmpty) {
-        throw FormatException('source ${s.id}: extract required');
-      }
-      if (s.kind == PriceSourceKind.httpHtml && s.cssSelector.isEmpty && s.regex.isEmpty) {
-        throw FormatException('source ${s.id}: css or regex required');
-      }
+      final problem = validateSource(s);
+      if (problem != null) throw FormatException('source ${s.id}: $problem');
     }
     return PriceCatalog(
       schemaVersion: schema as int,

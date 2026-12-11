@@ -1518,4 +1518,96 @@ class AppLocalizationsFa extends AppLocalizations {
   String formulaDerivedCount(int n) {
     return '$n قیمت مرکب به‌روز شد';
   }
+
+  @override
+  String get priceSourceNew => 'منبع قیمت تازه';
+
+  @override
+  String get priceSourceEdit => 'ویرایش منبع قیمت';
+
+  @override
+  String get priceSourceCopyHint => 'منبع‌های داخلی تغییر نمی‌کنند؛ این یک نسخهٔ خودت را ذخیره می‌کند.';
+
+  @override
+  String get priceSourceNameEn => 'نام (انگلیسی)';
+
+  @override
+  String get priceSourceNameFa => 'نام (فارسی)';
+
+  @override
+  String get priceSourceKind => 'نوع';
+
+  @override
+  String get priceKindJson => 'API با JSON';
+
+  @override
+  String get priceKindCsv => 'فایل CSV';
+
+  @override
+  String get priceKindHtml => 'صفحهٔ وب (فقط با زدن تو باز می‌شود)';
+
+  @override
+  String priceSourceUrl(String sym) {
+    return 'آدرس ($sym = نماد)';
+  }
+
+  @override
+  String get priceSourceExtractJson => 'مسیر قیمت (JSONPath)';
+
+  @override
+  String get priceSourceAsOf => 'مسیر تاریخ (اختیاری)';
+
+  @override
+  String get priceSourceExtractCsv => 'نام ستون یا col:N';
+
+  @override
+  String get priceSourceCss => 'انتخابگر CSS';
+
+  @override
+  String get priceSourceRegex => 'regex با (?<price>…) (اختیاری)';
+
+  @override
+  String get priceSourceAttr => 'خواندن attribute (اختیاری)';
+
+  @override
+  String get priceSourceQuote => 'کد ارز قیمت';
+
+  @override
+  String get priceSourceClasses => 'برای';
+
+  @override
+  String get priceSourceNotes => 'یادداشت (اختیاری)';
+
+  @override
+  String get priceSourceTestHint =>
+      'یک بار با یک نماد امتحان کن. فقط نماد فرستاده می‌شود و چیزی به‌عنوان قیمت ذخیره نمی‌شود.';
+
+  @override
+  String get priceSourceTest => 'امتحان';
+
+  @override
+  String get priceSourceTestNeedsSymbol => 'برای امتحان یک نماد بنویس';
+
+  @override
+  String get priceSourceTestFailed => 'امتحان ناموفق بود';
+
+  @override
+  String priceSourceErr(String code) {
+    String _temp0 = intl.Intl.selectLogic(code, {
+      'name': 'یک نام بگذار',
+      'id': 'شناسه نامعتبر است',
+      'url': 'آدرس لازم است',
+      'url_scheme': 'آدرس باید با https:// یا http:// شروع شود',
+      'extract': 'مسیر قیمت لازم است',
+      'css_or_regex': 'یک انتخابگر CSS یا regex بده',
+      'regex': 'regex نامعتبر است',
+      'regex_price_group': 'regex باید گروهی به نام price داشته باشد: (?<price>…)',
+      'quote': 'کد ارز باید ۳ تا ۵ حرف بزرگ لاتین باشد، مثل USD',
+      'other': 'فیلدها را بررسی کن',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get priceSourceAdd => 'منبع تازه';
 }

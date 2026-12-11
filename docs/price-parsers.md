@@ -71,6 +71,12 @@ JSONPath supported: `$.a.b`, `$.a['key-1']`, `$.a[0]`.
 
 CSS subset: `#id`, `.class`, `tag`, `[attr=value]`, descendant spaces. Regex needs a named group `price` (optional `as_of`).
 
+## ساختن در خود برنامه / Build one in the app
+
+منابع قیمت → دکمهٔ + (یا ✎ روی هر منبع) فرم «منبع قیمت تازه» را باز می‌کند: نوع (JSON / CSV / صفحهٔ وب)، آدرس با `{sym}`، مسیر قیمت یا CSS/regex، کد ارز. «امتحان» با یک نماد یک بار می‌گیرد و فقط قیمت خوانده‌شده را نشان می‌دهد (چیزی ذخیره نمی‌شود؛ صفحهٔ وب فقط با همین زدن باز می‌شود). منبع داخلی به‌صورت یک نسخهٔ کاربر ذخیره می‌شود.
+
+Price sources → **+** (or ✎ on a source) opens the editor: type, URL with `{sym}`, JSON path / CSV column / CSS+regex, quote currency, classes. **Test** fetches once for a symbol and only previews the parsed price (only the symbol is sent; nothing is stored). Editing a built-in source saves your own copy (`user_…` id); it's validated exactly like an import and can be exported.
+
 ## خروجی و ورود / Export & import
 
 در منابع قیمت → خروجی، یک فایل JSON می‌گیری و می‌فرستی. طرف مقابل «ورود» می‌کند، منبع را روشن می‌کند و دارایی‌ها را وصل می‌کند. منبع‌های داخلی فقط‌خواندنی‌اند؛ واردشده‌ها قابل حذف‌اند.

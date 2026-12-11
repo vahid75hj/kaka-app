@@ -2911,6 +2911,156 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{n} composite prices updated'**
   String formulaDerivedCount(int n);
+
+  /// No description provided for @priceSourceNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New price source'**
+  String get priceSourceNew;
+
+  /// No description provided for @priceSourceEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit price source'**
+  String get priceSourceEdit;
+
+  /// No description provided for @priceSourceCopyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Built-in sources can\'t be changed; this saves your own copy.'**
+  String get priceSourceCopyHint;
+
+  /// No description provided for @priceSourceNameEn.
+  ///
+  /// In en, this message translates to:
+  /// **'Name (English)'**
+  String get priceSourceNameEn;
+
+  /// No description provided for @priceSourceNameFa.
+  ///
+  /// In en, this message translates to:
+  /// **'Name (Persian)'**
+  String get priceSourceNameFa;
+
+  /// No description provided for @priceSourceKind.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get priceSourceKind;
+
+  /// No description provided for @priceKindJson.
+  ///
+  /// In en, this message translates to:
+  /// **'JSON API'**
+  String get priceKindJson;
+
+  /// No description provided for @priceKindCsv.
+  ///
+  /// In en, this message translates to:
+  /// **'CSV file'**
+  String get priceKindCsv;
+
+  /// No description provided for @priceKindHtml.
+  ///
+  /// In en, this message translates to:
+  /// **'Web page (opens only when you tap)'**
+  String get priceKindHtml;
+
+  /// No description provided for @priceSourceUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'URL ({sym} = symbol)'**
+  String priceSourceUrl(String sym);
+
+  /// No description provided for @priceSourceExtractJson.
+  ///
+  /// In en, this message translates to:
+  /// **'Price path (JSONPath)'**
+  String get priceSourceExtractJson;
+
+  /// No description provided for @priceSourceAsOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Date path (optional)'**
+  String get priceSourceAsOf;
+
+  /// No description provided for @priceSourceExtractCsv.
+  ///
+  /// In en, this message translates to:
+  /// **'Column name or col:N'**
+  String get priceSourceExtractCsv;
+
+  /// No description provided for @priceSourceCss.
+  ///
+  /// In en, this message translates to:
+  /// **'CSS selector'**
+  String get priceSourceCss;
+
+  /// No description provided for @priceSourceRegex.
+  ///
+  /// In en, this message translates to:
+  /// **'Regex with (?<price>…) (optional)'**
+  String get priceSourceRegex;
+
+  /// No description provided for @priceSourceAttr.
+  ///
+  /// In en, this message translates to:
+  /// **'Read attribute (optional)'**
+  String get priceSourceAttr;
+
+  /// No description provided for @priceSourceQuote.
+  ///
+  /// In en, this message translates to:
+  /// **'Price currency code'**
+  String get priceSourceQuote;
+
+  /// No description provided for @priceSourceClasses.
+  ///
+  /// In en, this message translates to:
+  /// **'Meant for'**
+  String get priceSourceClasses;
+
+  /// No description provided for @priceSourceNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes (optional)'**
+  String get priceSourceNotes;
+
+  /// No description provided for @priceSourceTestHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Test once with a symbol. Only the symbol is sent; nothing is saved as a price.'**
+  String get priceSourceTestHint;
+
+  /// No description provided for @priceSourceTest.
+  ///
+  /// In en, this message translates to:
+  /// **'Test'**
+  String get priceSourceTest;
+
+  /// No description provided for @priceSourceTestNeedsSymbol.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a symbol to test'**
+  String get priceSourceTestNeedsSymbol;
+
+  /// No description provided for @priceSourceTestFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Test failed'**
+  String get priceSourceTestFailed;
+
+  /// No description provided for @priceSourceErr.
+  ///
+  /// In en, this message translates to:
+  /// **'{code, select, name{Give it a name} id{Invalid id} url{URL is required} url_scheme{URL must start with https:// or http://} extract{Price path is required} css_or_regex{Give a CSS selector or a regex} regex{The regex is invalid} regex_price_group{The regex needs a group named price: (?<price>…)} quote{Currency code must be 3–5 capital letters, e.g. USD} other{Check the fields}}'**
+  String priceSourceErr(String code);
+
+  /// No description provided for @priceSourceAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'New source'**
+  String get priceSourceAdd;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -12,6 +12,7 @@ import '../../app/providers.dart';
 import '../../core/l10n_x.dart';
 import '../../theme/kaka_colors.dart';
 import 'price_parser_help_screen.dart';
+import 'price_source_editor_screen.dart';
 
 /// Enable / import / export pluggable price sources. All off by default except manual.
 class PriceSourcesScreen extends ConsumerStatefulWidget {
@@ -92,6 +93,7 @@ class _PriceSourcesScreenState extends ConsumerState<PriceSourcesScreen> {
             icon: const Icon(Icons.help_outline),
           ),
           IconButton(tooltip: l.priceImport, onPressed: _import, icon: const Icon(Icons.file_download_outlined)),
+          IconButton(tooltip: l.priceSourceAdd, onPressed: () => _openEditor(null), icon: const Icon(Icons.add)),
         ],
       ),
       body: ListView(
@@ -146,6 +148,11 @@ class _PriceSourcesScreenState extends ConsumerState<PriceSourcesScreen> {
                             label: Text(l.delete),
                           ),
                         TextButton(onPressed: () => _editBindingHints(s), child: Text(l.priceBind)),
+                        IconButton(
+                          tooltip: l.edit,
+                          onPressed: () => _openEditor(s),
+                          icon: const Icon(Icons.edit_outlined, size: 18),
+                        ),
                       ],
                     ),
                   ],
@@ -163,6 +170,9 @@ class _PriceSourcesScreenState extends ConsumerState<PriceSourcesScreen> {
       ),
     );
   }
+
+  Future<void> _openEditor(PriceSource? s) =>
+      Navigator.push<String>(context, MaterialPageRoute<String>(builder: (_) => PriceSourceEditorScreen(source: s)));
 
   Future<void> _editBindingHints(PriceSource s) async {
     final instruments = (ref.read(instrumentsProvider).value ?? const <Instrument>[])

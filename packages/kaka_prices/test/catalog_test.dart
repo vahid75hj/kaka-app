@@ -39,4 +39,48 @@ void main() {
     final parsed = PriceCatalog.parse(mixed);
     expect(parsed.sources.map((s) => s.id), ['ok']);
   });
+
+  test('validateSource explains what is missing in a user source', () {
+    PriceSource src({
+      String id = 'user_x',
+      PriceSourceKind kind = PriceSourceKind.httpJson,
+      String url = 'https://api.example.com/p?s={sym}',
+      String extract = r'$.price',
+      String css = '',
+      String regex = '',
+      String quote = 'USD',
+    }) => PriceSource(
+      id: id,
+      kind: kind,
+      nameEn: 'X',
+      nameFa: 'X',
+      classes: const ['crypto'],
+      url: url,
+      extract: extract,
+      cssSelector: css,
+      regex: regex,
+      quoteCurrency: quote,
+      builtin: false,
+    );
+    expect(PriceCatalog.validateSource(src()), isNull);
+    expect(PriceCatalog.validateSource(src(id: 'Bad Id')), 'id');
+    expect(PriceCatalog.validateSource(src(url: '')), 'url');
+    expect(PriceCatalog.validateSource(src(url: 'ftp://x/{sym}')), 'url_scheme');
+    expect(PriceCatalog.validateSource(src(extract: ' ')), 'extract');
+    expect(PriceCatalog.validateSource(src(kind: PriceSourceKind.httpCsv, extract: '')), 'extract');
+    expect(PriceCatalog.validateSource(src(kind: PriceSourceKind.httpHtml)), 'css_or_regex');
+    expect(PriceCatalog.validateSource(src(kind: PriceSourceKind.httpHtml, css: 'span.price')), isNull);
+    expect(PriceCatalog.validateSource(src(kind: PriceSourceKind.httpHtml, regex: '([0-9]+)')), 'regex_price_group');
+    expect(PriceCatalog.validateSource(src(kind: PriceSourceKind.httpHtml, regex: '(?<price>[0-9+')), 'regex');
+    expect(PriceCatalog.validateSource(src(quote: 'usd')), 'quote');
+    // A valid user source round-trips through the strict parser used on save.
+    final again = PriceCatalog.parseStrict(PriceCatalog.exportSource(src()), builtin: false).sources.single;
+    expect((again.id, again.url, again.builtin), ('user_x', 'https://api.example.com/p?s={sym}', false));
+  });
+
+  test('slugId makes unique ids from any name', () {
+    expect(PriceCatalog.slugId('My Exchange!'), 'user_my_exchange');
+    expect(PriceCatalog.slugId('صرافی من'), 'user_source');
+    expect(PriceCatalog.slugId('A', taken: {'user_a', 'user_a_2'}), 'user_a_3');
+  });
 }
