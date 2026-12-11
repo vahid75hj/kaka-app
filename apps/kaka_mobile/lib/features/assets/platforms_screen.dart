@@ -79,6 +79,8 @@ Future<void> editPlatform(BuildContext context, WidgetRef ref, [AssetPlatform? e
   final name = TextEditingController(text: existing?.name ?? '');
   var kind = existing?.kind ?? PlatformKind.exchange;
   var archived = existing?.archived ?? false;
+  final buyFee = TextEditingController(text: FeeProfile.formatPercent(existing?.buyFeePpm));
+  final sellFee = TextEditingController(text: FeeProfile.formatPercent(existing?.sellFeePpm));
   String? error;
   await showDialog<void>(
     context: context,
@@ -111,6 +113,21 @@ Future<void> editPlatform(BuildContext context, WidgetRef ref, [AssetPlatform? e
               ],
               onChanged: (v) => setState(() => kind = v!),
             ),
+            TextField(
+              controller: buyFee,
+              keyboardType: const TextInputType.numberWithOptions(decimal: true),
+              decoration: InputDecoration(labelText: l.platformBuyFee, suffixText: '%'),
+            ),
+            TextField(
+              controller: sellFee,
+              keyboardType: const TextInputType.numberWithOptions(decimal: true),
+              decoration: InputDecoration(
+                labelText: l.platformSellFee,
+                suffixText: '%',
+                helperText: l.platformFeeHint,
+                helperMaxLines: 3,
+              ),
+            ),
             if (existing != null)
               SwitchListTile(
                 contentPadding: EdgeInsets.zero,
@@ -124,13 +141,28 @@ Future<void> editPlatform(BuildContext context, WidgetRef ref, [AssetPlatform? e
           TextButton(onPressed: () => Navigator.pop(dc), child: Text(l.cancel)),
           FilledButton(
             onPressed: () async {
+              int? buy, sell;
+              try {
+                buy = FeeProfile.parsePercent(buyFee.text);
+                sell = FeeProfile.parsePercent(sellFee.text);
+              } on FormatException {
+                setState(() => error = l.platformFeeInvalid);
+                return;
+              }
               try {
                 await ref
                     .read(portfolioServiceProvider)
-                    .savePlatform(id: existing?.id, name: name.text, kind: kind, archived: archived);
+                    .savePlatform(
+                      id: existing?.id,
+                      name: name.text,
+                      kind: kind,
+                      archived: archived,
+                      buyFeePpm: buy,
+                      sellFeePpm: sell,
+                    );
                 if (dc.mounted) Navigator.pop(dc);
-              } on DomainException {
-                setState(() => error = l.errNameRequired);
+              } on DomainException catch (e) {
+                setState(() => error = e.code == 'platform.bad_fee' ? l.platformFeeInvalid : l.errNameRequired);
               }
             },
             child: Text(l.save),
@@ -140,4 +172,6 @@ Future<void> editPlatform(BuildContext context, WidgetRef ref, [AssetPlatform? e
     ),
   );
   name.dispose();
+  buyFee.dispose();
+  sellFee.dispose();
 }

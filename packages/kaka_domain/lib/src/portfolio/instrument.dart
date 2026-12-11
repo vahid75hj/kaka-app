@@ -86,11 +86,42 @@ enum PlatformKind { exchange, broker, wallet, app, bank, home, person, other }
 
 @immutable
 class AssetPlatform {
-  const AssetPlatform({required this.id, required this.name, required this.kind, this.archived = false});
+  const AssetPlatform({
+    required this.id,
+    required this.name,
+    required this.kind,
+    this.archived = false,
+    this.buyFeePpm,
+    this.sellFeePpm,
+  });
   final String id;
   final String name;
   final PlatformKind kind;
   final bool archived;
+
+  /// v10: default fee for buys / sells here, in millionths of the trade total
+  /// (0.25% = 2500). Sell may include taxes. Only prefills forms; never forced.
+  final int? buyFeePpm;
+  final int? sellFeePpm;
+}
+
+/// Default fee suggestions from a platform's profile.
+abstract final class FeeProfile {
+  /// "0.3712" (percent, Persian digits ok) → 3712 ppm; empty → null.
+  static int? parsePercent(String raw) {
+    if (raw.trim().isEmpty) return null;
+    final ppm = Qty.parse(raw, 4);
+    if (ppm > 1000000) throw const FormatException('fee.too_high');
+    return ppm;
+  }
+
+  static String formatPercent(int? ppm) => ppm == null ? '' : Qty.format(ppm, 4);
+
+  /// Fee on [totalMinor] at [ppm], rounded half up; null without a profile.
+  static int? feeFor(int totalMinor, int? ppm) {
+    if (ppm == null || totalMinor <= 0) return null;
+    return ((BigInt.from(totalMinor) * BigInt.from(ppm) + BigInt.from(500000)) ~/ BigInt.from(1000000)).toInt();
+  }
 }
 
 /// Exact quantities: integers with a per-instrument number of decimals.

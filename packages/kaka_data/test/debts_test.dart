@@ -78,6 +78,8 @@ void main() {
     final ledger = LedgerService(DriftAccountRepository(db), DriftTransactionRepository(db));
     await ledger.createAccount(name: 'Bank', type: AccountType.asset, currency: Currency.irr);
     await db.customStatement('ALTER TABLE accounts DROP COLUMN role');
+    await db.customStatement('ALTER TABLE platforms DROP COLUMN buy_fee_ppm');
+    await db.customStatement('ALTER TABLE platforms DROP COLUMN sell_fee_ppm');
     await db.customStatement('PRAGMA user_version = 8');
     await db.close();
 
@@ -85,6 +87,30 @@ void main() {
     addTearDown(db.close);
     final all = await DriftAccountRepository(db).getAll();
     expect(all.single.role, AccountRole.normal);
-    expect(db.schemaVersion, 9);
+    expect(db.schemaVersion, 10);
+  });
+
+  test('v9 ledger upgrades to v10; platform fee profiles round-trip', () async {
+    final dir = Directory.systemTemp.createTempSync('kaka_v9');
+    addTearDown(() => dir.deleteSync(recursive: true));
+    final file = File('${dir.path}/l.db');
+    var db = KakaDatabase.open(file, key: 'k');
+    var repo = DriftPortfolioRepository(db);
+    await repo.upsertPlatform(const AssetPlatform(id: 'p', name: 'Broker', kind: PlatformKind.broker));
+    await db.customStatement('ALTER TABLE platforms DROP COLUMN buy_fee_ppm');
+    await db.customStatement('ALTER TABLE platforms DROP COLUMN sell_fee_ppm');
+    await db.customStatement('PRAGMA user_version = 9');
+    await db.close();
+
+    db = KakaDatabase.open(file, key: 'k');
+    addTearDown(db.close);
+    repo = DriftPortfolioRepository(db);
+    expect((await repo.watchPlatforms().first).single.buyFeePpm, isNull);
+    await repo.upsertPlatform(
+      const AssetPlatform(id: 'p', name: 'Broker', kind: PlatformKind.broker, buyFeePpm: 3712, sellFeePpm: 8800),
+    );
+    final p = (await repo.watchPlatforms().first).single;
+    expect((p.buyFeePpm, p.sellFeePpm), (3712, 8800));
+    expect(db.schemaVersion, 10);
   });
 }

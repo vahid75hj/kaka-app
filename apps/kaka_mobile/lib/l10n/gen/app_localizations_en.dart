@@ -1681,4 +1681,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String peopleCount(int n) {
     return '$n people';
   }
+
+  @override
+  String feeFromProfile(String pct) {
+    return 'Suggested from this place\'s fee profile ($pct%) — edit if different';
+  }
+
+  @override
+  String get platformBuyFee => 'Default buy fee (optional)';
+
+  @override
+  String get platformSellFee => 'Default sell fee + tax (optional)';
+
+  @override
+  String get platformFeeHint => 'Percent of the trade total, e.g. 0.25. Only pre-fills the fee in buy/sell forms.';
+
+  @override
+  String get platformFeeInvalid => 'Fee must be a percent between 0 and 100 (up to 4 decimals)';
 }

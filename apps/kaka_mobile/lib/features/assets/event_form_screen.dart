@@ -93,6 +93,30 @@ class _EventFormScreenState extends ConsumerState<EventFormScreen> {
   String? _error;
   bool _busy = false;
 
+  /// The fee was typed by the user; profile suggestions stop overwriting it.
+  bool _feeTouched = false;
+
+  /// Percent shown under the fee when it came from the platform profile.
+  String? _feeFromProfile;
+
+  void _autoFee() {
+    if (_feeTouched || (_kind != EventKind.buy && _kind != EventKind.sell)) return;
+    final p = (ref.read(platformsProvider).value ?? const <AssetPlatform>[])
+        .where((x) => x.id == _platformId)
+        .firstOrNull;
+    final ppm = _kind == EventKind.buy ? p?.buyFeePpm : p?.sellFeePpm;
+    final total = _parseMoney(_total);
+    final fee = total == null || total < 0 ? null : FeeProfile.feeFor(total, ppm);
+    if (fee == null) {
+      if (_feeFromProfile != null) _fee.clear();
+      _feeFromProfile = null;
+      return;
+    }
+    final f = ref.read(formatProvider);
+    _fee.text = f.number(Money(fee, _cur));
+    _feeFromProfile = f.digits(FeeProfile.formatPercent(ppm));
+  }
+
   @override
   void initState() {
     super.initState();
@@ -321,7 +345,10 @@ class _EventFormScreenState extends ConsumerState<EventFormScreen> {
                 ButtonSegment(value: EventKind.sell, label: Text(l.sell)),
               ],
               selected: {_kind},
-              onSelectionChanged: (v) => setState(() => _kind = v.first),
+              onSelectionChanged: (v) => setState(() {
+                _kind = v.first;
+                _autoFee();
+              }),
             ),
           InstrumentPicker(
             value: i,
@@ -339,7 +366,10 @@ class _EventFormScreenState extends ConsumerState<EventFormScreen> {
                 DropdownMenuItem(value: null, child: Text(l.noPlatform)),
                 for (final p in platforms) DropdownMenuItem(value: p.id, child: Text(p.name)),
               ],
-              onChanged: (v) => setState(() => _platformId = v),
+              onChanged: (v) => setState(() {
+                _platformId = v;
+                _autoFee();
+              }),
             ),
           if (_kind == EventKind.income)
             SwitchListTile(
@@ -438,7 +468,7 @@ class _EventFormScreenState extends ConsumerState<EventFormScreen> {
             TextField(
               controller: _total,
               keyboardType: const TextInputType.numberWithOptions(decimal: true),
-              onChanged: (_) => setState(() {}),
+              onChanged: (_) => setState(_autoFee),
               decoration: InputDecoration(
                 labelText: _usesCash && _cash == null && _kind != EventKind.income
                     ? '$totalLabel (${l.optional})'
@@ -457,9 +487,15 @@ class _EventFormScreenState extends ConsumerState<EventFormScreen> {
             TextField(
               controller: _fee,
               keyboardType: const TextInputType.numberWithOptions(decimal: true),
+              onChanged: (_) => setState(() {
+                _feeTouched = true;
+                _feeFromProfile = null;
+              }),
               decoration: InputDecoration(
                 labelText: l.feeOptional,
-                helperText: _kind == EventKind.buy ? l.feeIncludedBuy : l.feeIncludedSell,
+                helperText: _feeFromProfile != null
+                    ? l.feeFromProfile(_feeFromProfile!)
+                    : (_kind == EventKind.buy ? l.feeIncludedBuy : l.feeIncludedSell),
                 suffixText: f.symbol(_cur),
               ),
             ),

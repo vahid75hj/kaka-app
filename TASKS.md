@@ -81,6 +81,7 @@ Phases: **MVP-1** = first usable APK · **MVP-2** = v0.1 feature-complete · **L
 - [x] Composite price formulas (symbols × rates × numbers, exact, dated by oldest leg, schema v8) — v0.8.2
 - [x] Custom price-source editor (create/edit/copy JSON, CSV, HTML sources; one-shot test preview; export)
 - [x] People balances: money others owe you / you owe (record, partial settle, void, in net worth; schema v9)
+- [x] Platform fee profiles (default buy fee / sell fee+tax %, pre-filled in buy/sell forms; schema v10)
 - [ ] later: platform-linked cash accounts, loans module, real-device QA
 - [ ] Portfolio later: price-source catalog (online, opt-in), AI/MCP portfolio tools, Sheets tabs, broker/exchange CSV import, XIRR
 

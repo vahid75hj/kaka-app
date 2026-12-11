@@ -136,6 +136,9 @@ class Platforms extends Table {
   TextColumn get name => text()();
   TextColumn get kind => text()();
   BoolColumn get archived => boolean().withDefault(const Constant(false))();
+  // v10: default fee profile (millionths of the trade total)
+  IntColumn get buyFeePpm => integer().nullable()();
+  IntColumn get sellFeePpm => integer().nullable()();
 
   @override
   Set<Column> get primaryKey => {id};

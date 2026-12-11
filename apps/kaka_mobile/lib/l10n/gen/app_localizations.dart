@@ -3181,6 +3181,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{n} people'**
   String peopleCount(int n);
+
+  /// No description provided for @feeFromProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested from this place\'s fee profile ({pct}%) — edit if different'**
+  String feeFromProfile(String pct);
+
+  /// No description provided for @platformBuyFee.
+  ///
+  /// In en, this message translates to:
+  /// **'Default buy fee (optional)'**
+  String get platformBuyFee;
+
+  /// No description provided for @platformSellFee.
+  ///
+  /// In en, this message translates to:
+  /// **'Default sell fee + tax (optional)'**
+  String get platformSellFee;
+
+  /// No description provided for @platformFeeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Percent of the trade total, e.g. 0.25. Only pre-fills the fee in buy/sell forms.'**
+  String get platformFeeHint;
+
+  /// No description provided for @platformFeeInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Fee must be a percent between 0 and 100 (up to 4 decimals)'**
+  String get platformFeeInvalid;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

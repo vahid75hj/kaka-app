@@ -1674,4 +1674,21 @@ class AppLocalizationsFa extends AppLocalizations {
   String peopleCount(int n) {
     return '$n نفر';
   }
+
+  @override
+  String feeFromProfile(String pct) {
+    return 'پیشنهاد از پروفایل کارمزد این مکان ($pct٪)؛ اگر فرق دارد عوضش کن';
+  }
+
+  @override
+  String get platformBuyFee => 'کارمزد پیش‌فرض خرید (اختیاری)';
+
+  @override
+  String get platformSellFee => 'کارمزد + مالیات پیش‌فرض فروش (اختیاری)';
+
+  @override
+  String get platformFeeHint => 'درصدی از مبلغ معامله، مثلاً 0.25. فقط کارمزد فرم خرید/فروش را از پیش پر می‌کند.';
+
+  @override
+  String get platformFeeInvalid => 'کارمزد باید درصدی بین ۰ تا ۱۰۰ باشد (حداکثر ۴ رقم اعشار)';
 }

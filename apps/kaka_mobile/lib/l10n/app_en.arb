@@ -763,5 +763,17 @@
         "type": "int"
       }
     }
-  }
+  },
+  "feeFromProfile": "Suggested from this place's fee profile ({pct}%) — edit if different",
+  "@feeFromProfile": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "platformBuyFee": "Default buy fee (optional)",
+  "platformSellFee": "Default sell fee + tax (optional)",
+  "platformFeeHint": "Percent of the trade total, e.g. 0.25. Only pre-fills the fee in buy/sell forms.",
+  "platformFeeInvalid": "Fee must be a percent between 0 and 100 (up to 4 decimals)"
 }

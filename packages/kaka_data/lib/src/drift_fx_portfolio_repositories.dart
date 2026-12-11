@@ -94,6 +94,8 @@ class DriftPortfolioRepository implements PortfolioRepository {
               name: r.name,
               kind: PlatformKind.values.asNameMap()[r.kind] ?? PlatformKind.other,
               archived: r.archived,
+              buyFeePpm: r.buyFeePpm,
+              sellFeePpm: r.sellFeePpm,
             ),
         ],
       );
@@ -101,7 +103,14 @@ class DriftPortfolioRepository implements PortfolioRepository {
   Future<void> upsertPlatform(AssetPlatform p) => _db
       .into(_db.platforms)
       .insertOnConflictUpdate(
-        PlatformsCompanion.insert(id: p.id, name: p.name, kind: p.kind.name, archived: Value(p.archived)),
+        PlatformsCompanion.insert(
+          id: p.id,
+          name: p.name,
+          kind: p.kind.name,
+          archived: Value(p.archived),
+          buyFeePpm: Value(p.buyFeePpm),
+          sellFeePpm: Value(p.sellFeePpm),
+        ),
       );
 
   static PortfolioEvent _event(PortfolioEventRow r) => PortfolioEvent(

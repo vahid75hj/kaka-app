@@ -3351,8 +3351,26 @@ class $PlatformsTable extends Platforms with TableInfo<$PlatformsTable, Platform
     defaultConstraints: GeneratedColumn.constraintIsAlways('CHECK ("archived" IN (0, 1))'),
     defaultValue: const Constant(false),
   );
+  static const VerificationMeta _buyFeePpmMeta = const VerificationMeta('buyFeePpm');
   @override
-  List<GeneratedColumn> get $columns => [id, name, kind, archived];
+  late final GeneratedColumn<int> buyFeePpm = GeneratedColumn<int>(
+    'buy_fee_ppm',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _sellFeePpmMeta = const VerificationMeta('sellFeePpm');
+  @override
+  late final GeneratedColumn<int> sellFeePpm = GeneratedColumn<int>(
+    'sell_fee_ppm',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [id, name, kind, archived, buyFeePpm, sellFeePpm];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
@@ -3380,6 +3398,12 @@ class $PlatformsTable extends Platforms with TableInfo<$PlatformsTable, Platform
     if (data.containsKey('archived')) {
       context.handle(_archivedMeta, archived.isAcceptableOrUnknown(data['archived']!, _archivedMeta));
     }
+    if (data.containsKey('buy_fee_ppm')) {
+      context.handle(_buyFeePpmMeta, buyFeePpm.isAcceptableOrUnknown(data['buy_fee_ppm']!, _buyFeePpmMeta));
+    }
+    if (data.containsKey('sell_fee_ppm')) {
+      context.handle(_sellFeePpmMeta, sellFeePpm.isAcceptableOrUnknown(data['sell_fee_ppm']!, _sellFeePpmMeta));
+    }
     return context;
   }
 
@@ -3393,6 +3417,8 @@ class $PlatformsTable extends Platforms with TableInfo<$PlatformsTable, Platform
       name: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}name'])!,
       kind: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}kind'])!,
       archived: attachedDatabase.typeMapping.read(DriftSqlType.bool, data['${effectivePrefix}archived'])!,
+      buyFeePpm: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}buy_fee_ppm']),
+      sellFeePpm: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}sell_fee_ppm']),
     );
   }
 
@@ -3407,7 +3433,16 @@ class PlatformRow extends DataClass implements Insertable<PlatformRow> {
   final String name;
   final String kind;
   final bool archived;
-  const PlatformRow({required this.id, required this.name, required this.kind, required this.archived});
+  final int? buyFeePpm;
+  final int? sellFeePpm;
+  const PlatformRow({
+    required this.id,
+    required this.name,
+    required this.kind,
+    required this.archived,
+    this.buyFeePpm,
+    this.sellFeePpm,
+  });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -3415,11 +3450,24 @@ class PlatformRow extends DataClass implements Insertable<PlatformRow> {
     map['name'] = Variable<String>(name);
     map['kind'] = Variable<String>(kind);
     map['archived'] = Variable<bool>(archived);
+    if (!nullToAbsent || buyFeePpm != null) {
+      map['buy_fee_ppm'] = Variable<int>(buyFeePpm);
+    }
+    if (!nullToAbsent || sellFeePpm != null) {
+      map['sell_fee_ppm'] = Variable<int>(sellFeePpm);
+    }
     return map;
   }
 
   PlatformsCompanion toCompanion(bool nullToAbsent) {
-    return PlatformsCompanion(id: Value(id), name: Value(name), kind: Value(kind), archived: Value(archived));
+    return PlatformsCompanion(
+      id: Value(id),
+      name: Value(name),
+      kind: Value(kind),
+      archived: Value(archived),
+      buyFeePpm: buyFeePpm == null && nullToAbsent ? const Value.absent() : Value(buyFeePpm),
+      sellFeePpm: sellFeePpm == null && nullToAbsent ? const Value.absent() : Value(sellFeePpm),
+    );
   }
 
   factory PlatformRow.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
@@ -3429,6 +3477,8 @@ class PlatformRow extends DataClass implements Insertable<PlatformRow> {
       name: serializer.fromJson<String>(json['name']),
       kind: serializer.fromJson<String>(json['kind']),
       archived: serializer.fromJson<bool>(json['archived']),
+      buyFeePpm: serializer.fromJson<int?>(json['buyFeePpm']),
+      sellFeePpm: serializer.fromJson<int?>(json['sellFeePpm']),
     );
   }
   @override
@@ -3439,14 +3489,25 @@ class PlatformRow extends DataClass implements Insertable<PlatformRow> {
       'name': serializer.toJson<String>(name),
       'kind': serializer.toJson<String>(kind),
       'archived': serializer.toJson<bool>(archived),
+      'buyFeePpm': serializer.toJson<int?>(buyFeePpm),
+      'sellFeePpm': serializer.toJson<int?>(sellFeePpm),
     };
   }
 
-  PlatformRow copyWith({String? id, String? name, String? kind, bool? archived}) => PlatformRow(
+  PlatformRow copyWith({
+    String? id,
+    String? name,
+    String? kind,
+    bool? archived,
+    Value<int?> buyFeePpm = const Value.absent(),
+    Value<int?> sellFeePpm = const Value.absent(),
+  }) => PlatformRow(
     id: id ?? this.id,
     name: name ?? this.name,
     kind: kind ?? this.kind,
     archived: archived ?? this.archived,
+    buyFeePpm: buyFeePpm.present ? buyFeePpm.value : this.buyFeePpm,
+    sellFeePpm: sellFeePpm.present ? sellFeePpm.value : this.sellFeePpm,
   );
   PlatformRow copyWithCompanion(PlatformsCompanion data) {
     return PlatformRow(
@@ -3454,6 +3515,8 @@ class PlatformRow extends DataClass implements Insertable<PlatformRow> {
       name: data.name.present ? data.name.value : this.name,
       kind: data.kind.present ? data.kind.value : this.kind,
       archived: data.archived.present ? data.archived.value : this.archived,
+      buyFeePpm: data.buyFeePpm.present ? data.buyFeePpm.value : this.buyFeePpm,
+      sellFeePpm: data.sellFeePpm.present ? data.sellFeePpm.value : this.sellFeePpm,
     );
   }
 
@@ -3463,13 +3526,15 @@ class PlatformRow extends DataClass implements Insertable<PlatformRow> {
           ..write('id: $id, ')
           ..write('name: $name, ')
           ..write('kind: $kind, ')
-          ..write('archived: $archived')
+          ..write('archived: $archived, ')
+          ..write('buyFeePpm: $buyFeePpm, ')
+          ..write('sellFeePpm: $sellFeePpm')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(id, name, kind, archived);
+  int get hashCode => Object.hash(id, name, kind, archived, buyFeePpm, sellFeePpm);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -3477,7 +3542,9 @@ class PlatformRow extends DataClass implements Insertable<PlatformRow> {
           other.id == this.id &&
           other.name == this.name &&
           other.kind == this.kind &&
-          other.archived == this.archived);
+          other.archived == this.archived &&
+          other.buyFeePpm == this.buyFeePpm &&
+          other.sellFeePpm == this.sellFeePpm);
 }
 
 class PlatformsCompanion extends UpdateCompanion<PlatformRow> {
@@ -3485,12 +3552,16 @@ class PlatformsCompanion extends UpdateCompanion<PlatformRow> {
   final Value<String> name;
   final Value<String> kind;
   final Value<bool> archived;
+  final Value<int?> buyFeePpm;
+  final Value<int?> sellFeePpm;
   final Value<int> rowid;
   const PlatformsCompanion({
     this.id = const Value.absent(),
     this.name = const Value.absent(),
     this.kind = const Value.absent(),
     this.archived = const Value.absent(),
+    this.buyFeePpm = const Value.absent(),
+    this.sellFeePpm = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   PlatformsCompanion.insert({
@@ -3498,6 +3569,8 @@ class PlatformsCompanion extends UpdateCompanion<PlatformRow> {
     required String name,
     required String kind,
     this.archived = const Value.absent(),
+    this.buyFeePpm = const Value.absent(),
+    this.sellFeePpm = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
        name = Value(name),
@@ -3507,6 +3580,8 @@ class PlatformsCompanion extends UpdateCompanion<PlatformRow> {
     Expression<String>? name,
     Expression<String>? kind,
     Expression<bool>? archived,
+    Expression<int>? buyFeePpm,
+    Expression<int>? sellFeePpm,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -3514,6 +3589,8 @@ class PlatformsCompanion extends UpdateCompanion<PlatformRow> {
       if (name != null) 'name': name,
       if (kind != null) 'kind': kind,
       if (archived != null) 'archived': archived,
+      if (buyFeePpm != null) 'buy_fee_ppm': buyFeePpm,
+      if (sellFeePpm != null) 'sell_fee_ppm': sellFeePpm,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -3523,6 +3600,8 @@ class PlatformsCompanion extends UpdateCompanion<PlatformRow> {
     Value<String>? name,
     Value<String>? kind,
     Value<bool>? archived,
+    Value<int?>? buyFeePpm,
+    Value<int?>? sellFeePpm,
     Value<int>? rowid,
   }) {
     return PlatformsCompanion(
@@ -3530,6 +3609,8 @@ class PlatformsCompanion extends UpdateCompanion<PlatformRow> {
       name: name ?? this.name,
       kind: kind ?? this.kind,
       archived: archived ?? this.archived,
+      buyFeePpm: buyFeePpm ?? this.buyFeePpm,
+      sellFeePpm: sellFeePpm ?? this.sellFeePpm,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -3549,6 +3630,12 @@ class PlatformsCompanion extends UpdateCompanion<PlatformRow> {
     if (archived.present) {
       map['archived'] = Variable<bool>(archived.value);
     }
+    if (buyFeePpm.present) {
+      map['buy_fee_ppm'] = Variable<int>(buyFeePpm.value);
+    }
+    if (sellFeePpm.present) {
+      map['sell_fee_ppm'] = Variable<int>(sellFeePpm.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -3562,6 +3649,8 @@ class PlatformsCompanion extends UpdateCompanion<PlatformRow> {
           ..write('name: $name, ')
           ..write('kind: $kind, ')
           ..write('archived: $archived, ')
+          ..write('buyFeePpm: $buyFeePpm, ')
+          ..write('sellFeePpm: $sellFeePpm, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -9378,6 +9467,8 @@ typedef $$PlatformsTableCreateCompanionBuilder =
       required String name,
       required String kind,
       Value<bool> archived,
+      Value<int?> buyFeePpm,
+      Value<int?> sellFeePpm,
       Value<int> rowid,
     });
 typedef $$PlatformsTableUpdateCompanionBuilder =
@@ -9386,6 +9477,8 @@ typedef $$PlatformsTableUpdateCompanionBuilder =
       Value<String> name,
       Value<String> kind,
       Value<bool> archived,
+      Value<int?> buyFeePpm,
+      Value<int?> sellFeePpm,
       Value<int> rowid,
     });
 
@@ -9405,6 +9498,12 @@ class $$PlatformsTableFilterComposer extends Composer<_$KakaDatabase, $Platforms
 
   ColumnFilters<bool> get archived =>
       $composableBuilder(column: $table.archived, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get buyFeePpm =>
+      $composableBuilder(column: $table.buyFeePpm, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get sellFeePpm =>
+      $composableBuilder(column: $table.sellFeePpm, builder: (column) => ColumnFilters(column));
 }
 
 class $$PlatformsTableOrderingComposer extends Composer<_$KakaDatabase, $PlatformsTable> {
@@ -9425,6 +9524,12 @@ class $$PlatformsTableOrderingComposer extends Composer<_$KakaDatabase, $Platfor
 
   ColumnOrderings<bool> get archived =>
       $composableBuilder(column: $table.archived, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get buyFeePpm =>
+      $composableBuilder(column: $table.buyFeePpm, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get sellFeePpm =>
+      $composableBuilder(column: $table.sellFeePpm, builder: (column) => ColumnOrderings(column));
 }
 
 class $$PlatformsTableAnnotationComposer extends Composer<_$KakaDatabase, $PlatformsTable> {
@@ -9442,6 +9547,10 @@ class $$PlatformsTableAnnotationComposer extends Composer<_$KakaDatabase, $Platf
   GeneratedColumn<String> get kind => $composableBuilder(column: $table.kind, builder: (column) => column);
 
   GeneratedColumn<bool> get archived => $composableBuilder(column: $table.archived, builder: (column) => column);
+
+  GeneratedColumn<int> get buyFeePpm => $composableBuilder(column: $table.buyFeePpm, builder: (column) => column);
+
+  GeneratedColumn<int> get sellFeePpm => $composableBuilder(column: $table.sellFeePpm, builder: (column) => column);
 }
 
 class $$PlatformsTableTableManager
@@ -9473,16 +9582,36 @@ class $$PlatformsTableTableManager
                 Value<String> name = const Value.absent(),
                 Value<String> kind = const Value.absent(),
                 Value<bool> archived = const Value.absent(),
+                Value<int?> buyFeePpm = const Value.absent(),
+                Value<int?> sellFeePpm = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
-              }) => PlatformsCompanion(id: id, name: name, kind: kind, archived: archived, rowid: rowid),
+              }) => PlatformsCompanion(
+                id: id,
+                name: name,
+                kind: kind,
+                archived: archived,
+                buyFeePpm: buyFeePpm,
+                sellFeePpm: sellFeePpm,
+                rowid: rowid,
+              ),
           createCompanionCallback:
               ({
                 required String id,
                 required String name,
                 required String kind,
                 Value<bool> archived = const Value.absent(),
+                Value<int?> buyFeePpm = const Value.absent(),
+                Value<int?> sellFeePpm = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
-              }) => PlatformsCompanion.insert(id: id, name: name, kind: kind, archived: archived, rowid: rowid),
+              }) => PlatformsCompanion.insert(
+                id: id,
+                name: name,
+                kind: kind,
+                archived: archived,
+                buyFeePpm: buyFeePpm,
+                sellFeePpm: sellFeePpm,
+                rowid: rowid,
+              ),
           withReferenceMapper: (p0) => p0
               .map(
                 (e) => (

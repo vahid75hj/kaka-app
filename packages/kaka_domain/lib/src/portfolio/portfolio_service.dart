@@ -45,9 +45,21 @@ class PortfolioService {
     required String name,
     required PlatformKind kind,
     bool archived = false,
+    int? buyFeePpm,
+    int? sellFeePpm,
   }) async {
     if (name.trim().isEmpty) throw const DomainException('platform.name_required');
-    final p = AssetPlatform(id: id ?? Ids.next(), name: name.trim(), kind: kind, archived: archived);
+    for (final v in [buyFeePpm, sellFeePpm]) {
+      if (v != null && (v < 0 || v > 1000000)) throw const DomainException('platform.bad_fee');
+    }
+    final p = AssetPlatform(
+      id: id ?? Ids.next(),
+      name: name.trim(),
+      kind: kind,
+      archived: archived,
+      buyFeePpm: buyFeePpm,
+      sellFeePpm: sellFeePpm,
+    );
     await _repo.upsertPlatform(p);
     return p;
   }
