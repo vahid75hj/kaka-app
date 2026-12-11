@@ -1473,4 +1473,49 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get pricePreviewTitle => 'قیمت خوانده‌شده';
+
+  @override
+  String get priceFormula => 'فرمول قیمت';
+
+  @override
+  String get priceFormulaHelp =>
+      'این قیمت را از قیمت‌های دیگر بساز: نماد دارایی‌هایت، کد ارزها (آخرین نرخ به ارز پایه) و عدد، فقط با * و /. چیزی حدس زده نمی‌شود: اگر بخشی قیمت نداشته باشد، قیمتی ساخته نمی‌شود.';
+
+  @override
+  String priceFormulaSymbols(String list) {
+    return 'قابل استفاده: $list';
+  }
+
+  @override
+  String formulaUnknown(String token) {
+    return 'نماد ناشناخته: $token';
+  }
+
+  @override
+  String formulaMissing(String token) {
+    return 'هنوز قیمت یا نرخی برای $token نیست';
+  }
+
+  @override
+  String get formulaNeedsPrice => 'دست‌کم یک دارایی یا ارز بگذار، نه فقط عدد';
+
+  @override
+  String get formulaCycle => 'فرمول به خودش برمی‌گردد';
+
+  @override
+  String get formulaDivZero => 'تقسیم بر صفر';
+
+  @override
+  String get formulaNotPositive => 'نتیجه قیمت مثبتی نیست';
+
+  @override
+  String get formulaSyntax => 'نماد و عدد را با * یا / به هم وصل کن';
+
+  @override
+  String get formulaRemove => 'حذف';
+
+  @override
+  String formulaDerivedCount(int n) {
+    return '$n قیمت مرکب به‌روز شد';
+  }
 }

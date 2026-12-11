@@ -1,4 +1,3 @@
-
 /// Walks a tiny JSONPath subset: `$.a.b`, `$.a['key-1']`, `$.a[0]`, mixed.
 Object? jsonPath(Object? root, String path) {
   var p = path.trim();
@@ -78,7 +77,10 @@ String? cssSelect(String html, String selector, {String attribute = ''}) {
   final all = _parseElements(html);
   var pool = all;
   for (var i = 0; i < parts.length; i++) {
-    final matched = [for (final e in pool) if (_matchesSimple(e, parts[i])) e];
+    final matched = [
+      for (final e in pool)
+        if (_matchesSimple(e, parts[i])) e,
+    ];
     if (matched.isEmpty) return null;
     if (i == parts.length - 1) {
       final el = matched.first;
@@ -131,7 +133,10 @@ class _El {
 /// Stack-based tag scan so nested spans (tgju) resolve correctly.
 List<_El> _parseElements(String html) {
   final out = <_El>[];
-  final token = RegExp(r'''<!--[\s\S]*?-->|</([A-Za-z][\w:-]*)\s*>|<([A-Za-z][\w:-]*)(\s[^>]*)?(/?)\s*>''', caseSensitive: false);
+  final token = RegExp(
+    r'''<!--[\s\S]*?-->|</([A-Za-z][\w:-]*)\s*>|<([A-Za-z][\w:-]*)(\s[^>]*)?(/?)\s*>''',
+    caseSensitive: false,
+  );
   final stack = <({String tag, int openStart, int openEnd, Map<String, String> attrs})>[];
   for (final m in token.allMatches(html)) {
     final whole = m.group(0)!;
@@ -162,9 +167,7 @@ List<_El> _parseElements(String html) {
     final attrs = _parseAttrs(m.group(3) ?? '');
     final selfClosing = (m.group(4) == '/') || _void.contains(openTag);
     if (selfClosing) {
-      out.add(
-        _El(tag: openTag, attrs: attrs, text: '', openStart: m.start, openEnd: m.end, closeEnd: m.end),
-      );
+      out.add(_El(tag: openTag, attrs: attrs, text: '', openStart: m.start, openEnd: m.end, closeEnd: m.end));
     } else {
       stack.add((tag: openTag, openStart: m.start, openEnd: m.end, attrs: attrs));
     }
@@ -173,7 +176,20 @@ List<_El> _parseElements(String html) {
 }
 
 const _void = {
-  'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'param', 'source', 'track', 'wbr',
+  'area',
+  'base',
+  'br',
+  'col',
+  'embed',
+  'hr',
+  'img',
+  'input',
+  'link',
+  'meta',
+  'param',
+  'source',
+  'track',
+  'wbr',
 };
 
 Map<String, String> _parseAttrs(String s) {

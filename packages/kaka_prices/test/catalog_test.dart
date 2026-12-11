@@ -18,15 +18,15 @@ void main() {
   test('bad catalog is rejected', () {
     expect(() => PriceCatalog.parseStrict('{"schema_version":99,"sources":[]}'), throwsFormatException);
     expect(
-      () => PriceCatalog.parseStrict('{"schema_version":1,"catalog_version":"x","sources":[{"id":"x","kind":"http_json","name":{"en":"x","fa":"x"},"classes":[]}]}'),
+      () => PriceCatalog.parseStrict(
+        '{"schema_version":1,"catalog_version":"x","sources":[{"id":"x","kind":"http_json","name":{"en":"x","fa":"x"},"classes":[]}]}',
+      ),
       throwsFormatException,
     );
   });
 
   test('import skips unknown kinds and round-trips export', () {
-    final exported = PriceCatalog.exportSource(
-      PriceCatalog.parseStrict(bundled).byId('coingecko_simple')!,
-    );
+    final exported = PriceCatalog.exportSource(PriceCatalog.parseStrict(bundled).byId('coingecko_simple')!);
     final imported = PriceCatalog.parse(exported);
     expect(imported.sources.single.id, 'coingecko_simple');
     expect(imported.sources.single.builtin, isFalse);

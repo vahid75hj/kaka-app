@@ -255,8 +255,9 @@ class DriftPriceBindingStore {
     required String symbol,
     int priority = 100,
     bool enabled = true,
-  }) =>
-      _db.into(_db.priceBindings).insertOnConflictUpdate(
+  }) => _db
+      .into(_db.priceBindings)
+      .insertOnConflictUpdate(
         PriceBindingsCompanion.insert(
           id: id,
           instrumentId: instrumentId,
@@ -310,7 +311,33 @@ class DriftPriceSourceEnabledStore {
     return {for (final e in decoded) '$e'};
   });
 
-  Future<void> save(Set<String> ids) => _db
-      .into(_db.settings)
-      .insertOnConflictUpdate(SettingRow(key: _key, value: jsonEncode(ids.toList()..sort())));
+  Future<void> save(Set<String> ids) =>
+      _db.into(_db.settings).insertOnConflictUpdate(SettingRow(key: _key, value: jsonEncode(ids.toList()..sort())));
+}
+
+/// v8: composite price formulas (one per instrument).
+class DriftPriceFormulaStore {
+  DriftPriceFormulaStore(this._db);
+  final KakaDatabase _db;
+
+  static PriceFormula _map(PriceFormulaRow r) => PriceFormula(
+    instrumentId: r.instrumentId,
+    expr: r.expr,
+    currency: Currency.byCode(r.currency),
+    enabled: r.enabled,
+  );
+
+  Stream<List<PriceFormula>> watchAll() =>
+      _db.select(_db.priceFormulas).watch().map((rows) => [for (final r in rows) _map(r)]);
+
+  Future<List<PriceFormula>> getAll() async => [for (final r in await _db.select(_db.priceFormulas).get()) _map(r)];
+
+  Future<void> upsert(PriceFormula f) => _db
+      .into(_db.priceFormulas)
+      .insertOnConflictUpdate(
+        PriceFormulaRow(instrumentId: f.instrumentId, expr: f.expr, currency: f.currency.code, enabled: f.enabled),
+      );
+
+  Future<void> delete(String instrumentId) =>
+      (_db.delete(_db.priceFormulas)..where((r) => r.instrumentId.equals(instrumentId))).go();
 }

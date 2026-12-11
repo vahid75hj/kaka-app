@@ -132,6 +132,7 @@ class LedgerSnapshot {
     'recurring_rules',
     'price_bindings',
     'user_price_sources',
+    'price_formulas',
   ];
 
   Future<Map<String, Object?>> export({DateTime? now}) async => {

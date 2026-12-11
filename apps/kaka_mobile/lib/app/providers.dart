@@ -203,19 +203,22 @@ final priceSourceEnabledProvider = StreamProvider<Set<String>>(
 );
 
 final priceBindingsProvider = StreamProvider<List<PriceBinding>>((ref) {
-  return ref.watch(priceBindingStoreProvider).watchAll().map(
-    (rows) => [
-      for (final r in rows)
-        PriceBinding(
-          id: r.id,
-          instrumentId: r.instrumentId,
-          sourceId: r.sourceId,
-          symbol: r.symbol,
-          priority: r.priority,
-          enabled: r.enabled,
-        ),
-    ],
-  );
+  return ref
+      .watch(priceBindingStoreProvider)
+      .watchAll()
+      .map(
+        (rows) => [
+          for (final r in rows)
+            PriceBinding(
+              id: r.id,
+              instrumentId: r.instrumentId,
+              sourceId: r.sourceId,
+              symbol: r.symbol,
+              priority: r.priority,
+              enabled: r.enabled,
+            ),
+        ],
+      );
 });
 
 final userPriceSourcesProvider = StreamProvider<List<PriceSource>>((ref) {
@@ -239,3 +242,12 @@ final priceCatalogProvider = FutureProvider<PriceCatalog>((ref) async {
   final user = ref.watch(userPriceSourcesProvider).value ?? const <PriceSource>[];
   return bundled.mergeUser(user);
 });
+
+// ---- composite price formulas (v8) ----
+
+final priceFormulaStoreProvider = Provider<DriftPriceFormulaStore>(
+  (ref) => DriftPriceFormulaStore(ref.watch(databaseProvider)),
+);
+final priceFormulasProvider = StreamProvider<List<PriceFormula>>(
+  (ref) => ref.watch(priceFormulaStoreProvider).watchAll(),
+);

@@ -27,6 +27,7 @@ part 'database.g.dart';
     RecurringRules,
     PriceBindings,
     UserPriceSources,
+    PriceFormulas,
   ],
 )
 class KakaDatabase extends _$KakaDatabase {
@@ -52,7 +53,7 @@ class KakaDatabase extends _$KakaDatabase {
   }
 
   @override
-  int get schemaVersion => 7;
+  int get schemaVersion => 8;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -70,6 +71,9 @@ class KakaDatabase extends _$KakaDatabase {
         await m.createTable(priceBindings);
         await m.createTable(userPriceSources);
         await customStatement('CREATE INDEX IF NOT EXISTS price_bindings_inst ON price_bindings(instrument_id)');
+      }
+      if (from < 8) {
+        await m.createTable(priceFormulas);
       }
     },
   );

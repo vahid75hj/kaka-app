@@ -61,16 +61,9 @@ void main() {
     expect(merged.models.single.nameEn, 'M2');
   });
 
-
   test('normalizeCompatBaseUrl strips a pasted chat/completions path', () {
-    expect(
-      normalizeCompatBaseUrl('https://api.deepseek.com/chat/completions'),
-      'https://api.deepseek.com',
-    );
-    expect(
-      normalizeCompatBaseUrl('https://api.openai.com/v1/chat/completions/'),
-      'https://api.openai.com/v1',
-    );
+    expect(normalizeCompatBaseUrl('https://api.deepseek.com/chat/completions'), 'https://api.deepseek.com');
+    expect(normalizeCompatBaseUrl('https://api.openai.com/v1/chat/completions/'), 'https://api.openai.com/v1');
     expect(normalizeCompatBaseUrl('https://api.deepseek.com/'), 'https://api.deepseek.com');
     expect(normalizeCompatBaseUrl('https://api.deepseek.com/v1'), 'https://api.deepseek.com/v1');
   });
@@ -101,5 +94,4 @@ void main() {
     expect(reply.text, 'hi');
     expect(posted, Uri.parse('https://api.deepseek.com/chat/completions'));
   });
-
 }

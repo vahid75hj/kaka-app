@@ -261,3 +261,15 @@ class UserPriceSources extends Table {
   @override
   Set<Column> get primaryKey => {id};
 }
+
+/// v8: composite (derived) price per instrument, e.g. `XAU * 0.75 / 31.1034768 * USD`.
+@DataClassName('PriceFormulaRow')
+class PriceFormulas extends Table {
+  TextColumn get instrumentId => text().references(Instruments, #id)();
+  TextColumn get expr => text()();
+  TextColumn get currency => text()();
+  BoolColumn get enabled => boolean().withDefault(const Constant(true))();
+
+  @override
+  Set<Column> get primaryKey => {instrumentId};
+}

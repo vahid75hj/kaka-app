@@ -5,7 +5,6 @@ import 'package:kaka_tools/kaka_tools.dart';
 
 import 'ai_provider.dart';
 
-
 /// Accepts a root (`https://api.deepseek.com`), an OpenAI-style `/v1` root,
 /// or a pasted full `/chat/completions` URL. The request is always posted to
 /// `{base}/chat/completions`.

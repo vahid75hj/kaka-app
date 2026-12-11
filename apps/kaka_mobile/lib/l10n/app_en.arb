@@ -632,11 +632,20 @@
   "priceSources": "Price sources",
   "priceSourcesHint": "All online sources are off until you enable them. Kaka never invents prices; manual entry always works. Only the symbol is sent — never your holdings.",
   "priceSourcesEnabledCount": "{n} enabled",
-  "@priceSourcesEnabledCount": { "placeholders": { "n": {} } },
+  "@priceSourcesEnabledCount": {
+    "placeholders": {
+      "n": {}
+    }
+  },
   "priceRefresh": "Refresh prices",
   "priceRefreshNoneEnabled": "Enable a price source first",
   "priceRefreshResult": "Updated {ok}, failed {fail}",
-  "@priceRefreshResult": { "placeholders": { "ok": {}, "fail": {} } },
+  "@priceRefreshResult": {
+    "placeholders": {
+      "ok": {},
+      "fail": {}
+    }
+  },
   "priceExport": "Export",
   "priceImport": "Import",
   "priceImportOk": "Source imported",
@@ -648,5 +657,45 @@
   "priceSuggested": "Suggested",
   "priceParserHelpTitle": "How to write a price parser",
   "priceUsePage": "Use this page",
-  "pricePreviewTitle": "Parsed price"
+  "pricePreviewTitle": "Parsed price",
+  "priceFormula": "Price formula",
+  "priceFormulaHelp": "Derive this price from other prices: symbols of your assets, currency codes (latest rate in your base currency) and numbers, with * and / only. Nothing is guessed: if a part has no price, there is no price.",
+  "priceFormulaSymbols": "Available: {list}",
+  "@priceFormulaSymbols": {
+    "placeholders": {
+      "list": {
+        "type": "String"
+      }
+    }
+  },
+  "formulaUnknown": "Unknown symbol: {token}",
+  "@formulaUnknown": {
+    "placeholders": {
+      "token": {
+        "type": "String"
+      }
+    }
+  },
+  "formulaMissing": "No price or rate yet for {token}",
+  "@formulaMissing": {
+    "placeholders": {
+      "token": {
+        "type": "String"
+      }
+    }
+  },
+  "formulaNeedsPrice": "Use at least one asset or currency, not only numbers",
+  "formulaCycle": "The formula refers back to itself",
+  "formulaDivZero": "Division by zero",
+  "formulaNotPositive": "Result is not a positive price",
+  "formulaSyntax": "Use symbols and numbers joined by * or /",
+  "formulaRemove": "Remove",
+  "formulaDerivedCount": "{n} composite prices updated",
+  "@formulaDerivedCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  }
 }

@@ -2839,6 +2839,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Parsed price'**
   String get pricePreviewTitle;
+
+  /// No description provided for @priceFormula.
+  ///
+  /// In en, this message translates to:
+  /// **'Price formula'**
+  String get priceFormula;
+
+  /// No description provided for @priceFormulaHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Derive this price from other prices: symbols of your assets, currency codes (latest rate in your base currency) and numbers, with * and / only. Nothing is guessed: if a part has no price, there is no price.'**
+  String get priceFormulaHelp;
+
+  /// No description provided for @priceFormulaSymbols.
+  ///
+  /// In en, this message translates to:
+  /// **'Available: {list}'**
+  String priceFormulaSymbols(String list);
+
+  /// No description provided for @formulaUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown symbol: {token}'**
+  String formulaUnknown(String token);
+
+  /// No description provided for @formulaMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'No price or rate yet for {token}'**
+  String formulaMissing(String token);
+
+  /// No description provided for @formulaNeedsPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Use at least one asset or currency, not only numbers'**
+  String get formulaNeedsPrice;
+
+  /// No description provided for @formulaCycle.
+  ///
+  /// In en, this message translates to:
+  /// **'The formula refers back to itself'**
+  String get formulaCycle;
+
+  /// No description provided for @formulaDivZero.
+  ///
+  /// In en, this message translates to:
+  /// **'Division by zero'**
+  String get formulaDivZero;
+
+  /// No description provided for @formulaNotPositive.
+  ///
+  /// In en, this message translates to:
+  /// **'Result is not a positive price'**
+  String get formulaNotPositive;
+
+  /// No description provided for @formulaSyntax.
+  ///
+  /// In en, this message translates to:
+  /// **'Use symbols and numbers joined by * or /'**
+  String get formulaSyntax;
+
+  /// No description provided for @formulaRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get formulaRemove;
+
+  /// No description provided for @formulaDerivedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} composite prices updated'**
+  String formulaDerivedCount(int n);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

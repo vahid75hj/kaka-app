@@ -17,12 +17,7 @@ class RefreshOutcome {
 
 /// Applies enabled bindings in priority order; first success wins per instrument.
 class PriceRefreshService {
-  PriceRefreshService({
-    required this.catalog,
-    required this.fetcher,
-    required this.isSourceEnabled,
-    this.htmlBodyFor,
-  });
+  PriceRefreshService({required this.catalog, required this.fetcher, required this.isSourceEnabled, this.htmlBodyFor});
 
   final PriceCatalog catalog;
   final PriceFetcher fetcher;

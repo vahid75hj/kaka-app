@@ -5,14 +5,10 @@
 ///
 /// Returns null when the expression is empty. Throws [FormatException] on
 /// syntax errors or cycles.
-double? evalFormula(
-  String expr,
-  double Function(String name) lookup, {
-  Set<String>? stack,
-}) {
+double? evalFormula(String expr, double Function(String name) lookup, {Set<String>? stack}) {
   final s = expr.trim();
   if (s.isEmpty) return null;
-  // TODO(v0.8+): wire formula bindings in UI; evaluator is ready for * and /.
+  // The app uses the exact PriceFormulas engine in kaka_domain; this double version stays for catalog tooling.
   final seeing = {...?stack};
   final tokens = _tokenize(s);
   if (tokens.isEmpty) throw const FormatException('empty formula');

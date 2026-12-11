@@ -87,7 +87,8 @@ class _PriceSourcesScreenState extends ConsumerState<PriceSourcesScreen> {
         actions: [
           IconButton(
             tooltip: l.priceParserHelpTitle,
-            onPressed: () => Navigator.push(context, MaterialPageRoute<void>(builder: (_) => const PriceParserHelpScreen())),
+            onPressed: () =>
+                Navigator.push(context, MaterialPageRoute<void>(builder: (_) => const PriceParserHelpScreen())),
             icon: const Icon(Icons.help_outline),
           ),
           IconButton(tooltip: l.priceImport, onPressed: _import, icon: const Icon(Icons.file_download_outlined)),
@@ -100,7 +101,10 @@ class _PriceSourcesScreenState extends ConsumerState<PriceSourcesScreen> {
             padding: const EdgeInsets.symmetric(vertical: 8),
             child: Text(l.priceSourcesHint, style: TextStyle(color: c.textMuted)),
           ),
-          if (catalog == null) const Center(child: Padding(padding: EdgeInsets.all(24), child: CircularProgressIndicator())),
+          if (catalog == null)
+            const Center(
+              child: Padding(padding: EdgeInsets.all(24), child: CircularProgressIndicator()),
+            ),
           for (final s in sources)
             Card(
               margin: const EdgeInsets.only(bottom: 10),
@@ -141,10 +145,7 @@ class _PriceSourcesScreenState extends ConsumerState<PriceSourcesScreen> {
                             icon: const Icon(Icons.delete_outline, size: 18),
                             label: Text(l.delete),
                           ),
-                        TextButton(
-                          onPressed: () => _editBindingHints(s),
-                          child: Text(l.priceBind),
-                        ),
+                        TextButton(onPressed: () => _editBindingHints(s), child: Text(l.priceBind)),
                       ],
                     ),
                   ],
@@ -153,7 +154,8 @@ class _PriceSourcesScreenState extends ConsumerState<PriceSourcesScreen> {
             ),
           const SizedBox(height: 8),
           OutlinedButton.icon(
-            onPressed: () => Navigator.push(context, MaterialPageRoute<void>(builder: (_) => const PriceParserHelpScreen())),
+            onPressed: () =>
+                Navigator.push(context, MaterialPageRoute<void>(builder: (_) => const PriceParserHelpScreen())),
             icon: const Icon(Icons.menu_book_outlined),
             label: Text(l.priceParserHelpTitle),
           ),
@@ -163,11 +165,15 @@ class _PriceSourcesScreenState extends ConsumerState<PriceSourcesScreen> {
   }
 
   Future<void> _editBindingHints(PriceSource s) async {
-    final instruments = (ref.read(instrumentsProvider).value ?? const <Instrument>[]).where((i) => !i.archived).toList();
+    final instruments = (ref.read(instrumentsProvider).value ?? const <Instrument>[])
+        .where((i) => !i.archived)
+        .toList();
     if (!mounted) return;
     await Navigator.push<void>(
       context,
-      MaterialPageRoute<void>(builder: (_) => _BindInstrumentsScreen(source: s, instruments: instruments)),
+      MaterialPageRoute<void>(
+        builder: (_) => _BindInstrumentsScreen(source: s, instruments: instruments),
+      ),
     );
   }
 }
@@ -187,7 +193,10 @@ class _BindInstrumentsScreenState extends ConsumerState<_BindInstrumentsScreen> 
     final l = context.l10n;
     final fa = ref.watch(settingsProvider).isPersian;
     final bindings = ref.watch(priceBindingsProvider).value ?? const <PriceBinding>[];
-    final forSource = [for (final b in bindings) if (b.sourceId == widget.source.id) b];
+    final forSource = [
+      for (final b in bindings)
+        if (b.sourceId == widget.source.id) b,
+    ];
 
     return Scaffold(
       appBar: AppBar(title: Text('${l.priceBind} · ${widget.source.name(fa)}')),
@@ -250,12 +259,14 @@ class _BindInstrumentsScreenState extends ConsumerState<_BindInstrumentsScreen> 
     if (ok != true) return;
     final sym = ctrl.text.trim();
     if (sym.isEmpty) return;
-    await ref.read(priceBindingStoreProvider).upsert(
-      id: existing?.id ?? Ids.next(),
-      instrumentId: i.id,
-      sourceId: widget.source.id,
-      symbol: sym,
-      priority: existing?.priority ?? 100,
-    );
+    await ref
+        .read(priceBindingStoreProvider)
+        .upsert(
+          id: existing?.id ?? Ids.next(),
+          instrumentId: i.id,
+          sourceId: widget.source.id,
+          symbol: sym,
+          priority: existing?.priority ?? 100,
+        );
   }
 }

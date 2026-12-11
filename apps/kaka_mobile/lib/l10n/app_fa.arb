@@ -443,11 +443,20 @@
   "priceSources": "منابع قیمت",
   "priceSourcesHint": "همهٔ منابع آنلاین خاموش‌اند تا خودت روشن‌شان کنی. کاکا قیمت نمی‌سازد؛ ثبت دستی همیشه کار می‌کند. فقط نماد فرستاده می‌شود، نه موجودی.",
   "priceSourcesEnabledCount": "{n} منبع روشن",
-  "@priceSourcesEnabledCount": { "placeholders": { "n": {} } },
+  "@priceSourcesEnabledCount": {
+    "placeholders": {
+      "n": {}
+    }
+  },
   "priceRefresh": "به‌روز کردن قیمت",
   "priceRefreshNoneEnabled": "اول یک منبع قیمت را روشن کن",
   "priceRefreshResult": "{ok} به‌روز شد، {fail} ناموفق",
-  "@priceRefreshResult": { "placeholders": { "ok": {}, "fail": {} } },
+  "@priceRefreshResult": {
+    "placeholders": {
+      "ok": {},
+      "fail": {}
+    }
+  },
   "priceExport": "خروجی",
   "priceImport": "ورود",
   "priceImportOk": "منبع وارد شد",
@@ -459,5 +468,17 @@
   "priceSuggested": "پیشنهادی",
   "priceParserHelpTitle": "چطور پارسر بسازیم",
   "priceUsePage": "از این صفحه استفاده کن",
-  "pricePreviewTitle": "قیمت خوانده‌شده"
+  "pricePreviewTitle": "قیمت خوانده‌شده",
+  "priceFormula": "فرمول قیمت",
+  "priceFormulaHelp": "این قیمت را از قیمت‌های دیگر بساز: نماد دارایی‌هایت، کد ارزها (آخرین نرخ به ارز پایه) و عدد، فقط با * و /. چیزی حدس زده نمی‌شود: اگر بخشی قیمت نداشته باشد، قیمتی ساخته نمی‌شود.",
+  "priceFormulaSymbols": "قابل استفاده: {list}",
+  "formulaUnknown": "نماد ناشناخته: {token}",
+  "formulaMissing": "هنوز قیمت یا نرخی برای {token} نیست",
+  "formulaNeedsPrice": "دست‌کم یک دارایی یا ارز بگذار، نه فقط عدد",
+  "formulaCycle": "فرمول به خودش برمی‌گردد",
+  "formulaDivZero": "تقسیم بر صفر",
+  "formulaNotPositive": "نتیجه قیمت مثبتی نیست",
+  "formulaSyntax": "نماد و عدد را با * یا / به هم وصل کن",
+  "formulaRemove": "حذف",
+  "formulaDerivedCount": "{n} قیمت مرکب به‌روز شد"
 }

@@ -55,7 +55,11 @@ class _HtmlLoaderSheetState extends State<_HtmlLoaderSheet> {
       var html = '$raw';
       // Android may wrap the JS string in extra quotes / escapes.
       if (html.length >= 2 && html.startsWith('"') && html.endsWith('"')) {
-        html = html.substring(1, html.length - 1).replaceAll(r'\"', '"').replaceAll(r'\n', '\n').replaceAll(r'\\', '\\');
+        html = html
+            .substring(1, html.length - 1)
+            .replaceAll(r'\"', '"')
+            .replaceAll(r'\n', '\n')
+            .replaceAll(r'\\', '\\');
       }
       if (!mounted) return;
       Navigator.pop(context, html);
@@ -86,10 +90,7 @@ class _HtmlLoaderSheetState extends State<_HtmlLoaderSheet> {
           Expanded(child: WebViewWidget(controller: _controller)),
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
-            child: KPrimaryButton(
-              onPressed: _loading ? null : _capture,
-              child: Text(l.priceUsePage),
-            ),
+            child: KPrimaryButton(onPressed: _loading ? null : _capture, child: Text(l.priceUsePage)),
           ),
         ],
       ),

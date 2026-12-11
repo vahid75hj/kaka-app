@@ -45,7 +45,11 @@ class PriceFetcher {
       throw const PriceFetchException('html sources need an in-app browser; use extractFromHtml');
     }
     final url = source.resolveUrl(sym: symbol, quote: source.quoteCurrency.toLowerCase());
-    final headers = <String, String>{'User-Agent': userAgent, 'Accept': 'application/json,text/csv,*/*', ...source.headers};
+    final headers = <String, String>{
+      'User-Agent': userAgent,
+      'Accept': 'application/json,text/csv,*/*',
+      ...source.headers,
+    };
     final res = await _http.get(Uri.parse(url), headers: headers);
     if (res.statusCode < 200 || res.statusCode >= 300) {
       throw PriceFetchException('HTTP ${res.statusCode} from ${source.id}');

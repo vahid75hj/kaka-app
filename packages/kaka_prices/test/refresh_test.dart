@@ -22,9 +22,7 @@ void main() {
       fetcher: fetcher,
       isSourceEnabled: (id) => id == 'frankfurter_fx',
     );
-    final bindings = [
-      const PriceBinding(id: 'b1', instrumentId: 'btc1', sourceId: 'frankfurter_fx', symbol: 'EUR'),
-    ];
+    final bindings = [const PriceBinding(id: 'b1', instrumentId: 'btc1', sourceId: 'frankfurter_fx', symbol: 'EUR')];
     final first = await service.refresh(
       instruments: [btc],
       bindings: bindings,

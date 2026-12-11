@@ -1481,4 +1481,49 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pricePreviewTitle => 'Parsed price';
+
+  @override
+  String get priceFormula => 'Price formula';
+
+  @override
+  String get priceFormulaHelp =>
+      'Derive this price from other prices: symbols of your assets, currency codes (latest rate in your base currency) and numbers, with * and / only. Nothing is guessed: if a part has no price, there is no price.';
+
+  @override
+  String priceFormulaSymbols(String list) {
+    return 'Available: $list';
+  }
+
+  @override
+  String formulaUnknown(String token) {
+    return 'Unknown symbol: $token';
+  }
+
+  @override
+  String formulaMissing(String token) {
+    return 'No price or rate yet for $token';
+  }
+
+  @override
+  String get formulaNeedsPrice => 'Use at least one asset or currency, not only numbers';
+
+  @override
+  String get formulaCycle => 'The formula refers back to itself';
+
+  @override
+  String get formulaDivZero => 'Division by zero';
+
+  @override
+  String get formulaNotPositive => 'Result is not a positive price';
+
+  @override
+  String get formulaSyntax => 'Use symbols and numbers joined by * or /';
+
+  @override
+  String get formulaRemove => 'Remove';
+
+  @override
+  String formulaDerivedCount(int n) {
+    return '$n composite prices updated';
+  }
 }

@@ -9,6 +9,7 @@ import '../../core/l10n_x.dart';
 import '../../core/money_input.dart';
 import '../../theme/kaka_colors.dart';
 import 'asset_ui.dart';
+import 'formula_prices.dart';
 import 'html_price_refresh.dart';
 import 'price_sources_screen.dart';
 
@@ -30,7 +31,8 @@ class _PricesScreenState extends ConsumerState<PricesScreen> {
     final catalog = await ref.read(priceCatalogProvider.future);
     final enabled = ref.read(priceSourceEnabledProvider).value ?? {};
     if (enabled.isEmpty) {
-      setState(() => _status = l.priceRefreshNoneEnabled);
+      final derived = await recomputeFormulaPrices(ref);
+      if (mounted) setState(() => _status = derived > 0 ? l.formulaDerivedCount(derived) : l.priceRefreshNoneEnabled);
       return;
     }
     setState(() {
@@ -49,7 +51,9 @@ class _PricesScreenState extends ConsumerState<PricesScreen> {
           return html;
         },
       );
-      final instruments = (ref.read(instrumentsProvider).value ?? const <Instrument>[]).where((i) => !i.archived).toList();
+      final instruments = (ref.read(instrumentsProvider).value ?? const <Instrument>[])
+          .where((i) => !i.archived)
+          .toList();
       final bindings = ref.read(priceBindingsProvider).value ?? const <PriceBinding>[];
       // Auto-suggest bindings for enabled sources when none exist yet.
       await _ensureSuggestedBindings(catalog, enabled, instruments, bindings);
@@ -64,8 +68,11 @@ class _PricesScreenState extends ConsumerState<PricesScreen> {
       );
       final ok = outcomes.where((o) => o.ok).length;
       final fail = outcomes.length - ok;
+      final derived = await recomputeFormulaPrices(ref);
       if (mounted) {
-        setState(() => _status = l.priceRefreshResult(ok, fail));
+        setState(
+          () => _status = [l.priceRefreshResult(ok, fail), if (derived > 0) l.formulaDerivedCount(derived)].join(' · '),
+        );
       }
     } on Object catch (e) {
       if (mounted) setState(() => _status = '$e');
@@ -90,7 +97,8 @@ class _PricesScreenState extends ConsumerState<PricesScreen> {
         final sym = PriceRefreshService.suggestSymbol(source, i);
         if (sym == null || sym.isEmpty) continue;
         // Only auto-bind when the instrument has a symbol/catalog hint match.
-        final hinted = source.symbolHints.containsKey(i.symbol) ||
+        final hinted =
+            source.symbolHints.containsKey(i.symbol) ||
             source.symbolHints.containsKey(i.symbol.toUpperCase()) ||
             (i.catalogId != null && source.symbolHints.containsKey(i.catalogId));
         if (!hinted) continue;
@@ -111,6 +119,10 @@ class _PricesScreenState extends ConsumerState<PricesScreen> {
         (ref.watch(instrumentsProvider).value ?? const <Instrument>[]).where((i) => !i.archived).toList()
           ..sort((a, b) => (held.contains(b.id) ? 1 : 0).compareTo(held.contains(a.id) ? 1 : 0));
     final enabledCount = (ref.watch(priceSourceEnabledProvider).value ?? {}).length;
+    final formulas = {
+      for (final x in ref.watch(priceFormulasProvider).value ?? const <PriceFormula>[])
+        if (x.enabled) x.instrumentId,
+    };
 
     return Scaffold(
       appBar: AppBar(
@@ -118,7 +130,8 @@ class _PricesScreenState extends ConsumerState<PricesScreen> {
         actions: [
           IconButton(
             tooltip: l.priceSources,
-            onPressed: () => Navigator.push(context, MaterialPageRoute<void>(builder: (_) => const PriceSourcesScreen())),
+            onPressed: () =>
+                Navigator.push(context, MaterialPageRoute<void>(builder: (_) => const PriceSourcesScreen())),
             icon: const Icon(Icons.cloud_outlined),
           ),
           IconButton(
@@ -166,7 +179,17 @@ class _PricesScreenState extends ConsumerState<PricesScreen> {
                         : '${f.money(p.price)} / ${i.unit(fa)} · ${f.date(p.asOf)}${p.source == 'manual' ? '' : ' · ${p.source}'}',
                     style: TextStyle(color: stale ? Colors.orange : null),
                   ),
-                  trailing: TextButton(onPressed: () => showSetPriceDialog(context, ref, i), child: Text(l.setPrice)),
+                  trailing: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      IconButton(
+                        tooltip: l.priceFormula,
+                        onPressed: () => showFormulaDialog(context, ref, i),
+                        icon: Icon(Icons.functions, color: formulas.contains(i.id) ? c.accent : null),
+                      ),
+                      TextButton(onPressed: () => showSetPriceDialog(context, ref, i), child: Text(l.setPrice)),
+                    ],
+                  ),
                 );
               },
             ),
@@ -229,6 +252,7 @@ Future<void> showSetPriceDialog(BuildContext context, WidgetRef ref, Instrument 
             onPressed: () async {
               try {
                 await ref.read(portfolioServiceProvider).setPrice(i.id, parseUserMoney(f, ctrl.text, currency), date);
+                await recomputeFormulaPrices(ref);
                 if (dialogContext.mounted) Navigator.pop(dialogContext);
               } on Object {
                 setState(() => error = l.errAmount);

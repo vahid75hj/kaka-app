@@ -4,7 +4,9 @@ import 'package:kaka_domain/kaka_domain.dart';
 /// Accepts grouped digits (`1,234.56` or `1.234.567` European) only when unambiguous;
 /// prefers `.` as decimal when both appear, else last separator is decimal.
 Money moneyFromDecimal(String raw, Currency currency, {int? scaleHint}) {
-  var s = Digits.normalize(raw.trim()).replaceAll(RegExp(r'\s'), '').replaceAll('٬', ',').replaceAll('،', ',').replaceAll('٫', '.');
+  var s = Digits.normalize(
+    raw.trim(),
+  ).replaceAll(RegExp(r'\s'), '').replaceAll('٬', ',').replaceAll('،', ',').replaceAll('٫', '.');
   if (s.startsWith('+')) s = s.substring(1);
   // Strip currency symbols / letters.
   s = s.replaceAll(RegExp(r'[^\d,.\-]'), '');

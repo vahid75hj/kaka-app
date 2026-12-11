@@ -84,11 +84,39 @@ void main() {
 
     db = KakaDatabase.open(file, key: 'k');
     addTearDown(db.close);
-    expect(db.schemaVersion, 7);
+    expect(db.schemaVersion, 8);
     await db.customSelect('SELECT 1').get();
     final prices = await DriftPortfolioRepository(db).watchPrices().first;
     expect(prices.single.price.minor, 7000000);
     final tables = await db.customSelect("SELECT name FROM sqlite_master WHERE name='price_bindings'").get();
     expect(tables, isNotEmpty);
+  });
+
+  test('v7 ledger upgrades to v8 with an empty price_formulas table that backs up', () async {
+    final dir = Directory.systemTemp.createTempSync('kaka_v7');
+    addTearDown(() => dir.deleteSync(recursive: true));
+    final file = File('${dir.path}/l.db');
+    var db = KakaDatabase.open(file, key: 'k');
+    final repo = DriftPortfolioRepository(db);
+    await repo.upsertInstrument(InstrumentCatalog.entries.firstWhere((e) => e.id == 'btc').toInstrument('btc1'));
+    await db.customStatement('DROP TABLE IF EXISTS price_formulas');
+    await db.customStatement('PRAGMA user_version = 7');
+    await db.close();
+
+    db = KakaDatabase.open(file, key: 'k');
+    addTearDown(db.close);
+    final store = DriftPriceFormulaStore(db);
+    expect(await store.getAll(), isEmpty);
+    await store.upsert(const PriceFormula(instrumentId: 'btc1', expr: 'XAU * USD', currency: Currency.irr));
+    expect((await store.getAll()).single.expr, 'XAU * USD');
+    expect((await DriftPortfolioRepository(db).instruments()).single.id, 'btc1');
+
+    final snap = await LedgerSnapshot(db).export();
+    final fresh = KakaDatabase.inMemory();
+    addTearDown(fresh.close);
+    await LedgerSnapshot(fresh).restore(snap);
+    expect((await DriftPriceFormulaStore(fresh).getAll()).single.currency, Currency.irr);
+    await store.delete('btc1');
+    expect(await store.getAll(), isEmpty);
   });
 }

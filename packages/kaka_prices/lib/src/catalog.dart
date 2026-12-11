@@ -71,7 +71,8 @@ class PriceSource {
   final String notes;
 
   bool get isHtml => kind == PriceSourceKind.httpHtml;
-  bool get isHttp => kind == PriceSourceKind.httpJson || kind == PriceSourceKind.httpCsv || kind == PriceSourceKind.httpHtml;
+  bool get isHttp =>
+      kind == PriceSourceKind.httpJson || kind == PriceSourceKind.httpCsv || kind == PriceSourceKind.httpHtml;
 
   String name(bool fa) => fa ? nameFa : nameEn;
 

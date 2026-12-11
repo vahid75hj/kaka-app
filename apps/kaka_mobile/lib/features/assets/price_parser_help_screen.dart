@@ -35,7 +35,10 @@ class PriceParserHelpScreen extends StatelessWidget {
           const SizedBox(height: 12),
           code(_apiExample),
           const SizedBox(height: 20),
-          Text(fa ? 'منبع صفحه وب (http_html)' : 'Website sources (http_html)', style: Theme.of(context).textTheme.titleMedium),
+          Text(
+            fa ? 'منبع صفحه وب (http_html)' : 'Website sources (http_html)',
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
           const SizedBox(height: 8),
           Text(fa ? _faHtml : _enHtml),
           const SizedBox(height: 12),

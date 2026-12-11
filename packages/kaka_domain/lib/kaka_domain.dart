@@ -26,6 +26,7 @@ export 'src/portfolio/event.dart';
 export 'src/portfolio/cost_basis.dart';
 export 'src/portfolio/portfolio_service.dart';
 export 'src/portfolio/valuation.dart';
+export 'src/portfolio/price_formula.dart';
 export 'src/portfolio/catalog.dart';
 export 'src/report/net_worth.dart';
 export 'src/report/csv_export.dart';
