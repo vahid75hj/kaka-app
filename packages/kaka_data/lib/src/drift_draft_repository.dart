@@ -49,6 +49,9 @@ class DriftDraftRepository implements DraftRepository {
           confidence: Value(d.confidence),
           toAccountId: Value(d.toAccountId),
           category: Value(d.category),
+          kind: Value(d.kind.name),
+          instrumentId: Value(d.instrumentId),
+          qty: Value(d.qty),
         ),
       );
 
@@ -71,5 +74,8 @@ class DriftDraftRepository implements DraftRepository {
     confidence: r.confidence,
     toAccountId: r.toAccountId,
     category: r.category,
+    kind: DraftKind.values.asNameMap()[r.kind] ?? DraftKind.transaction,
+    instrumentId: r.instrumentId,
+    qty: r.qty,
   );
 }

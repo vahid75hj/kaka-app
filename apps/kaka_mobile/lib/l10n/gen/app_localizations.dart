@@ -3265,6 +3265,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not check'**
   String get catalogCheckFailed;
+
+  /// No description provided for @draftPriceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Price'**
+  String get draftPriceTitle;
+
+  /// No description provided for @draftReviewTrade.
+  ///
+  /// In en, this message translates to:
+  /// **'Review trade'**
+  String get draftReviewTrade;
+
+  /// No description provided for @draftSavePrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Save price'**
+  String get draftSavePrice;
+
+  /// No description provided for @draftPriceSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Price saved'**
+  String get draftPriceSaved;
+
+  /// No description provided for @draftAssetMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'This asset no longer exists'**
+  String get draftAssetMissing;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -539,5 +539,10 @@
   "catalogUpToDate": "به‌روز است ({v})",
   "catalogUpdated": "به نسخهٔ {v} به‌روز شد ({n} منبع)",
   "catalogInvalid": "فهرست دانلودشده نامعتبر بود و کنار گذاشته شد",
-  "catalogCheckFailed": "بررسی نشد"
+  "catalogCheckFailed": "بررسی نشد",
+  "draftPriceTitle": "قیمت",
+  "draftReviewTrade": "بررسی معامله",
+  "draftSavePrice": "ثبت قیمت",
+  "draftPriceSaved": "قیمت ثبت شد",
+  "draftAssetMissing": "این دارایی دیگر وجود ندارد"
 }

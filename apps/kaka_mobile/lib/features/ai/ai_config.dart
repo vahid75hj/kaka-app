@@ -84,6 +84,26 @@ final toolRunnerProvider = Provider<ToolRunner>((ref) {
     },
     onDraft: (draft) async {
       final a = draft.arguments;
+      if (draft.tool != 'add_transaction') {
+        final date = a['date'] == null ? null : DateTime.tryParse(a['date']! as String);
+        await ref
+            .read(draftServiceProvider)
+            .enqueue(
+              Draft(
+                id: Ids.next(),
+                source: DraftSource.ai,
+                kind: draft.tool == 'draft_trade' ? DraftKind.trade : DraftKind.price,
+                isExpense: a['side'] == 'buy',
+                amount: Money(a['amount_minor']! as int, Currency.byCode(a['currency']! as String)),
+                createdAt: DateTime.now(),
+                occurredAt: date,
+                note: (a['note'] as String? ?? '').trim(),
+                instrumentId: a['instrument_id']! as String,
+                qty: a['qty_minor'] as int?,
+              ),
+            );
+        return;
+      }
       final account = await ref.read(accountRepositoryProvider).findById(a['account_id']! as String);
       if (account == null) return;
       final amount = AmountParser.parse(a['amount']! as String, DisplayUnit.of(account.currency));

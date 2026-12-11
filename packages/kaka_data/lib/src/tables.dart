@@ -78,6 +78,10 @@ class Drafts extends Table {
   // v5
   TextColumn get toAccountId => text().nullable()();
   TextColumn get category => text().nullable()();
+  // v11: trade / price drafts from AI tools
+  TextColumn get kind => text().withDefault(const Constant('transaction'))();
+  TextColumn get instrumentId => text().nullable()();
+  IntColumn get qty => integer().nullable()();
 
   @override
   Set<Column> get primaryKey => {id};

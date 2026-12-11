@@ -5,8 +5,14 @@ import 'tool_catalog.dart';
 
 /// A draft produced by a write tool, waiting for the user's approval.
 class TransactionDraft {
-  const TransactionDraft(this.arguments);
+  const TransactionDraft(this.arguments, {this.tool = 'add_transaction'});
+
+  /// Validated arguments. For `draft_trade` / `record_price` they carry the resolved
+  /// `instrument_id`, `qty_minor` (trades), `amount_minor` and `currency`.
   final Map<String, Object?> arguments;
+
+  /// The write tool that produced it: `add_transaction`, `draft_trade` or `record_price`.
+  final String tool;
 }
 
 /// Executes Kaka tools against the domain. Read tools return JSON-ready maps;
@@ -66,6 +72,8 @@ class ToolRunner {
         'portfolio_summary' => await _portfolioSummary(),
         'get_price' => await _getPrice(args),
         'add_transaction' => await _addDraft(args),
+        'draft_trade' => await _draftTrade(args),
+        'record_price' => await _recordPrice(args),
         _ => _error('unknown_tool', name),
       };
     } on DomainException catch (e) {
@@ -238,6 +246,87 @@ class ToolRunner {
       'note':
           'Holdings without a price are counted at cost. Values are approximate; prices come only from the user\'s stored quotes.',
     };
+  }
+
+  Future<Instrument?> _findInstrument(String want) async {
+    final all = await portfolio?.instruments() ?? const <Instrument>[];
+    final w = want.toLowerCase();
+    return all.where((i) => !i.archived && (i.symbol.toLowerCase() == w || i.id == want)).firstOrNull ??
+        all
+            .where(
+              (i) =>
+                  !i.archived &&
+                  ((i.nameEn.isNotEmpty && i.nameEn.toLowerCase().contains(w)) ||
+                      (i.nameFa.isNotEmpty && i.nameFa.contains(want))),
+            )
+            .firstOrNull;
+  }
+
+  Currency _currency(Object? code) {
+    final c = (code as String?)?.trim().toUpperCase();
+    if (c == null || c.isEmpty) return baseCurrency;
+    return Currency.byCode(c);
+  }
+
+  Future<Map<String, Object?>> _draftTrade(Map<String, Object?> args) async {
+    final side = args['side'] as String? ?? '';
+    if (side != 'buy' && side != 'sell') return _error('bad_side', side);
+    final want = (args['instrument'] as String? ?? '').trim();
+    final i = want.isEmpty ? null : await _findInstrument(want);
+    if (i == null) return _error('unknown_instrument', want);
+    final qty = Qty.parse(args['quantity'] as String? ?? '', i.qtyScale);
+    if (qty <= 0) return _error('bad_quantity');
+    final cur = _currency(args['currency']);
+    final total = AmountParser.parse(args['total'] as String? ?? '', DisplayUnit.of(cur));
+    if (total.minor <= 0) return _error('bad_total');
+    await onDraft(
+      TransactionDraft({
+        ...args,
+        'instrument_id': i.id,
+        'qty_minor': qty,
+        'amount_minor': total.minor,
+        'currency': cur.code,
+      }, tool: 'draft_trade'),
+    );
+    return {'status': 'pending_user_approval', 'note': 'The user completes and confirms the trade in Questions.'};
+  }
+
+  Future<Map<String, Object?>> _recordPrice(Map<String, Object?> args) async {
+    final want = (args['instrument'] as String? ?? '').trim();
+    final i = want.isEmpty ? null : await _findInstrument(want);
+    if (i == null) return _error('unknown_instrument', want);
+    final cur = _currency(args['currency']);
+    final price = AmountParser.parse(args['price'] as String? ?? '', DisplayUnit.of(cur));
+    if (price.minor <= 0) return _error('bad_price');
+    // Prices only come from the user: the value must appear in what they wrote.
+    if (!userStatedNumber(args['price'] as String? ?? '', args['user_text'] as String? ?? '')) {
+      return _error('price_not_stated_by_user', 'ask the user to type the price; never estimate it');
+    }
+    await onDraft(
+      TransactionDraft({
+        ...args,
+        'instrument_id': i.id,
+        'amount_minor': price.minor,
+        'currency': cur.code,
+      }, tool: 'record_price'),
+    );
+    return {'status': 'pending_user_approval'};
+  }
+
+  /// `true` when the significant digits of [value] appear among the digits of
+  /// [userText] (so "90000000" matches "۹۰ میلیون"; zeros and separators ignored).
+  static bool userStatedNumber(String value, String userText) {
+    String sig(String s) => s
+        .split('')
+        .map((c) {
+          final a = '۰۱۲۳۴۵۶۷۸۹'.indexOf(c);
+          final b = '٠١٢٣٤٥٦٧٨٩'.indexOf(c);
+          return a >= 0 ? '$a' : (b >= 0 ? '$b' : c);
+        })
+        .join()
+        .replaceAll(RegExp(r'[^1-9]'), '');
+    final v = sig(value);
+    return v.isNotEmpty && sig(userText).contains(v);
   }
 
   Future<Map<String, Object?>> _getPrice(Map<String, Object?> args) async {

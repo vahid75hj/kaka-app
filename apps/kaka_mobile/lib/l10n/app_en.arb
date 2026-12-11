@@ -808,5 +808,10 @@
     }
   },
   "catalogInvalid": "The downloaded list was invalid and was ignored",
-  "catalogCheckFailed": "Could not check"
+  "catalogCheckFailed": "Could not check",
+  "draftPriceTitle": "Price",
+  "draftReviewTrade": "Review trade",
+  "draftSavePrice": "Save price",
+  "draftPriceSaved": "Price saved",
+  "draftAssetMissing": "This asset no longer exists"
 }

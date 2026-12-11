@@ -1732,4 +1732,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get catalogCheckFailed => 'Could not check';
+
+  @override
+  String get draftPriceTitle => 'Price';
+
+  @override
+  String get draftReviewTrade => 'Review trade';
+
+  @override
+  String get draftSavePrice => 'Save price';
+
+  @override
+  String get draftPriceSaved => 'Price saved';
+
+  @override
+  String get draftAssetMissing => 'This asset no longer exists';
 }

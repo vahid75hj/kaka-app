@@ -7,6 +7,18 @@ enum DraftSource { sms, share, ai, manual, recurring }
 
 enum DraftStatus { pending, confirmed, discarded }
 
+/// What a draft proposes. Trades and prices come from AI tools and are only
+/// recorded after the user opens and confirms them.
+enum DraftKind {
+  transaction,
+
+  /// Buy ([Draft.isExpense] true) or sell of [Draft.qty] units of [Draft.instrumentId] for [Draft.amount].
+  trade,
+
+  /// Unit price of [Draft.instrumentId] stated by the user ([Draft.amount] per unit).
+  price,
+}
+
 /// A suggested transaction waiting in the question queue.
 @immutable
 class Draft {
@@ -29,6 +41,9 @@ class Draft {
     this.confidence,
     this.toAccountId,
     this.category,
+    this.kind = DraftKind.transaction,
+    this.instrumentId,
+    this.qty,
   });
 
   final String id;
@@ -64,6 +79,14 @@ class Draft {
   /// Suggested category name (AI drafts); the user can change it.
   final String? category;
 
+  final DraftKind kind;
+
+  /// Trade and price drafts: the instrument.
+  final String? instrumentId;
+
+  /// Trade drafts: quantity in the instrument's minor units (`10^qtyScale`).
+  final int? qty;
+
   bool get isTransfer => toAccountId != null;
 
   /// Same purchase seen twice (SMS + share) collapses to one draft.
@@ -89,6 +112,9 @@ class Draft {
     confidence: confidence,
     toAccountId: toAccountId,
     category: category,
+    kind: kind,
+    instrumentId: instrumentId,
+    qty: qty,
   );
 }
 

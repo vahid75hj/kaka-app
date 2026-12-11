@@ -87,9 +87,18 @@ abstract final class EvalScorer {
         case 'account' || 'to_account':
           final key = e.key == 'account' ? 'account_id' : 'to_account_id';
           if (got[key] != ids[e.value]) return '$key ${got[key]} ≠ ${e.value}';
-        case 'amount':
-          final a = _number(got['amount']), b = _number(e.value);
-          if (a == null || b == null || (a - b).abs() > 1e-9) return 'amount ${got['amount']} ≠ ${e.value}';
+        case 'amount' || 'quantity' || 'total' || 'price':
+          final a = _number(got[e.key]), b = _number(e.value);
+          if (a == null || b == null || (a - b).abs() > 1e-9) return '${e.key} ${got[e.key]} ≠ ${e.value}';
+        case 'instrument':
+          // Any of the `|`-separated aliases, case-insensitive contains-match.
+          final g = Digits.normalize('${got[e.key] ?? ''}').trim().toLowerCase();
+          final ok = g.isNotEmpty && '${e.value}'.toLowerCase().split('|').any((w) => g.contains(w) || w.contains(g));
+          if (!ok) return 'instrument "$g" ≠ ${e.value}';
+        case 'currency':
+          if ('${got[e.key] ?? ''}'.toUpperCase() != '${e.value}'.toUpperCase()) {
+            return 'currency ${got[e.key]} ≠ ${e.value}';
+          }
         case 'category' || 'note' || 'query':
           final g = Digits.normalize('${got[e.key] ?? ''}').trim(), w = '${e.value}'.trim();
           if (g.isEmpty || !(g.contains(w) || w.contains(g))) return '${e.key} "$g" ≠ "$w"';

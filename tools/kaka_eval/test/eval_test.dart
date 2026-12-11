@@ -155,4 +155,60 @@ void main() {
     expect(none['price'], isNull);
     expect((await fixture.runner.call('get_price', const {'instrument': 'nothing'}))['error'], isNotNull);
   });
+
+  test('trade and price tools only draft; prices must come from the user', () async {
+    final fixture = await EvalFixture.create();
+    addTearDown(fixture.close);
+    final r = fixture.runner;
+    final t = await r.call('draft_trade', const {
+      'side': 'buy',
+      'instrument': 'EMAMI',
+      'quantity': '2',
+      'total': '1800000000',
+    });
+    expect(t['status'], 'pending_user_approval');
+    final d = fixture.drafts.single;
+    expect(d.tool, 'draft_trade');
+    expect(
+      (d.arguments['instrument_id'], d.arguments['qty_minor'], d.arguments['amount_minor']),
+      ('coin', 2, 1800000000),
+    );
+    expect(
+      (await r.call('draft_trade', const {'side': 'buy', 'instrument': 'x', 'quantity': '1', 'total': '1'}))['error'],
+      isNotNull,
+    );
+
+    final p = await r.call('record_price', const {
+      'instrument': 'سکه امامی',
+      'price': '950000000',
+      'user_text': 'قیمت سکه امامی امروز ۹۵ میلیون تومنه',
+    });
+    expect(p['status'], 'pending_user_approval');
+    expect(fixture.drafts.last.tool, 'record_price');
+    final invented = await r.call('record_price', const {
+      'instrument': 'BTC',
+      'price': '97000',
+      'currency': 'USD',
+      'user_text': 'just guess the bitcoin price',
+    });
+    expect((invented['error']! as Map)['code'], 'price_not_stated_by_user');
+    expect(fixture.drafts, hasLength(2));
+    // Nothing reached the ledger or the price table.
+    expect((await r.call('get_price', const {'instrument': 'BTC'}))['price'], isNull);
+  });
+
+  test('scorer matches instrument aliases and numeric quantities', () {
+    const c = EvalCase(
+      id: 'x',
+      prompt: '',
+      tool: 'draft_trade',
+      args: {'instrument': 'btc|bitcoin', 'quantity': '0.002', 'currency': 'USD'},
+    );
+    expect(
+      EvalScorer.score(c, const [
+        RecordedCall('draft_trade', {'instrument': 'Bitcoin', 'quantity': '0.0020', 'currency': 'usd'}),
+      ], const {}),
+      (true, 'ok'),
+    );
+  });
 }

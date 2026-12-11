@@ -1725,4 +1725,19 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get catalogCheckFailed => 'بررسی نشد';
+
+  @override
+  String get draftPriceTitle => 'قیمت';
+
+  @override
+  String get draftReviewTrade => 'بررسی معامله';
+
+  @override
+  String get draftSavePrice => 'ثبت قیمت';
+
+  @override
+  String get draftPriceSaved => 'قیمت ثبت شد';
+
+  @override
+  String get draftAssetMissing => 'این دارایی دیگر وجود ندارد';
 }

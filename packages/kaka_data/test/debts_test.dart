@@ -80,6 +80,7 @@ void main() {
     await db.customStatement('ALTER TABLE accounts DROP COLUMN role');
     await db.customStatement('ALTER TABLE platforms DROP COLUMN buy_fee_ppm');
     await db.customStatement('ALTER TABLE platforms DROP COLUMN sell_fee_ppm');
+    await dropV11(db);
     await db.customStatement('PRAGMA user_version = 8');
     await db.close();
 
@@ -87,7 +88,7 @@ void main() {
     addTearDown(db.close);
     final all = await DriftAccountRepository(db).getAll();
     expect(all.single.role, AccountRole.normal);
-    expect(db.schemaVersion, 10);
+    expect(db.schemaVersion, 11);
   });
 
   test('v9 ledger upgrades to v10; platform fee profiles round-trip', () async {
@@ -99,6 +100,7 @@ void main() {
     await repo.upsertPlatform(const AssetPlatform(id: 'p', name: 'Broker', kind: PlatformKind.broker));
     await db.customStatement('ALTER TABLE platforms DROP COLUMN buy_fee_ppm');
     await db.customStatement('ALTER TABLE platforms DROP COLUMN sell_fee_ppm');
+    await dropV11(db);
     await db.customStatement('PRAGMA user_version = 9');
     await db.close();
 
@@ -111,6 +113,48 @@ void main() {
     );
     final p = (await repo.watchPlatforms().first).single;
     expect((p.buyFeePpm, p.sellFeePpm), (3712, 8800));
-    expect(db.schemaVersion, 10);
+    expect(db.schemaVersion, 11);
   });
+
+  test('v10 ledger upgrades to v11; trade and price drafts round-trip', () async {
+    final dir = Directory.systemTemp.createTempSync('kaka_v10');
+    addTearDown(() => dir.deleteSync(recursive: true));
+    final file = File('${dir.path}/l.db');
+    var db = KakaDatabase.open(file, key: 'k');
+    var repo = DriftDraftRepository(db);
+    final at = DateTime(2026, 12, 1);
+    await repo.upsert(
+      Draft(id: 'old', source: DraftSource.sms, isExpense: true, amount: const Money(5, Currency.irr), createdAt: at),
+    );
+    await dropV11(db);
+    await db.customStatement('PRAGMA user_version = 10');
+    await db.close();
+
+    db = KakaDatabase.open(file, key: 'k');
+    addTearDown(db.close);
+    repo = DriftDraftRepository(db);
+    expect((await repo.findById('old'))!.kind, DraftKind.transaction);
+    await repo.upsert(
+      Draft(
+        id: 't',
+        source: DraftSource.ai,
+        isExpense: false,
+        amount: const Money(900, Currency.irr),
+        createdAt: at,
+        kind: DraftKind.trade,
+        instrumentId: 'coin',
+        qty: 3000,
+      ),
+    );
+    final t = (await repo.findById('t'))!;
+    expect((t.kind, t.instrumentId, t.qty, t.isExpense), (DraftKind.trade, 'coin', 3000, false));
+    expect(db.schemaVersion, 11);
+  });
+}
+
+/// Removes the v11 draft columns so an older user_version is realistic.
+Future<void> dropV11(KakaDatabase db) async {
+  for (final c in ['kind', 'instrument_id', 'qty']) {
+    await db.customStatement('ALTER TABLE drafts DROP COLUMN $c');
+  }
 }

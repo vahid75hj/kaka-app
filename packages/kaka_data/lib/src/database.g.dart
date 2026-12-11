@@ -1431,6 +1431,34 @@ class $DraftsTable extends Drafts with TableInfo<$DraftsTable, DraftRow> {
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _kindMeta = const VerificationMeta('kind');
+  @override
+  late final GeneratedColumn<String> kind = GeneratedColumn<String>(
+    'kind',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('transaction'),
+  );
+  static const VerificationMeta _instrumentIdMeta = const VerificationMeta('instrumentId');
+  @override
+  late final GeneratedColumn<String> instrumentId = GeneratedColumn<String>(
+    'instrument_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _qtyMeta = const VerificationMeta('qty');
+  @override
+  late final GeneratedColumn<int> qty = GeneratedColumn<int>(
+    'qty',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -1452,6 +1480,9 @@ class $DraftsTable extends Drafts with TableInfo<$DraftsTable, DraftRow> {
     confidence,
     toAccountId,
     category,
+    kind,
+    instrumentId,
+    qty,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -1533,6 +1564,15 @@ class $DraftsTable extends Drafts with TableInfo<$DraftsTable, DraftRow> {
     if (data.containsKey('category')) {
       context.handle(_categoryMeta, category.isAcceptableOrUnknown(data['category']!, _categoryMeta));
     }
+    if (data.containsKey('kind')) {
+      context.handle(_kindMeta, kind.isAcceptableOrUnknown(data['kind']!, _kindMeta));
+    }
+    if (data.containsKey('instrument_id')) {
+      context.handle(_instrumentIdMeta, instrumentId.isAcceptableOrUnknown(data['instrument_id']!, _instrumentIdMeta));
+    }
+    if (data.containsKey('qty')) {
+      context.handle(_qtyMeta, qty.isAcceptableOrUnknown(data['qty']!, _qtyMeta));
+    }
     return context;
   }
 
@@ -1561,6 +1601,9 @@ class $DraftsTable extends Drafts with TableInfo<$DraftsTable, DraftRow> {
       confidence: attachedDatabase.typeMapping.read(DriftSqlType.double, data['${effectivePrefix}confidence']),
       toAccountId: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}to_account_id']),
       category: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}category']),
+      kind: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}kind'])!,
+      instrumentId: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}instrument_id']),
+      qty: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}qty']),
     );
   }
 
@@ -1590,6 +1633,9 @@ class DraftRow extends DataClass implements Insertable<DraftRow> {
   final double? confidence;
   final String? toAccountId;
   final String? category;
+  final String kind;
+  final String? instrumentId;
+  final int? qty;
   const DraftRow({
     required this.id,
     required this.source,
@@ -1610,6 +1656,9 @@ class DraftRow extends DataClass implements Insertable<DraftRow> {
     this.confidence,
     this.toAccountId,
     this.category,
+    required this.kind,
+    this.instrumentId,
+    this.qty,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -1653,6 +1702,13 @@ class DraftRow extends DataClass implements Insertable<DraftRow> {
     if (!nullToAbsent || category != null) {
       map['category'] = Variable<String>(category);
     }
+    map['kind'] = Variable<String>(kind);
+    if (!nullToAbsent || instrumentId != null) {
+      map['instrument_id'] = Variable<String>(instrumentId);
+    }
+    if (!nullToAbsent || qty != null) {
+      map['qty'] = Variable<int>(qty);
+    }
     return map;
   }
 
@@ -1677,6 +1733,9 @@ class DraftRow extends DataClass implements Insertable<DraftRow> {
       confidence: confidence == null && nullToAbsent ? const Value.absent() : Value(confidence),
       toAccountId: toAccountId == null && nullToAbsent ? const Value.absent() : Value(toAccountId),
       category: category == null && nullToAbsent ? const Value.absent() : Value(category),
+      kind: Value(kind),
+      instrumentId: instrumentId == null && nullToAbsent ? const Value.absent() : Value(instrumentId),
+      qty: qty == null && nullToAbsent ? const Value.absent() : Value(qty),
     );
   }
 
@@ -1702,6 +1761,9 @@ class DraftRow extends DataClass implements Insertable<DraftRow> {
       confidence: serializer.fromJson<double?>(json['confidence']),
       toAccountId: serializer.fromJson<String?>(json['toAccountId']),
       category: serializer.fromJson<String?>(json['category']),
+      kind: serializer.fromJson<String>(json['kind']),
+      instrumentId: serializer.fromJson<String?>(json['instrumentId']),
+      qty: serializer.fromJson<int?>(json['qty']),
     );
   }
   @override
@@ -1727,6 +1789,9 @@ class DraftRow extends DataClass implements Insertable<DraftRow> {
       'confidence': serializer.toJson<double?>(confidence),
       'toAccountId': serializer.toJson<String?>(toAccountId),
       'category': serializer.toJson<String?>(category),
+      'kind': serializer.toJson<String>(kind),
+      'instrumentId': serializer.toJson<String?>(instrumentId),
+      'qty': serializer.toJson<int?>(qty),
     };
   }
 
@@ -1750,6 +1815,9 @@ class DraftRow extends DataClass implements Insertable<DraftRow> {
     Value<double?> confidence = const Value.absent(),
     Value<String?> toAccountId = const Value.absent(),
     Value<String?> category = const Value.absent(),
+    String? kind,
+    Value<String?> instrumentId = const Value.absent(),
+    Value<int?> qty = const Value.absent(),
   }) => DraftRow(
     id: id ?? this.id,
     source: source ?? this.source,
@@ -1770,6 +1838,9 @@ class DraftRow extends DataClass implements Insertable<DraftRow> {
     confidence: confidence.present ? confidence.value : this.confidence,
     toAccountId: toAccountId.present ? toAccountId.value : this.toAccountId,
     category: category.present ? category.value : this.category,
+    kind: kind ?? this.kind,
+    instrumentId: instrumentId.present ? instrumentId.value : this.instrumentId,
+    qty: qty.present ? qty.value : this.qty,
   );
   DraftRow copyWithCompanion(DraftsCompanion data) {
     return DraftRow(
@@ -1792,6 +1863,9 @@ class DraftRow extends DataClass implements Insertable<DraftRow> {
       confidence: data.confidence.present ? data.confidence.value : this.confidence,
       toAccountId: data.toAccountId.present ? data.toAccountId.value : this.toAccountId,
       category: data.category.present ? data.category.value : this.category,
+      kind: data.kind.present ? data.kind.value : this.kind,
+      instrumentId: data.instrumentId.present ? data.instrumentId.value : this.instrumentId,
+      qty: data.qty.present ? data.qty.value : this.qty,
     );
   }
 
@@ -1816,13 +1890,16 @@ class DraftRow extends DataClass implements Insertable<DraftRow> {
           ..write('sender: $sender, ')
           ..write('confidence: $confidence, ')
           ..write('toAccountId: $toAccountId, ')
-          ..write('category: $category')
+          ..write('category: $category, ')
+          ..write('kind: $kind, ')
+          ..write('instrumentId: $instrumentId, ')
+          ..write('qty: $qty')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(
+  int get hashCode => Object.hashAll([
     id,
     source,
     status,
@@ -1842,7 +1919,10 @@ class DraftRow extends DataClass implements Insertable<DraftRow> {
     confidence,
     toAccountId,
     category,
-  );
+    kind,
+    instrumentId,
+    qty,
+  ]);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -1865,7 +1945,10 @@ class DraftRow extends DataClass implements Insertable<DraftRow> {
           other.sender == this.sender &&
           other.confidence == this.confidence &&
           other.toAccountId == this.toAccountId &&
-          other.category == this.category);
+          other.category == this.category &&
+          other.kind == this.kind &&
+          other.instrumentId == this.instrumentId &&
+          other.qty == this.qty);
 }
 
 class DraftsCompanion extends UpdateCompanion<DraftRow> {
@@ -1888,6 +1971,9 @@ class DraftsCompanion extends UpdateCompanion<DraftRow> {
   final Value<double?> confidence;
   final Value<String?> toAccountId;
   final Value<String?> category;
+  final Value<String> kind;
+  final Value<String?> instrumentId;
+  final Value<int?> qty;
   final Value<int> rowid;
   const DraftsCompanion({
     this.id = const Value.absent(),
@@ -1909,6 +1995,9 @@ class DraftsCompanion extends UpdateCompanion<DraftRow> {
     this.confidence = const Value.absent(),
     this.toAccountId = const Value.absent(),
     this.category = const Value.absent(),
+    this.kind = const Value.absent(),
+    this.instrumentId = const Value.absent(),
+    this.qty = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   DraftsCompanion.insert({
@@ -1931,6 +2020,9 @@ class DraftsCompanion extends UpdateCompanion<DraftRow> {
     this.confidence = const Value.absent(),
     this.toAccountId = const Value.absent(),
     this.category = const Value.absent(),
+    this.kind = const Value.absent(),
+    this.instrumentId = const Value.absent(),
+    this.qty = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
        source = Value(source),
@@ -1959,6 +2051,9 @@ class DraftsCompanion extends UpdateCompanion<DraftRow> {
     Expression<double>? confidence,
     Expression<String>? toAccountId,
     Expression<String>? category,
+    Expression<String>? kind,
+    Expression<String>? instrumentId,
+    Expression<int>? qty,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -1981,6 +2076,9 @@ class DraftsCompanion extends UpdateCompanion<DraftRow> {
       if (confidence != null) 'confidence': confidence,
       if (toAccountId != null) 'to_account_id': toAccountId,
       if (category != null) 'category': category,
+      if (kind != null) 'kind': kind,
+      if (instrumentId != null) 'instrument_id': instrumentId,
+      if (qty != null) 'qty': qty,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -2005,6 +2103,9 @@ class DraftsCompanion extends UpdateCompanion<DraftRow> {
     Value<double?>? confidence,
     Value<String?>? toAccountId,
     Value<String?>? category,
+    Value<String>? kind,
+    Value<String?>? instrumentId,
+    Value<int?>? qty,
     Value<int>? rowid,
   }) {
     return DraftsCompanion(
@@ -2027,6 +2128,9 @@ class DraftsCompanion extends UpdateCompanion<DraftRow> {
       confidence: confidence ?? this.confidence,
       toAccountId: toAccountId ?? this.toAccountId,
       category: category ?? this.category,
+      kind: kind ?? this.kind,
+      instrumentId: instrumentId ?? this.instrumentId,
+      qty: qty ?? this.qty,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -2091,6 +2195,15 @@ class DraftsCompanion extends UpdateCompanion<DraftRow> {
     if (category.present) {
       map['category'] = Variable<String>(category.value);
     }
+    if (kind.present) {
+      map['kind'] = Variable<String>(kind.value);
+    }
+    if (instrumentId.present) {
+      map['instrument_id'] = Variable<String>(instrumentId.value);
+    }
+    if (qty.present) {
+      map['qty'] = Variable<int>(qty.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -2119,6 +2232,9 @@ class DraftsCompanion extends UpdateCompanion<DraftRow> {
           ..write('confidence: $confidence, ')
           ..write('toAccountId: $toAccountId, ')
           ..write('category: $category, ')
+          ..write('kind: $kind, ')
+          ..write('instrumentId: $instrumentId, ')
+          ..write('qty: $qty, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -8264,6 +8380,9 @@ typedef $$DraftsTableCreateCompanionBuilder =
       Value<double?> confidence,
       Value<String?> toAccountId,
       Value<String?> category,
+      Value<String> kind,
+      Value<String?> instrumentId,
+      Value<int?> qty,
       Value<int> rowid,
     });
 typedef $$DraftsTableUpdateCompanionBuilder =
@@ -8287,6 +8406,9 @@ typedef $$DraftsTableUpdateCompanionBuilder =
       Value<double?> confidence,
       Value<String?> toAccountId,
       Value<String?> category,
+      Value<String> kind,
+      Value<String?> instrumentId,
+      Value<int?> qty,
       Value<int> rowid,
     });
 
@@ -8352,6 +8474,13 @@ class $$DraftsTableFilterComposer extends Composer<_$KakaDatabase, $DraftsTable>
 
   ColumnFilters<String> get category =>
       $composableBuilder(column: $table.category, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get kind => $composableBuilder(column: $table.kind, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get instrumentId =>
+      $composableBuilder(column: $table.instrumentId, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get qty => $composableBuilder(column: $table.qty, builder: (column) => ColumnFilters(column));
 }
 
 class $$DraftsTableOrderingComposer extends Composer<_$KakaDatabase, $DraftsTable> {
@@ -8417,6 +8546,14 @@ class $$DraftsTableOrderingComposer extends Composer<_$KakaDatabase, $DraftsTabl
 
   ColumnOrderings<String> get category =>
       $composableBuilder(column: $table.category, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get kind =>
+      $composableBuilder(column: $table.kind, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get instrumentId =>
+      $composableBuilder(column: $table.instrumentId, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get qty => $composableBuilder(column: $table.qty, builder: (column) => ColumnOrderings(column));
 }
 
 class $$DraftsTableAnnotationComposer extends Composer<_$KakaDatabase, $DraftsTable> {
@@ -8466,6 +8603,13 @@ class $$DraftsTableAnnotationComposer extends Composer<_$KakaDatabase, $DraftsTa
       $composableBuilder(column: $table.toAccountId, builder: (column) => column);
 
   GeneratedColumn<String> get category => $composableBuilder(column: $table.category, builder: (column) => column);
+
+  GeneratedColumn<String> get kind => $composableBuilder(column: $table.kind, builder: (column) => column);
+
+  GeneratedColumn<String> get instrumentId =>
+      $composableBuilder(column: $table.instrumentId, builder: (column) => column);
+
+  GeneratedColumn<int> get qty => $composableBuilder(column: $table.qty, builder: (column) => column);
 }
 
 class $$DraftsTableTableManager
@@ -8512,6 +8656,9 @@ class $$DraftsTableTableManager
                 Value<double?> confidence = const Value.absent(),
                 Value<String?> toAccountId = const Value.absent(),
                 Value<String?> category = const Value.absent(),
+                Value<String> kind = const Value.absent(),
+                Value<String?> instrumentId = const Value.absent(),
+                Value<int?> qty = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => DraftsCompanion(
                 id: id,
@@ -8533,6 +8680,9 @@ class $$DraftsTableTableManager
                 confidence: confidence,
                 toAccountId: toAccountId,
                 category: category,
+                kind: kind,
+                instrumentId: instrumentId,
+                qty: qty,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -8556,6 +8706,9 @@ class $$DraftsTableTableManager
                 Value<double?> confidence = const Value.absent(),
                 Value<String?> toAccountId = const Value.absent(),
                 Value<String?> category = const Value.absent(),
+                Value<String> kind = const Value.absent(),
+                Value<String?> instrumentId = const Value.absent(),
+                Value<int?> qty = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => DraftsCompanion.insert(
                 id: id,
@@ -8577,6 +8730,9 @@ class $$DraftsTableTableManager
                 confidence: confidence,
                 toAccountId: toAccountId,
                 category: category,
+                kind: kind,
+                instrumentId: instrumentId,
+                qty: qty,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0

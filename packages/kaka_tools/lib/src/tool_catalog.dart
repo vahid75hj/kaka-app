@@ -135,4 +135,47 @@ const kakaTools = <ToolSpec>[
       'additionalProperties': false,
     },
   ),
+  ToolSpec(
+    name: 'draft_trade',
+    description:
+        'Propose a buy or sell of an investment the user described. Nothing is recorded: a draft appears in '
+        'Questions and the user picks the cash account, fee and confirms. Use only numbers the user gave.',
+    access: ToolAccess.writeDraft,
+    inputSchema: {
+      'type': 'object',
+      'properties': {
+        'side': {
+          'type': 'string',
+          'enum': ['buy', 'sell'],
+        },
+        'instrument': {'type': 'string', 'description': 'Symbol or name of an existing asset'},
+        'quantity': {'type': 'string', 'description': 'Decimal quantity, e.g. "0.5"'},
+        'total': {'type': 'string', 'description': 'Total paid / received, decimal in currency'},
+        'currency': {'type': 'string', 'description': 'ISO code; defaults to the base currency'},
+        'date': _date,
+        'note': {'type': 'string'},
+      },
+      'required': ['side', 'instrument', 'quantity', 'total'],
+      'additionalProperties': false,
+    },
+  ),
+  ToolSpec(
+    name: 'record_price',
+    description:
+        'Propose a unit price the USER stated (e.g. "coin is 90 million today"). Never invent, estimate or look up '
+        'a price: user_text must be the user\'s own words containing the number. Saved only after the user confirms.',
+    access: ToolAccess.writeDraft,
+    inputSchema: {
+      'type': 'object',
+      'properties': {
+        'instrument': {'type': 'string', 'description': 'Symbol or name of an existing asset'},
+        'price': {'type': 'string', 'description': 'Unit price, decimal in currency'},
+        'currency': {'type': 'string', 'description': 'ISO code; defaults to the base currency'},
+        'date': _date,
+        'user_text': {'type': 'string', 'description': 'The user\'s words that state this price'},
+      },
+      'required': ['instrument', 'price', 'user_text'],
+      'additionalProperties': false,
+    },
+  ),
 ];

@@ -19,6 +19,30 @@ Future<void> openEventForm(BuildContext context, EventKind kind, {String? instru
       ),
     );
 
+/// Values an AI trade draft suggests; the user reviews them in the form.
+class EventPrefill {
+  const EventPrefill({required this.qty, required this.total, this.date, this.note = ''});
+  final int qty;
+  final Money total;
+  final DateTime? date;
+  final String note;
+}
+
+/// Opens the form filled from a draft; `true` when the user saved the event.
+Future<bool> openEventFormPrefilled(
+  BuildContext context,
+  EventKind kind, {
+  required String instrumentId,
+  required EventPrefill prefill,
+}) async =>
+    await Navigator.push<bool>(
+      context,
+      MaterialPageRoute(
+        builder: (_) => EventFormScreen(kind: kind, instrumentId: instrumentId, prefill: prefill),
+      ),
+    ) ??
+    false;
+
 Future<void> openSwapForm(BuildContext context, {String? instrumentId}) =>
     Navigator.push(context, MaterialPageRoute<void>(builder: (_) => SwapFormScreen(giveInstrumentId: instrumentId)));
 
@@ -66,8 +90,9 @@ class InstrumentPicker extends ConsumerWidget {
 
 /// One form for buy, sell, already-owned, gift, income, split and adjustment.
 class EventFormScreen extends ConsumerStatefulWidget {
-  const EventFormScreen({super.key, required this.kind, this.instrumentId, this.platformId});
+  const EventFormScreen({super.key, required this.kind, this.instrumentId, this.platformId, this.prefill});
   final EventKind kind;
+  final EventPrefill? prefill;
   final String? instrumentId;
   final String? platformId;
 
@@ -123,6 +148,15 @@ class _EventFormScreenState extends ConsumerState<EventFormScreen> {
     final all = ref.read(instrumentsProvider).value ?? const <Instrument>[];
     _instrument = all.where((i) => i.id == widget.instrumentId).firstOrNull;
     if (_instrument != null) _currency = _defaultCurrency(_instrument!);
+    final p = widget.prefill;
+    if (p != null && _instrument != null) {
+      final f = ref.read(formatProvider);
+      _currency = p.total.currency;
+      _qty.text = f.digits(Qty.format(p.qty, _instrument!.qtyScale));
+      _total.text = f.number(p.total);
+      if (p.date != null) _date = p.date!;
+      _note.text = p.note;
+    }
   }
 
   @override
@@ -259,7 +293,7 @@ class _EventFormScreenState extends ConsumerState<EventFormScreen> {
             at: e.at,
             note: _note.text,
           );
-      if (mounted) Navigator.pop(context);
+      if (mounted) Navigator.pop(context, true);
     } on DomainException catch (err) {
       setState(() {
         _busy = false;

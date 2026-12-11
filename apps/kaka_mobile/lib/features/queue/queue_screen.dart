@@ -9,6 +9,7 @@ import '../../app/router.dart';
 import '../../core/l10n_x.dart';
 import '../../core/widgets.dart';
 import '../../theme/kaka_colors.dart';
+import '../assets/event_form_screen.dart';
 import 'share_ingest.dart';
 
 /// The question queue: drafts from SMS / share / AI waiting for a yes or no.
@@ -44,7 +45,8 @@ class QueueScreen extends ConsumerWidget {
               padding: const EdgeInsets.all(16),
               itemCount: drafts.length,
               separatorBuilder: (_, _) => const SizedBox(height: 12),
-              itemBuilder: (_, i) => _DraftCard(drafts[i]),
+              itemBuilder: (_, i) =>
+                  drafts[i].kind == DraftKind.transaction ? _DraftCard(drafts[i]) : _AssetDraftCard(drafts[i]),
             ),
     );
   }
@@ -199,6 +201,97 @@ class _DraftCard extends ConsumerWidget {
         ],
       ),
     );
+  }
+}
+
+/// A trade or price suggested by AI. Trades open the full form; prices are saved
+/// only when the user taps the button (the value came from the user's own words).
+class _AssetDraftCard extends ConsumerWidget {
+  const _AssetDraftCard(this.draft);
+  final Draft draft;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l10n;
+    final c = KakaColors.of(context);
+    final f = ref.watch(formatProvider);
+    final fa = ref.watch(settingsProvider).isPersian;
+    final instrument = (ref.watch(instrumentsProvider).value ?? const <Instrument>[])
+        .where((i) => i.id == draft.instrumentId)
+        .firstOrNull;
+    final isPrice = draft.kind == DraftKind.price;
+    final title = [
+      isPrice ? l.draftPriceTitle : (draft.isExpense ? l.buy : l.sell),
+      instrument?.name(fa) ?? l.draftAssetMissing,
+      if (!isPrice && instrument != null && draft.qty != null)
+        f.digits('${Qty.format(draft.qty!, instrument.qtyScale)} ${fa ? instrument.unitFa : instrument.unitEn}'.trim()),
+    ].join(' · ');
+    return KCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Icon(isPrice ? Icons.sell_outlined : Icons.candlestick_chart_outlined, color: c.accentText, size: 20),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(title, style: const TextStyle(fontWeight: FontWeight.w700)),
+              ),
+            ],
+          ),
+          const SizedBox(height: 6),
+          Align(alignment: AlignmentDirectional.centerEnd, child: AmountText(f.money(draft.amount))),
+          if (draft.note.isNotEmpty) ...[
+            const SizedBox(height: 8),
+            Text(draft.note, style: TextStyle(color: c.textMuted, fontSize: 12.5, height: 1.5)),
+          ],
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 8,
+            runSpacing: 4,
+            children: [
+              _Tag(icon: Icons.auto_awesome_outlined, text: l.fromAi),
+              _Tag(icon: Icons.schedule, text: f.date(draft.occurredAt ?? draft.createdAt)),
+            ],
+          ),
+          const SizedBox(height: 10),
+          Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: 8,
+            children: [
+              TextButton(onPressed: () => ref.read(draftServiceProvider).discard(draft.id), child: Text(l.discard)),
+              OutlinedButton(
+                onPressed: instrument == null ? null : () => _accept(context, ref, instrument),
+                child: Text(isPrice ? l.draftSavePrice : l.draftReviewTrade),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Future<void> _accept(BuildContext context, WidgetRef ref, Instrument instrument) async {
+    final drafts = ref.read(draftServiceProvider);
+    if (draft.kind == DraftKind.price) {
+      final day = draft.occurredAt ?? DateTime.now();
+      await ref
+          .read(portfolioServiceProvider)
+          .setPrice(instrument.id, draft.amount, DateTime(day.year, day.month, day.day), source: 'manual');
+      await drafts.confirm(draft.id);
+      if (context.mounted) {
+        ScaffoldMessenger.maybeOf(context)?.showSnackBar(SnackBar(content: Text(context.l10n.draftPriceSaved)));
+      }
+      return;
+    }
+    final saved = await openEventFormPrefilled(
+      context,
+      draft.isExpense ? EventKind.buy : EventKind.sell,
+      instrumentId: instrument.id,
+      prefill: EventPrefill(qty: draft.qty ?? 0, total: draft.amount, date: draft.occurredAt, note: draft.note),
+    );
+    if (saved) await drafts.confirm(draft.id);
   }
 }
 

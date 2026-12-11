@@ -11,6 +11,7 @@ void main() {
     final file = File('${dir.path}/l.db');
     var db = KakaDatabase.open(file, key: 'k');
     await db.customSelect('SELECT 1').get();
+    await dropV11(db);
     await db.customStatement('PRAGMA user_version = 5');
     await db.close();
 
@@ -83,12 +84,13 @@ void main() {
     await db.customStatement('ALTER TABLE accounts DROP COLUMN role');
     await db.customStatement('ALTER TABLE platforms DROP COLUMN buy_fee_ppm');
     await db.customStatement('ALTER TABLE platforms DROP COLUMN sell_fee_ppm');
+    await dropV11(db);
     await db.customStatement('PRAGMA user_version = 6');
     await db.close();
 
     db = KakaDatabase.open(file, key: 'k');
     addTearDown(db.close);
-    expect(db.schemaVersion, 10);
+    expect(db.schemaVersion, 11);
     await db.customSelect('SELECT 1').get();
     final prices = await DriftPortfolioRepository(db).watchPrices().first;
     expect(prices.single.price.minor, 7000000);
@@ -107,6 +109,7 @@ void main() {
     await db.customStatement('ALTER TABLE accounts DROP COLUMN role');
     await db.customStatement('ALTER TABLE platforms DROP COLUMN buy_fee_ppm');
     await db.customStatement('ALTER TABLE platforms DROP COLUMN sell_fee_ppm');
+    await dropV11(db);
     await db.customStatement('PRAGMA user_version = 7');
     await db.close();
 
@@ -126,4 +129,11 @@ void main() {
     await store.delete('btc1');
     expect(await store.getAll(), isEmpty);
   });
+}
+
+/// Removes the v11 draft columns so an older user_version is realistic.
+Future<void> dropV11(KakaDatabase db) async {
+  for (final c in ['kind', 'instrument_id', 'qty']) {
+    await db.customStatement('ALTER TABLE drafts DROP COLUMN $c');
+  }
 }
