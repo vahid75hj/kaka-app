@@ -85,8 +85,18 @@ class $AccountsTable extends Accounts with TableInfo<$AccountsTable, AccountRow>
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _roleMeta = const VerificationMeta('role');
   @override
-  List<GeneratedColumn> get $columns => [id, name, type, currency, isSystem, archived, createdAt, icon];
+  late final GeneratedColumn<String> role = GeneratedColumn<String>(
+    'role',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('normal'),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [id, name, type, currency, isSystem, archived, createdAt, icon, role];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
@@ -130,6 +140,9 @@ class $AccountsTable extends Accounts with TableInfo<$AccountsTable, AccountRow>
     if (data.containsKey('icon')) {
       context.handle(_iconMeta, icon.isAcceptableOrUnknown(data['icon']!, _iconMeta));
     }
+    if (data.containsKey('role')) {
+      context.handle(_roleMeta, role.isAcceptableOrUnknown(data['role']!, _roleMeta));
+    }
     return context;
   }
 
@@ -147,6 +160,7 @@ class $AccountsTable extends Accounts with TableInfo<$AccountsTable, AccountRow>
       archived: attachedDatabase.typeMapping.read(DriftSqlType.bool, data['${effectivePrefix}archived'])!,
       createdAt: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}created_at'])!,
       icon: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}icon']),
+      role: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}role'])!,
     );
   }
 
@@ -165,6 +179,7 @@ class AccountRow extends DataClass implements Insertable<AccountRow> {
   final bool archived;
   final DateTime createdAt;
   final String? icon;
+  final String role;
   const AccountRow({
     required this.id,
     required this.name,
@@ -174,6 +189,7 @@ class AccountRow extends DataClass implements Insertable<AccountRow> {
     required this.archived,
     required this.createdAt,
     this.icon,
+    required this.role,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -188,6 +204,7 @@ class AccountRow extends DataClass implements Insertable<AccountRow> {
     if (!nullToAbsent || icon != null) {
       map['icon'] = Variable<String>(icon);
     }
+    map['role'] = Variable<String>(role);
     return map;
   }
 
@@ -201,6 +218,7 @@ class AccountRow extends DataClass implements Insertable<AccountRow> {
       archived: Value(archived),
       createdAt: Value(createdAt),
       icon: icon == null && nullToAbsent ? const Value.absent() : Value(icon),
+      role: Value(role),
     );
   }
 
@@ -215,6 +233,7 @@ class AccountRow extends DataClass implements Insertable<AccountRow> {
       archived: serializer.fromJson<bool>(json['archived']),
       createdAt: serializer.fromJson<DateTime>(json['createdAt']),
       icon: serializer.fromJson<String?>(json['icon']),
+      role: serializer.fromJson<String>(json['role']),
     );
   }
   @override
@@ -229,6 +248,7 @@ class AccountRow extends DataClass implements Insertable<AccountRow> {
       'archived': serializer.toJson<bool>(archived),
       'createdAt': serializer.toJson<DateTime>(createdAt),
       'icon': serializer.toJson<String?>(icon),
+      'role': serializer.toJson<String>(role),
     };
   }
 
@@ -241,6 +261,7 @@ class AccountRow extends DataClass implements Insertable<AccountRow> {
     bool? archived,
     DateTime? createdAt,
     Value<String?> icon = const Value.absent(),
+    String? role,
   }) => AccountRow(
     id: id ?? this.id,
     name: name ?? this.name,
@@ -250,6 +271,7 @@ class AccountRow extends DataClass implements Insertable<AccountRow> {
     archived: archived ?? this.archived,
     createdAt: createdAt ?? this.createdAt,
     icon: icon.present ? icon.value : this.icon,
+    role: role ?? this.role,
   );
   AccountRow copyWithCompanion(AccountsCompanion data) {
     return AccountRow(
@@ -261,6 +283,7 @@ class AccountRow extends DataClass implements Insertable<AccountRow> {
       archived: data.archived.present ? data.archived.value : this.archived,
       createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
       icon: data.icon.present ? data.icon.value : this.icon,
+      role: data.role.present ? data.role.value : this.role,
     );
   }
 
@@ -274,13 +297,14 @@ class AccountRow extends DataClass implements Insertable<AccountRow> {
           ..write('isSystem: $isSystem, ')
           ..write('archived: $archived, ')
           ..write('createdAt: $createdAt, ')
-          ..write('icon: $icon')
+          ..write('icon: $icon, ')
+          ..write('role: $role')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(id, name, type, currency, isSystem, archived, createdAt, icon);
+  int get hashCode => Object.hash(id, name, type, currency, isSystem, archived, createdAt, icon, role);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -292,7 +316,8 @@ class AccountRow extends DataClass implements Insertable<AccountRow> {
           other.isSystem == this.isSystem &&
           other.archived == this.archived &&
           other.createdAt == this.createdAt &&
-          other.icon == this.icon);
+          other.icon == this.icon &&
+          other.role == this.role);
 }
 
 class AccountsCompanion extends UpdateCompanion<AccountRow> {
@@ -304,6 +329,7 @@ class AccountsCompanion extends UpdateCompanion<AccountRow> {
   final Value<bool> archived;
   final Value<DateTime> createdAt;
   final Value<String?> icon;
+  final Value<String> role;
   final Value<int> rowid;
   const AccountsCompanion({
     this.id = const Value.absent(),
@@ -314,6 +340,7 @@ class AccountsCompanion extends UpdateCompanion<AccountRow> {
     this.archived = const Value.absent(),
     this.createdAt = const Value.absent(),
     this.icon = const Value.absent(),
+    this.role = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   AccountsCompanion.insert({
@@ -325,6 +352,7 @@ class AccountsCompanion extends UpdateCompanion<AccountRow> {
     this.archived = const Value.absent(),
     required DateTime createdAt,
     this.icon = const Value.absent(),
+    this.role = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
        name = Value(name),
@@ -340,6 +368,7 @@ class AccountsCompanion extends UpdateCompanion<AccountRow> {
     Expression<bool>? archived,
     Expression<DateTime>? createdAt,
     Expression<String>? icon,
+    Expression<String>? role,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -351,6 +380,7 @@ class AccountsCompanion extends UpdateCompanion<AccountRow> {
       if (archived != null) 'archived': archived,
       if (createdAt != null) 'created_at': createdAt,
       if (icon != null) 'icon': icon,
+      if (role != null) 'role': role,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -364,6 +394,7 @@ class AccountsCompanion extends UpdateCompanion<AccountRow> {
     Value<bool>? archived,
     Value<DateTime>? createdAt,
     Value<String?>? icon,
+    Value<String>? role,
     Value<int>? rowid,
   }) {
     return AccountsCompanion(
@@ -375,6 +406,7 @@ class AccountsCompanion extends UpdateCompanion<AccountRow> {
       archived: archived ?? this.archived,
       createdAt: createdAt ?? this.createdAt,
       icon: icon ?? this.icon,
+      role: role ?? this.role,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -406,6 +438,9 @@ class AccountsCompanion extends UpdateCompanion<AccountRow> {
     if (icon.present) {
       map['icon'] = Variable<String>(icon.value);
     }
+    if (role.present) {
+      map['role'] = Variable<String>(role.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -423,6 +458,7 @@ class AccountsCompanion extends UpdateCompanion<AccountRow> {
           ..write('archived: $archived, ')
           ..write('createdAt: $createdAt, ')
           ..write('icon: $icon, ')
+          ..write('role: $role, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -7172,6 +7208,7 @@ typedef $$AccountsTableCreateCompanionBuilder =
       Value<bool> archived,
       required DateTime createdAt,
       Value<String?> icon,
+      Value<String> role,
       Value<int> rowid,
     });
 typedef $$AccountsTableUpdateCompanionBuilder =
@@ -7184,6 +7221,7 @@ typedef $$AccountsTableUpdateCompanionBuilder =
       Value<bool> archived,
       Value<DateTime> createdAt,
       Value<String?> icon,
+      Value<String> role,
       Value<int> rowid,
     });
 
@@ -7231,6 +7269,8 @@ class $$AccountsTableFilterComposer extends Composer<_$KakaDatabase, $AccountsTa
       $composableBuilder(column: $table.createdAt, builder: (column) => ColumnFilters(column));
 
   ColumnFilters<String> get icon => $composableBuilder(column: $table.icon, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get role => $composableBuilder(column: $table.role, builder: (column) => ColumnFilters(column));
 
   Expression<bool> postingsRefs(Expression<bool> Function($$PostingsTableFilterComposer f) f) {
     final $$PostingsTableFilterComposer composer = $composerBuilder(
@@ -7281,6 +7321,9 @@ class $$AccountsTableOrderingComposer extends Composer<_$KakaDatabase, $Accounts
 
   ColumnOrderings<String> get icon =>
       $composableBuilder(column: $table.icon, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get role =>
+      $composableBuilder(column: $table.role, builder: (column) => ColumnOrderings(column));
 }
 
 class $$AccountsTableAnnotationComposer extends Composer<_$KakaDatabase, $AccountsTable> {
@@ -7306,6 +7349,8 @@ class $$AccountsTableAnnotationComposer extends Composer<_$KakaDatabase, $Accoun
   GeneratedColumn<DateTime> get createdAt => $composableBuilder(column: $table.createdAt, builder: (column) => column);
 
   GeneratedColumn<String> get icon => $composableBuilder(column: $table.icon, builder: (column) => column);
+
+  GeneratedColumn<String> get role => $composableBuilder(column: $table.role, builder: (column) => column);
 
   Expression<T> postingsRefs<T extends Object>(Expression<T> Function($$PostingsTableAnnotationComposer a) f) {
     final $$PostingsTableAnnotationComposer composer = $composerBuilder(
@@ -7359,6 +7404,7 @@ class $$AccountsTableTableManager
                 Value<bool> archived = const Value.absent(),
                 Value<DateTime> createdAt = const Value.absent(),
                 Value<String?> icon = const Value.absent(),
+                Value<String> role = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => AccountsCompanion(
                 id: id,
@@ -7369,6 +7415,7 @@ class $$AccountsTableTableManager
                 archived: archived,
                 createdAt: createdAt,
                 icon: icon,
+                role: role,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -7381,6 +7428,7 @@ class $$AccountsTableTableManager
                 Value<bool> archived = const Value.absent(),
                 required DateTime createdAt,
                 Value<String?> icon = const Value.absent(),
+                Value<String> role = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => AccountsCompanion.insert(
                 id: id,
@@ -7391,6 +7439,7 @@ class $$AccountsTableTableManager
                 archived: archived,
                 createdAt: createdAt,
                 icon: icon,
+                role: role,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0

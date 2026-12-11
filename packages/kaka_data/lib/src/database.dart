@@ -53,7 +53,7 @@ class KakaDatabase extends _$KakaDatabase {
   }
 
   @override
-  int get schemaVersion => 8;
+  int get schemaVersion => 9;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -74,6 +74,9 @@ class KakaDatabase extends _$KakaDatabase {
       }
       if (from < 8) {
         await m.createTable(priceFormulas);
+      }
+      if (from < 9) {
+        await m.addColumn(accounts, accounts.role);
       }
     },
   );

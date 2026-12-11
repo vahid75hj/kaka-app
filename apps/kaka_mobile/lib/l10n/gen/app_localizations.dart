@@ -3061,6 +3061,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'New source'**
   String get priceSourceAdd;
+
+  /// No description provided for @people.
+  ///
+  /// In en, this message translates to:
+  /// **'People (owed & owing)'**
+  String get people;
+
+  /// No description provided for @peopleHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Money others owe you and money you owe. Each person counts in your net worth; void any payment from its history.'**
+  String get peopleHint;
+
+  /// No description provided for @debtTheyOwe.
+  ///
+  /// In en, this message translates to:
+  /// **'They owe me'**
+  String get debtTheyOwe;
+
+  /// No description provided for @debtIOwe.
+  ///
+  /// In en, this message translates to:
+  /// **'I owe'**
+  String get debtIOwe;
+
+  /// No description provided for @debtTheyOweShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Owes me'**
+  String get debtTheyOweShort;
+
+  /// No description provided for @debtIOweShort.
+  ///
+  /// In en, this message translates to:
+  /// **'I owe'**
+  String get debtIOweShort;
+
+  /// No description provided for @debtNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get debtNew;
+
+  /// No description provided for @debtPerson.
+  ///
+  /// In en, this message translates to:
+  /// **'Person'**
+  String get debtPerson;
+
+  /// No description provided for @debtSettled.
+  ///
+  /// In en, this message translates to:
+  /// **'Settled'**
+  String get debtSettled;
+
+  /// No description provided for @debtGotBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Got money back'**
+  String get debtGotBack;
+
+  /// No description provided for @debtPaidBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid back'**
+  String get debtPaidBack;
+
+  /// No description provided for @debtLendMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Lent more'**
+  String get debtLendMore;
+
+  /// No description provided for @debtBorrowMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Borrowed more'**
+  String get debtBorrowMore;
+
+  /// No description provided for @debtHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get debtHistory;
+
+  /// No description provided for @debtHistoryHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Long-press a payment to void it'**
+  String get debtHistoryHint;
+
+  /// No description provided for @debtNoMoneyMoves.
+  ///
+  /// In en, this message translates to:
+  /// **'No money moves now (existing debt)'**
+  String get debtNoMoneyMoves;
+
+  /// No description provided for @debtOverSettle.
+  ///
+  /// In en, this message translates to:
+  /// **'More than what is owed'**
+  String get debtOverSettle;
+
+  /// No description provided for @debtCashRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an account'**
+  String get debtCashRequired;
+
+  /// No description provided for @debtPersonRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a name'**
+  String get debtPersonRequired;
+
+  /// No description provided for @peopleCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} people'**
+  String peopleCount(int n);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

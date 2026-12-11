@@ -79,12 +79,14 @@ void main() {
     db = KakaDatabase.open(file, key: 'k');
     await db.customStatement('DROP TABLE IF EXISTS price_bindings');
     await db.customStatement('DROP TABLE IF EXISTS user_price_sources');
+    await db.customStatement('DROP TABLE IF EXISTS price_formulas');
+    await db.customStatement('ALTER TABLE accounts DROP COLUMN role');
     await db.customStatement('PRAGMA user_version = 6');
     await db.close();
 
     db = KakaDatabase.open(file, key: 'k');
     addTearDown(db.close);
-    expect(db.schemaVersion, 8);
+    expect(db.schemaVersion, 9);
     await db.customSelect('SELECT 1').get();
     final prices = await DriftPortfolioRepository(db).watchPrices().first;
     expect(prices.single.price.minor, 7000000);
@@ -100,6 +102,7 @@ void main() {
     final repo = DriftPortfolioRepository(db);
     await repo.upsertInstrument(InstrumentCatalog.entries.firstWhere((e) => e.id == 'btc').toInstrument('btc1'));
     await db.customStatement('DROP TABLE IF EXISTS price_formulas');
+    await db.customStatement('ALTER TABLE accounts DROP COLUMN role');
     await db.customStatement('PRAGMA user_version = 7');
     await db.close();
 

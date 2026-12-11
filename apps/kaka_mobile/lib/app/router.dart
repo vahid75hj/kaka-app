@@ -2,6 +2,7 @@ import 'package:kaka_domain/kaka_domain.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../features/people/people_screen.dart';
 import '../features/accounts/account_form_screen.dart';
 import '../features/ai/ai_settings_screen.dart';
 import '../features/ai/chat_screen.dart';
@@ -46,6 +47,7 @@ abstract final class Routes {
   static const learnBank = '/sms/learn';
   static const aiSettings = '/ai';
   static const chat = '/chat';
+  static const people = '/people';
   static String confirmDraft(String id) => '/add?draft=$id';
   static String editTransaction(String id) => '/add?edit=$id';
 }
@@ -104,6 +106,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: Routes.learnBank, builder: (_, _) => const LearnBankScreen()),
       GoRoute(path: Routes.aiSettings, builder: (_, _) => const AiSettingsScreen()),
       GoRoute(path: Routes.chat, builder: (_, _) => const ChatScreen()),
+      GoRoute(path: Routes.people, builder: (_, _) => const PeopleScreen()),
       GoRoute(path: Routes.newAccount, builder: (_, _) => const AccountFormScreen()),
       GoRoute(
         path: '/accounts/:id',

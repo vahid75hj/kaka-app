@@ -1618,4 +1618,67 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get priceSourceAdd => 'New source';
+
+  @override
+  String get people => 'People (owed & owing)';
+
+  @override
+  String get peopleHint =>
+      'Money others owe you and money you owe. Each person counts in your net worth; void any payment from its history.';
+
+  @override
+  String get debtTheyOwe => 'They owe me';
+
+  @override
+  String get debtIOwe => 'I owe';
+
+  @override
+  String get debtTheyOweShort => 'Owes me';
+
+  @override
+  String get debtIOweShort => 'I owe';
+
+  @override
+  String get debtNew => 'New';
+
+  @override
+  String get debtPerson => 'Person';
+
+  @override
+  String get debtSettled => 'Settled';
+
+  @override
+  String get debtGotBack => 'Got money back';
+
+  @override
+  String get debtPaidBack => 'Paid back';
+
+  @override
+  String get debtLendMore => 'Lent more';
+
+  @override
+  String get debtBorrowMore => 'Borrowed more';
+
+  @override
+  String get debtHistory => 'History';
+
+  @override
+  String get debtHistoryHint => 'Long-press a payment to void it';
+
+  @override
+  String get debtNoMoneyMoves => 'No money moves now (existing debt)';
+
+  @override
+  String get debtOverSettle => 'More than what is owed';
+
+  @override
+  String get debtCashRequired => 'Choose an account';
+
+  @override
+  String get debtPersonRequired => 'Enter a name';
+
+  @override
+  String peopleCount(int n) {
+    return '$n people';
+  }
 }

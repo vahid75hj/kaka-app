@@ -1611,4 +1611,67 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get priceSourceAdd => 'منبع تازه';
+
+  @override
+  String get people => 'طلب و بدهی اشخاص';
+
+  @override
+  String get peopleHint =>
+      'پولی که دیگران به تو بدهکارند و پولی که تو بدهکاری. هر شخص در ارزش خالص حساب می‌شود؛ هر پرداخت را از تاریخچه‌اش باطل کن.';
+
+  @override
+  String get debtTheyOwe => 'به من بدهکارند';
+
+  @override
+  String get debtIOwe => 'من بدهکارم';
+
+  @override
+  String get debtTheyOweShort => 'طلب دارم';
+
+  @override
+  String get debtIOweShort => 'بدهکارم';
+
+  @override
+  String get debtNew => 'جدید';
+
+  @override
+  String get debtPerson => 'شخص';
+
+  @override
+  String get debtSettled => 'تسویه شده';
+
+  @override
+  String get debtGotBack => 'پول را پس گرفتم';
+
+  @override
+  String get debtPaidBack => 'پس دادم';
+
+  @override
+  String get debtLendMore => 'باز قرض دادم';
+
+  @override
+  String get debtBorrowMore => 'باز قرض گرفتم';
+
+  @override
+  String get debtHistory => 'تاریخچه';
+
+  @override
+  String get debtHistoryHint => 'برای باطل کردن، روی پرداخت انگشت نگه دار';
+
+  @override
+  String get debtNoMoneyMoves => 'الان پولی جابه‌جا نمی‌شود (بدهی قبلی)';
+
+  @override
+  String get debtOverSettle => 'بیشتر از مبلغ بدهی است';
+
+  @override
+  String get debtCashRequired => 'یک حساب انتخاب کن';
+
+  @override
+  String get debtPersonRequired => 'نام را بنویس';
+
+  @override
+  String peopleCount(int n) {
+    return '$n نفر';
+  }
 }

@@ -19,6 +19,19 @@ enum AccountType {
   bool get isBalanceSheet => this == asset || this == liability;
 }
 
+/// What a balance-sheet account stands for. People balances are ordinary
+/// asset/liability accounts, so net worth needs no special case.
+enum AccountRole {
+  /// A bank account, wallet, cash…
+  normal,
+
+  /// Money someone owes you (asset).
+  receivable,
+
+  /// Money you owe someone (liability).
+  payable,
+}
+
 @immutable
 class Account {
   const Account({
@@ -30,6 +43,7 @@ class Account {
     this.isSystem = false,
     this.archived = false,
     this.icon,
+    this.role = AccountRole.normal,
   });
 
   final String id;
@@ -45,6 +59,9 @@ class Account {
   /// Optional icon key for categories (the app maps keys to glyphs).
   final String? icon;
 
+  /// v9: receivable / payable for people balances.
+  final AccountRole role;
+
   Account copyWith({String? name, bool? archived, String? Function()? icon}) => Account(
     id: id,
     name: name ?? this.name,
@@ -54,6 +71,7 @@ class Account {
     isSystem: isSystem,
     archived: archived ?? this.archived,
     icon: icon != null ? icon() : this.icon,
+    role: role,
   );
 
   @override
@@ -64,8 +82,9 @@ class Account {
       other.type == type &&
       other.currency == currency &&
       other.archived == archived &&
-      other.icon == icon;
+      other.icon == icon &&
+      other.role == role;
 
   @override
-  int get hashCode => Object.hash(id, name, type, currency, archived, icon);
+  int get hashCode => Object.hash(id, name, type, currency, archived, icon, role);
 }

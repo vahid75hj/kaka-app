@@ -30,10 +30,18 @@ class LedgerService {
     required AccountType type,
     required Currency currency,
     Money? openingBalance,
+    AccountRole role = AccountRole.normal,
   }) async {
     final trimmed = name.trim();
     if (trimmed.isEmpty) throw const DomainException('account.name_required');
-    final account = Account(id: Ids.next(), name: trimmed, type: type, currency: currency, createdAt: _now());
+    final account = Account(
+      id: Ids.next(),
+      name: trimmed,
+      type: type,
+      currency: currency,
+      createdAt: _now(),
+      role: role,
+    );
     await _accounts.upsert(account);
     if (openingBalance != null && !openingBalance.isZero) {
       final equity = await _openingEquity(currency);

@@ -736,5 +736,32 @@
         "type": "String"
       }
     }
+  },
+  "people": "People (owed & owing)",
+  "peopleHint": "Money others owe you and money you owe. Each person counts in your net worth; void any payment from its history.",
+  "debtTheyOwe": "They owe me",
+  "debtIOwe": "I owe",
+  "debtTheyOweShort": "Owes me",
+  "debtIOweShort": "I owe",
+  "debtNew": "New",
+  "debtPerson": "Person",
+  "debtSettled": "Settled",
+  "debtGotBack": "Got money back",
+  "debtPaidBack": "Paid back",
+  "debtLendMore": "Lent more",
+  "debtBorrowMore": "Borrowed more",
+  "debtHistory": "History",
+  "debtHistoryHint": "Long-press a payment to void it",
+  "debtNoMoneyMoves": "No money moves now (existing debt)",
+  "debtOverSettle": "More than what is owed",
+  "debtCashRequired": "Choose an account",
+  "debtPersonRequired": "Enter a name",
+  "peopleCount": "{n} people",
+  "@peopleCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
   }
 }

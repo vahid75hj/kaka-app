@@ -31,6 +31,7 @@ class DriftAccountRepository implements AccountRepository {
           isSystem: Value(a.isSystem),
           archived: Value(a.archived),
           icon: Value(a.icon),
+          role: Value(a.role.name),
           createdAt: a.createdAt,
         ),
       );
@@ -47,5 +48,6 @@ class DriftAccountRepository implements AccountRepository {
     isSystem: r.isSystem,
     archived: r.archived,
     icon: r.icon,
+    role: AccountRole.values.asNameMap()[r.role] ?? AccountRole.normal,
   );
 }

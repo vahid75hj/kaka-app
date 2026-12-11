@@ -20,6 +20,8 @@ class AccountsScreen extends ConsumerWidget {
     final all = (ref.watch(balancesProvider).value ?? const <AccountBalance>[])
         .where((b) => b.account.type.isBalanceSheet && !b.account.isSystem)
         .toList();
+    final people = all.where((b) => b.account.role != AccountRole.normal && !b.account.archived).length;
+    all.removeWhere((b) => b.account.role != AccountRole.normal);
     final active = all.where((b) => !b.account.archived).toList();
     final archived = all.where((b) => b.account.archived).toList();
     return Scaffold(
@@ -37,6 +39,14 @@ class AccountsScreen extends ConsumerWidget {
         padding: const EdgeInsets.fromLTRB(16, 0, 16, 32),
         children: [
           for (final b in active) Padding(padding: const EdgeInsets.only(bottom: 10), child: AccountCard(b)),
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            leading: const Icon(Icons.people_outline),
+            title: Text(l.people),
+            subtitle: Text(l.peopleCount(people)),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => context.push(Routes.people),
+          ),
           if (archived.isNotEmpty) ...[
             SectionHeader(l.archived),
             for (final b in archived)
