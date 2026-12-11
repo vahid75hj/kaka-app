@@ -908,7 +908,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get allCategoriesBudgeted => 'همه‌ی دسته‌های هزینه بودجه دارن.';
 
   @override
-  String get undo => 'برگردون';
+  String get undo => 'برگرداندن';
 
   @override
   String get importCsv => 'ورود از CSV یا اکسل';
@@ -1774,4 +1774,72 @@ class AppLocalizationsFa extends AppLocalizations {
   String eventCount(String count) {
     return '$count رویداد';
   }
+
+  @override
+  String get tradeImport => 'ورود معامله‌ها (CSV)';
+
+  @override
+  String get tradeImportHint =>
+      'فایل خرید و فروش کارگزاری یا صرافی. دارایی‌ها باید از قبل در کاکا باشند؛ مبلغ‌ها با واحد نمایش ارز انتخاب‌شده خوانده می‌شوند.';
+
+  @override
+  String get pickFile => 'انتخاب فایل';
+
+  @override
+  String get tradeFieldDate => 'تاریخ';
+
+  @override
+  String get tradeFieldSide => 'خرید / فروش';
+
+  @override
+  String get tradeFieldAsset => 'دارایی یا نماد';
+
+  @override
+  String get tradeFieldQuantity => 'مقدار';
+
+  @override
+  String get tradeFieldTotal => 'مبلغ کل';
+
+  @override
+  String get tradeFieldPrice => 'قیمت واحد';
+
+  @override
+  String get tradeFieldFee => 'کارمزد';
+
+  @override
+  String get tradeFieldCurrency => 'ارز';
+
+  @override
+  String get tradeFieldNote => 'توضیح';
+
+  @override
+  String tradeImportReady(String count) {
+    return '$count معامله آماده';
+  }
+
+  @override
+  String tradeImportDuplicates(String count) {
+    return '$count مورد از قبل در کاکا هست (رد می‌شود)';
+  }
+
+  @override
+  String tradeImportErrors(String count) {
+    return '$count خط خوانده نشد';
+  }
+
+  @override
+  String tradeImportDo(String count) {
+    return 'ورود $count معامله';
+  }
+
+  @override
+  String tradeImportDone(String count) {
+    return '$count معامله وارد شد';
+  }
+
+  @override
+  String get notMapped => '—';
+
+  @override
+  String get duplicateTag => 'تکراری';
 }

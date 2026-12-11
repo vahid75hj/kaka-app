@@ -3355,6 +3355,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count} events'**
   String eventCount(String count);
+
+  /// No description provided for @tradeImport.
+  ///
+  /// In en, this message translates to:
+  /// **'Import trades (CSV)'**
+  String get tradeImport;
+
+  /// No description provided for @tradeImportHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A buy/sell file from a broker or exchange. Assets must already exist in Kaka; money is read in the chosen currency\'s display unit.'**
+  String get tradeImportHint;
+
+  /// No description provided for @pickFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose file'**
+  String get pickFile;
+
+  /// No description provided for @tradeFieldDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get tradeFieldDate;
+
+  /// No description provided for @tradeFieldSide.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy / sell'**
+  String get tradeFieldSide;
+
+  /// No description provided for @tradeFieldAsset.
+  ///
+  /// In en, this message translates to:
+  /// **'Asset or symbol'**
+  String get tradeFieldAsset;
+
+  /// No description provided for @tradeFieldQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity'**
+  String get tradeFieldQuantity;
+
+  /// No description provided for @tradeFieldTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get tradeFieldTotal;
+
+  /// No description provided for @tradeFieldPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Unit price'**
+  String get tradeFieldPrice;
+
+  /// No description provided for @tradeFieldFee.
+  ///
+  /// In en, this message translates to:
+  /// **'Fee'**
+  String get tradeFieldFee;
+
+  /// No description provided for @tradeFieldCurrency.
+  ///
+  /// In en, this message translates to:
+  /// **'Currency'**
+  String get tradeFieldCurrency;
+
+  /// No description provided for @tradeFieldNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get tradeFieldNote;
+
+  /// No description provided for @tradeImportReady.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} trades ready'**
+  String tradeImportReady(String count);
+
+  /// No description provided for @tradeImportDuplicates.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} already in Kaka (skipped)'**
+  String tradeImportDuplicates(String count);
+
+  /// No description provided for @tradeImportErrors.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} lines could not be read'**
+  String tradeImportErrors(String count);
+
+  /// No description provided for @tradeImportDo.
+  ///
+  /// In en, this message translates to:
+  /// **'Import {count} trades'**
+  String tradeImportDo(String count);
+
+  /// No description provided for @tradeImportDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} trades imported'**
+  String tradeImportDone(String count);
+
+  /// No description provided for @notMapped.
+  ///
+  /// In en, this message translates to:
+  /// **'—'**
+  String get notMapped;
+
+  /// No description provided for @duplicateTag.
+  ///
+  /// In en, this message translates to:
+  /// **'duplicate'**
+  String get duplicateTag;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

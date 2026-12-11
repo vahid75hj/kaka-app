@@ -280,7 +280,7 @@
   "budgetOver": "{amount} بیشتر از سقف",
   "budgetCurrencyChanged": "ارز پایه عوض شده — بودجه رو ویرایش کن و سقف تازه بذار.",
   "allCategoriesBudgeted": "همه‌ی دسته‌های هزینه بودجه دارن.",
-  "undo": "برگردون",
+  "undo": "برگرداندن",
   "importCsv": "ورود از CSV یا اکسل",
   "importCsvHint": "صورت‌حساب بانک، اکسل یا خروجی خود کاکا",
   "importHint": "یه فایل CSV یا اکسل (.xlsx) انتخاب کن. کاکا ستون‌ها رو حدس می‌زنه؛ چکشون کن، پیش‌نمایش رو ببین، بعد وارد کن. ردیف‌هایی که قبلاً توی حساب هستن رد می‌شن و کل ورود قابل برگشته.",
@@ -568,5 +568,59 @@
         "type": "String"
       }
     }
-  }
+  },
+  "tradeImport": "ورود معامله‌ها (CSV)",
+  "tradeImportHint": "فایل خرید و فروش کارگزاری یا صرافی. دارایی‌ها باید از قبل در کاکا باشند؛ مبلغ‌ها با واحد نمایش ارز انتخاب‌شده خوانده می‌شوند.",
+  "pickFile": "انتخاب فایل",
+  "tradeFieldDate": "تاریخ",
+  "tradeFieldSide": "خرید / فروش",
+  "tradeFieldAsset": "دارایی یا نماد",
+  "tradeFieldQuantity": "مقدار",
+  "tradeFieldTotal": "مبلغ کل",
+  "tradeFieldPrice": "قیمت واحد",
+  "tradeFieldFee": "کارمزد",
+  "tradeFieldCurrency": "ارز",
+  "tradeFieldNote": "توضیح",
+  "tradeImportReady": "{count} معامله آماده",
+  "@tradeImportReady": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "tradeImportDuplicates": "{count} مورد از قبل در کاکا هست (رد می‌شود)",
+  "@tradeImportDuplicates": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "tradeImportErrors": "{count} خط خوانده نشد",
+  "@tradeImportErrors": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "tradeImportDo": "ورود {count} معامله",
+  "@tradeImportDo": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "tradeImportDone": "{count} معامله وارد شد",
+  "@tradeImportDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "notMapped": "—",
+  "duplicateTag": "تکراری"
 }

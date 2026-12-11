@@ -13,6 +13,7 @@ import 'holding_screen.dart';
 import 'instrument_form_screen.dart';
 import 'platforms_screen.dart';
 import 'portfolio_report_screen.dart';
+import 'trade_import_screen.dart';
 import 'prices_screen.dart';
 import 'transfer_form_screen.dart';
 
@@ -359,6 +360,11 @@ Future<void> showAssetActions(BuildContext context, WidgetRef ref, {String? inst
             item(Icons.redeem, l.evGiftOut, () => form(EventKind.giftOut)),
             item(Icons.call_split, l.evSplit, () => form(EventKind.split)),
             item(Icons.tune, l.adjustAction, () => form(EventKind.adjustIn)),
+            item(
+              Icons.upload_file_rounded,
+              l.tradeImport,
+              () => Navigator.push(context, MaterialPageRoute<void>(builder: (_) => const TradeImportScreen())),
+            ),
             item(
               Icons.move_up,
               l.transferAction,

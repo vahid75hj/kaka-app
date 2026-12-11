@@ -1781,4 +1781,72 @@ class AppLocalizationsEn extends AppLocalizations {
   String eventCount(String count) {
     return '$count events';
   }
+
+  @override
+  String get tradeImport => 'Import trades (CSV)';
+
+  @override
+  String get tradeImportHint =>
+      'A buy/sell file from a broker or exchange. Assets must already exist in Kaka; money is read in the chosen currency\'s display unit.';
+
+  @override
+  String get pickFile => 'Choose file';
+
+  @override
+  String get tradeFieldDate => 'Date';
+
+  @override
+  String get tradeFieldSide => 'Buy / sell';
+
+  @override
+  String get tradeFieldAsset => 'Asset or symbol';
+
+  @override
+  String get tradeFieldQuantity => 'Quantity';
+
+  @override
+  String get tradeFieldTotal => 'Total';
+
+  @override
+  String get tradeFieldPrice => 'Unit price';
+
+  @override
+  String get tradeFieldFee => 'Fee';
+
+  @override
+  String get tradeFieldCurrency => 'Currency';
+
+  @override
+  String get tradeFieldNote => 'Note';
+
+  @override
+  String tradeImportReady(String count) {
+    return '$count trades ready';
+  }
+
+  @override
+  String tradeImportDuplicates(String count) {
+    return '$count already in Kaka (skipped)';
+  }
+
+  @override
+  String tradeImportErrors(String count) {
+    return '$count lines could not be read';
+  }
+
+  @override
+  String tradeImportDo(String count) {
+    return 'Import $count trades';
+  }
+
+  @override
+  String tradeImportDone(String count) {
+    return '$count trades imported';
+  }
+
+  @override
+  String get notMapped => '—';
+
+  @override
+  String get duplicateTag => 'duplicate';
 }

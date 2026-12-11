@@ -837,5 +837,59 @@
         "type": "String"
       }
     }
-  }
+  },
+  "tradeImport": "Import trades (CSV)",
+  "tradeImportHint": "A buy/sell file from a broker or exchange. Assets must already exist in Kaka; money is read in the chosen currency's display unit.",
+  "pickFile": "Choose file",
+  "tradeFieldDate": "Date",
+  "tradeFieldSide": "Buy / sell",
+  "tradeFieldAsset": "Asset or symbol",
+  "tradeFieldQuantity": "Quantity",
+  "tradeFieldTotal": "Total",
+  "tradeFieldPrice": "Unit price",
+  "tradeFieldFee": "Fee",
+  "tradeFieldCurrency": "Currency",
+  "tradeFieldNote": "Note",
+  "tradeImportReady": "{count} trades ready",
+  "@tradeImportReady": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "tradeImportDuplicates": "{count} already in Kaka (skipped)",
+  "@tradeImportDuplicates": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "tradeImportErrors": "{count} lines could not be read",
+  "@tradeImportErrors": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "tradeImportDo": "Import {count} trades",
+  "@tradeImportDo": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "tradeImportDone": "{count} trades imported",
+  "@tradeImportDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "notMapped": "—",
+  "duplicateTag": "duplicate"
 }
