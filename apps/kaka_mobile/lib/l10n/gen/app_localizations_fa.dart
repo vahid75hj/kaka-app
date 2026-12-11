@@ -908,7 +908,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get allCategoriesBudgeted => 'همه‌ی دسته‌های هزینه بودجه دارن.';
 
   @override
-  String get undo => 'برگرداندن';
+  String get undo => 'برگردون';
 
   @override
   String get importCsv => 'ورود از CSV یا اکسل';
