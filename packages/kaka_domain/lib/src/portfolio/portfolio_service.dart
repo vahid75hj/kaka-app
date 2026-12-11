@@ -192,6 +192,25 @@ class PortfolioService {
     await reconcile();
   }
 
+  /// Undo of a CSV import: voids every live event recorded with [source] at once.
+  /// Returns how many were voided.
+  Future<int> voidBySource(String source) async {
+    final all = await _repo.events();
+    final targets = all.where((x) => !x.isVoided && x.source == source).toList();
+    if (targets.isEmpty) return 0;
+    final ids = targets.map((t) => t.id).toSet();
+    final after = [for (final x in all) ids.contains(x.id) ? x.copyWith(voidedAt: () => _now()) : x];
+    if (CostBasis.compute(await _repo.instruments(), after).errors.isNotEmpty) {
+      throw const DomainException('portfolio.void_breaks_later');
+    }
+    for (final t in targets) {
+      if (t.txnId != null) await _ledger.voidById(t.txnId!);
+      await _repo.upsertEvent(t.copyWith(voidedAt: () => _now()));
+    }
+    await reconcile();
+    return targets.length;
+  }
+
   Future<void> setPrice(String instrumentId, Money price, DateTime day, {String source = 'manual'}) async {
     if (price.isNegative || price.isZero) throw const DomainException('amount.not_positive');
     final d = DateTime(day.year, day.month, day.day);
