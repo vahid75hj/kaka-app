@@ -1751,4 +1751,27 @@ class AppLocalizationsFa extends AppLocalizations {
   String annualReturnSkipped(String count) {
     return '$count دارایی حساب نشد (بدون قیمت یا بهای نامعلوم)';
   }
+
+  @override
+  String get portfolioReport => 'گزارش دارایی‌ها';
+
+  @override
+  String get bought => 'خرید';
+
+  @override
+  String get sold => 'فروش';
+
+  @override
+  String get noPortfolioActivity => 'این ماه فعالیتی روی دارایی‌ها نبوده.';
+
+  @override
+  String get exportEventsCsv => 'خروجی همه‌ی رویدادهای دارایی (CSV)';
+
+  @override
+  String get portfolioReportNote => 'مبالغ به ارز پایه و با نرخ امروز است.';
+
+  @override
+  String eventCount(String count) {
+    return '$count رویداد';
+  }
 }

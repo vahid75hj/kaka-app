@@ -12,6 +12,7 @@ import 'event_form_screen.dart';
 import 'holding_screen.dart';
 import 'instrument_form_screen.dart';
 import 'platforms_screen.dart';
+import 'portfolio_report_screen.dart';
 import 'prices_screen.dart';
 import 'transfer_form_screen.dart';
 
@@ -127,6 +128,12 @@ class _AssetsScreenState extends ConsumerState<AssetsScreen> {
       appBar: AppBar(
         title: Text(l.assets),
         actions: [
+          IconButton(
+            tooltip: l.portfolioReport,
+            icon: const Icon(Icons.insert_chart_outlined_rounded),
+            onPressed: () =>
+                Navigator.push(context, MaterialPageRoute<void>(builder: (_) => const PortfolioReportScreen())),
+          ),
           IconButton(
             tooltip: hide ? l.showAmounts : l.hideAmounts,
             icon: Icon(hide ? Icons.visibility_off_outlined : Icons.visibility_outlined),

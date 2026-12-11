@@ -823,5 +823,19 @@
         "type": "String"
       }
     }
+  },
+  "portfolioReport": "Portfolio report",
+  "bought": "Bought",
+  "sold": "Sold",
+  "noPortfolioActivity": "No asset activity this month.",
+  "exportEventsCsv": "Export all asset events (CSV)",
+  "portfolioReportNote": "Amounts in the base currency at today's exchange rates.",
+  "eventCount": "{count} events",
+  "@eventCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
   }
 }

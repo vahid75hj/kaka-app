@@ -33,6 +33,12 @@ abstract final class TransactionCsv {
     return '\ufeff${rows.map((r) => r.map(_cell).join(',')).join('\r\n')}\r\n';
   }
 
+  /// Exact decimal text of [minor] with [scale] digits after the point.
+  static String decimal(int minor, int scale) => _decimal(minor, scale);
+
+  /// One spreadsheet-safe RFC 4180 cell.
+  static String cell(String v) => _cell(v);
+
   static String _decimal(int minor, int scale) {
     if (scale == 0) return '$minor';
     final s = minor.abs().toString().padLeft(scale + 1, '0');

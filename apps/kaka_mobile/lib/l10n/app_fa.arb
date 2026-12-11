@@ -554,5 +554,19 @@
         "type": "String"
       }
     }
+  },
+  "portfolioReport": "گزارش دارایی‌ها",
+  "bought": "خرید",
+  "sold": "فروش",
+  "noPortfolioActivity": "این ماه فعالیتی روی دارایی‌ها نبوده.",
+  "exportEventsCsv": "خروجی همه‌ی رویدادهای دارایی (CSV)",
+  "portfolioReportNote": "مبالغ به ارز پایه و با نرخ امروز است.",
+  "eventCount": "{count} رویداد",
+  "@eventCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
   }
 }

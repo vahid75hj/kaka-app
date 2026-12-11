@@ -3313,6 +3313,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count} assets left out (no price or unknown cost)'**
   String annualReturnSkipped(String count);
+
+  /// No description provided for @portfolioReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Portfolio report'**
+  String get portfolioReport;
+
+  /// No description provided for @bought.
+  ///
+  /// In en, this message translates to:
+  /// **'Bought'**
+  String get bought;
+
+  /// No description provided for @sold.
+  ///
+  /// In en, this message translates to:
+  /// **'Sold'**
+  String get sold;
+
+  /// No description provided for @noPortfolioActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'No asset activity this month.'**
+  String get noPortfolioActivity;
+
+  /// No description provided for @exportEventsCsv.
+  ///
+  /// In en, this message translates to:
+  /// **'Export all asset events (CSV)'**
+  String get exportEventsCsv;
+
+  /// No description provided for @portfolioReportNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Amounts in the base currency at today\'s exchange rates.'**
+  String get portfolioReportNote;
+
+  /// No description provided for @eventCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} events'**
+  String eventCount(String count);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

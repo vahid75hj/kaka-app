@@ -86,6 +86,7 @@ Phases: **MVP-1** = first usable APK · **MVP-2** = v0.1 feature-complete · **L
 - [x] AI/MCP portfolio read tools: list_holdings, portfolio_summary, get_price (+6 eval cases)
 - [x] AI draft_trade / record_price → drafts in Questions only (price must appear in the user's words; schema v11) + 13 eval cases
 - [x] XIRR annualized return per holding and for the portfolio (base currency at today's rates; holdings without price / with unknown cost are left out and counted)
+- [x] Monthly portfolio report (bought/sold/realized/income/fees per asset) + all-events CSV via share sheet
 - [ ] later: platform-linked cash accounts, loans module, real-device QA
 - [ ] Portfolio later: price-source catalog (online, opt-in), AI/MCP portfolio tools, Sheets tabs, broker/exchange CSV import, XIRR
 

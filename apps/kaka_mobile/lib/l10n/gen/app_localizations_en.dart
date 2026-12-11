@@ -1758,4 +1758,27 @@ class AppLocalizationsEn extends AppLocalizations {
   String annualReturnSkipped(String count) {
     return '$count assets left out (no price or unknown cost)';
   }
+
+  @override
+  String get portfolioReport => 'Portfolio report';
+
+  @override
+  String get bought => 'Bought';
+
+  @override
+  String get sold => 'Sold';
+
+  @override
+  String get noPortfolioActivity => 'No asset activity this month.';
+
+  @override
+  String get exportEventsCsv => 'Export all asset events (CSV)';
+
+  @override
+  String get portfolioReportNote => 'Amounts in the base currency at today\'s exchange rates.';
+
+  @override
+  String eventCount(String count) {
+    return '$count events';
+  }
 }
