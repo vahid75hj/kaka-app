@@ -1,0 +1,4 @@
+0.9.1
+• Import from Excel for everything: Simple mode (one Transactions tab) or Full mode (one workbook with tabs for accounts, categories, transactions, transfers, platforms, assets, people, trades, prices, FX rates).
+• Download a sample sheet in the app; tab/column names in English or Persian; Google Sheets .xlsx works.
+• Preview per tab with row numbers, duplicates skipped, one-tap Undo.
