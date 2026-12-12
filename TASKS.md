@@ -106,3 +106,6 @@ Phases: **MVP-1** = first usable APK · **MVP-2** = v0.1 feature-complete · **L
 
 - [ ] deferred: background price schedule — WorkManager crashed the app on Galaxy S21 FE (Android 16); do not reintroduce without a device test
 - [ ] later (owner decision): loan module
+
+- [x] 0.9.1: Excel import for everything — Simple (one Transactions tab) and Full (multi-tab workbook, fa/en tab+column names, Google Sheets xlsx), templates in-app + docs/import-templates, docs/import.md, batch undo.
+- [ ] Export current data in the Full template layout (round-trip backup to Excel).

@@ -1852,4 +1852,148 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get todayRateFallback => 'Some amounts are older than every stored rate and use today\'s rate.';
+
+  @override
+  String get wbImport => 'Import from Excel';
+
+  @override
+  String get wbImportHint => 'Everything: accounts, transactions, assets, prices, rates, people';
+
+  @override
+  String get wbModeSimple => 'Simple';
+
+  @override
+  String get wbModeFull => 'Full';
+
+  @override
+  String get wbSimpleInfo =>
+      'One \"Transactions\" tab: date, type (income / expense / transfer), amount, account, category, note, currency. Unknown accounts and categories are created.';
+
+  @override
+  String get wbFullInfo =>
+      'One workbook, several tabs, any subset: Accounts, Categories, Transactions, Transfers, Platforms, Assets, People, Trades, Prices, FX rates. Tab and column names can be English or Persian; other tabs (like README) are ignored. Google Sheets → Download → .xlsx works.';
+
+  @override
+  String get wbTemplate => 'Download sample sheet';
+
+  @override
+  String get wbPick => 'Choose file (.xlsx / .csv)';
+
+  @override
+  String get wbNoTabs => 'No known tab found. Name tabs like the sample (e.g. Transactions / تراکنش‌ها).';
+
+  @override
+  String wbSheetCounts(int n, int dup) {
+    return '$n to import · $dup duplicates skipped';
+  }
+
+  @override
+  String wbErrors(int n) {
+    return '$n rows have problems — fix them in the file or import the rest';
+  }
+
+  @override
+  String wbRow(int row, String problem) {
+    return 'Row $row: $problem';
+  }
+
+  @override
+  String wbImportN(int n) {
+    return 'Import $n items';
+  }
+
+  @override
+  String wbDone(int n) {
+    return 'Imported $n items';
+  }
+
+  @override
+  String get wbNothing => 'Nothing new to import';
+
+  @override
+  String wbFailed(String msg) {
+    return 'Import failed, nothing was saved: $msg';
+  }
+
+  @override
+  String get wbExport => 'Export my data (Full layout)';
+
+  @override
+  String get wbSheet_accounts => 'Accounts';
+
+  @override
+  String get wbSheet_categories => 'Categories';
+
+  @override
+  String get wbSheet_transactions => 'Transactions';
+
+  @override
+  String get wbSheet_transfers => 'Transfers';
+
+  @override
+  String get wbSheet_platforms => 'Platforms';
+
+  @override
+  String get wbSheet_assets => 'Assets';
+
+  @override
+  String get wbSheet_people => 'People';
+
+  @override
+  String get wbSheet_trades => 'Trades';
+
+  @override
+  String get wbSheet_prices => 'Prices';
+
+  @override
+  String get wbSheet_rates => 'FX rates';
+
+  @override
+  String wbErrMissingColumn(String col) {
+    return 'required column \"$col\" is missing';
+  }
+
+  @override
+  String get wbErrDate => 'date not understood';
+
+  @override
+  String get wbErrAmount => 'amount must be a positive number';
+
+  @override
+  String get wbErrType => 'type must be income, expense or transfer';
+
+  @override
+  String wbErrUnknown(String name) {
+    return '\"$name\" not found — add it in its tab or in Kaka first';
+  }
+
+  @override
+  String get wbErrCurrency => 'currency not understood';
+
+  @override
+  String get wbErrCurrencyMismatch => 'currency differs from the account currency';
+
+  @override
+  String get wbErrSameAccount => 'from and to are the same account';
+
+  @override
+  String get wbErrQuantity => 'quantity must be a positive number';
+
+  @override
+  String get wbErrTotal => 'total amount is required';
+
+  @override
+  String get wbErrKind => 'kind not understood (buy, sell, opening, gift in, gift out, income, adjust in/out)';
+
+  @override
+  String get wbErrRate => 'rate must be a positive number (not for the base currency)';
+
+  @override
+  String get wbErrDirection => 'direction must be \"they owe me\" or \"I owe\"';
+
+  @override
+  String get wbErrRequired => 'a required cell is empty';
+
+  @override
+  String get wbErrOther => 'invalid value';
 }

@@ -1845,4 +1845,149 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get todayRateFallback => 'برخی مبالغ از همه‌ی نرخ‌های ثبت‌شده قدیمی‌ترند و با نرخ امروز حساب شده‌اند.';
+
+  @override
+  String get wbImport => 'ورود از اکسل';
+
+  @override
+  String get wbImportHint => 'همه‌چیز: حساب، تراکنش، دارایی، قیمت، نرخ ارز، طلب و بدهی';
+
+  @override
+  String get wbModeSimple => 'ساده';
+
+  @override
+  String get wbModeFull => 'کامل';
+
+  @override
+  String get wbSimpleInfo =>
+      'یک برگه «تراکنش‌ها»: تاریخ، نوع (درآمد / هزینه / انتقال)، مبلغ، حساب، دسته، توضیح، ارز. حساب‌ها و دسته‌های جدید ساخته می‌شن.';
+
+  @override
+  String get wbFullInfo =>
+      'یک فایل با چند برگه، هر کدوم که داری: حساب‌ها، دسته‌ها، تراکنش‌ها، انتقال‌ها، پلتفرم‌ها، دارایی‌ها، اشخاص، معاملات، قیمت‌ها، نرخ ارز. اسم برگه‌ها و ستون‌ها فارسی یا انگلیسی؛ برگه‌های دیگه (مثل README) نادیده گرفته می‌شن. خروجی xlsx گوگل‌شیت هم کار می‌کنه.';
+
+  @override
+  String get wbTemplate => 'دانلود فایل نمونه';
+
+  @override
+  String get wbPick => 'انتخاب فایل (.xlsx / .csv)';
+
+  @override
+  String get wbNoTabs =>
+      'هیچ برگهٔ شناخته‌شده‌ای پیدا نشد. اسم برگه‌ها رو مثل فایل نمونه بذار (مثلاً تراکنش‌ها / Transactions).';
+
+  @override
+  String wbSheetCounts(int n, int dup) {
+    return '$n مورد برای ورود · $dup تکراری رد می‌شه';
+  }
+
+  @override
+  String wbErrors(int n) {
+    return '$n ردیف مشکل داره — توی فایل درستش کن یا بقیه رو وارد کن';
+  }
+
+  @override
+  String wbRow(int row, String problem) {
+    return 'ردیف $row: $problem';
+  }
+
+  @override
+  String wbImportN(int n) {
+    return 'ورود $n مورد';
+  }
+
+  @override
+  String wbDone(int n) {
+    return '$n مورد وارد شد';
+  }
+
+  @override
+  String get wbNothing => 'چیز جدیدی برای ورود نیست';
+
+  @override
+  String wbFailed(String msg) {
+    return 'ورود انجام نشد و چیزی ذخیره نشد: $msg';
+  }
+
+  @override
+  String get wbExport => 'خروجی اطلاعات من (قالب کامل)';
+
+  @override
+  String get wbSheet_accounts => 'حساب‌ها';
+
+  @override
+  String get wbSheet_categories => 'دسته‌ها';
+
+  @override
+  String get wbSheet_transactions => 'تراکنش‌ها';
+
+  @override
+  String get wbSheet_transfers => 'انتقال‌ها';
+
+  @override
+  String get wbSheet_platforms => 'پلتفرم‌ها';
+
+  @override
+  String get wbSheet_assets => 'دارایی‌ها';
+
+  @override
+  String get wbSheet_people => 'اشخاص';
+
+  @override
+  String get wbSheet_trades => 'معاملات';
+
+  @override
+  String get wbSheet_prices => 'قیمت‌ها';
+
+  @override
+  String get wbSheet_rates => 'نرخ ارز';
+
+  @override
+  String wbErrMissingColumn(String col) {
+    return 'ستون اجباری «$col» نیست';
+  }
+
+  @override
+  String get wbErrDate => 'تاریخ نامعتبره';
+
+  @override
+  String get wbErrAmount => 'مبلغ باید عدد مثبت باشه';
+
+  @override
+  String get wbErrType => 'نوع باید درآمد، هزینه یا انتقال باشه';
+
+  @override
+  String wbErrUnknown(String name) {
+    return '«$name» پیدا نشد — اول توی برگهٔ خودش یا توی کاکا اضافه‌اش کن';
+  }
+
+  @override
+  String get wbErrCurrency => 'ارز نامعتبره';
+
+  @override
+  String get wbErrCurrencyMismatch => 'ارز با ارز حساب فرق داره';
+
+  @override
+  String get wbErrSameAccount => 'مبدأ و مقصد یکی‌اند';
+
+  @override
+  String get wbErrQuantity => 'تعداد باید عدد مثبت باشه';
+
+  @override
+  String get wbErrTotal => 'مبلغ کل لازمه';
+
+  @override
+  String get wbErrKind => 'نوع نامعتبره (خرید، فروش، موجودی اولیه، هدیه، سود، اصلاح)';
+
+  @override
+  String get wbErrRate => 'نرخ باید عدد مثبت باشه (نه برای ارز پایه)';
+
+  @override
+  String get wbErrDirection => 'جهت باید «طلب دارم» یا «بدهکارم» باشه';
+
+  @override
+  String get wbErrRequired => 'یک خانهٔ اجباری خالیه';
+
+  @override
+  String get wbErrOther => 'مقدار نامعتبر';
 }

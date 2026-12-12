@@ -100,6 +100,15 @@ class SettingsScreen extends ConsumerWidget {
           ),
           SectionHeader(l.settingsTools),
           ListTile(
+            key: const Key('settings-wb-import'),
+            contentPadding: EdgeInsets.zero,
+            leading: const Icon(Icons.table_view_rounded),
+            title: Text(l.wbImport),
+            subtitle: Text(l.wbImportHint, style: TextStyle(color: c.textMuted, fontSize: 12)),
+            trailing: const Icon(Icons.chevron_right_rounded),
+            onTap: () => context.push(Routes.importWorkbook),
+          ),
+          ListTile(
             contentPadding: EdgeInsets.zero,
             leading: const Icon(Icons.upload_file_rounded),
             title: Text(l.importCsv),

@@ -9,6 +9,18 @@ import 'package:xml/xml.dart';
 /// `CsvImport.parseDate` understands those.
 abstract final class XlsxReader {
   static List<List<String>> read(Uint8List bytes) {
+    final all = readAll(bytes);
+    if (all.isEmpty) throw const FormatException('no worksheet');
+    return [
+      for (final r in all.values.first)
+        if (r.any((c) => c.trim().isNotEmpty)) r,
+    ];
+  }
+
+  /// Every worksheet in tab order: name → rows. Rows keep their sheet position
+  /// (blank rows become empty lists) so row numbers match what the user sees.
+  /// Works with files saved by Excel, LibreOffice and Google Sheets.
+  static Map<String, List<List<String>>> readAll(Uint8List bytes) {
     final zip = ZipDecoder().decodeBytes(bytes);
     String? text(String name) {
       final f = zip.findFile(name);
@@ -19,13 +31,27 @@ abstract final class XlsxReader {
     final ss = text('xl/sharedStrings.xml');
     if (ss != null) {
       for (final si in XmlDocument.parse(ss).findAllElements('si')) {
-        shared.add(si.findAllElements('t').map((t) => t.innerText).join());
+        // Rich text runs (<r><t>) and phonetic hints (<rPh>) — keep only visible text.
+        shared.add(
+          si.findAllElements('t').where((t) => t.parentElement?.name.local != 'rPh').map((t) => t.innerText).join(),
+        );
       }
     }
-    final sheetPath = _firstSheet(zip, text) ?? (throw const FormatException('no worksheet'));
-    final sheet = XmlDocument.parse(text(sheetPath) ?? (throw const FormatException('no worksheet')));
+    final out = <String, List<List<String>>>{};
+    for (final (name, path) in _sheets(zip, text)) {
+      final xml = text(path);
+      if (xml != null) out[name] = _rows(XmlDocument.parse(xml), shared);
+    }
+    return out;
+  }
+
+  static List<List<String>> _rows(XmlDocument sheet, List<String> shared) {
     final rows = <List<String>>[];
     for (final row in sheet.findAllElements('row')) {
+      final at = (int.tryParse(row.getAttribute('r') ?? '') ?? rows.length + 1) - 1;
+      while (rows.length < at) {
+        rows.add(const []);
+      }
       final cells = <int, String>{};
       var next = 0;
       for (final c in row.findElements('c')) {
@@ -41,28 +67,35 @@ abstract final class XlsxReader {
           _ => v,
         };
       }
-      if (cells.isEmpty || cells.values.every((v) => v.trim().isEmpty)) continue;
+      if (cells.isEmpty) {
+        rows.add(const []);
+        continue;
+      }
       final width = cells.keys.reduce((a, b) => a > b ? a : b) + 1;
       rows.add([for (var i = 0; i < width; i++) cells[i] ?? '']);
     }
     return rows;
   }
 
-  static String? _firstSheet(Archive zip, String? Function(String) text) {
+  static List<(String, String)> _sheets(Archive zip, String? Function(String) text) {
     final wb = text('xl/workbook.xml');
     final rels = text('xl/_rels/workbook.xml.rels');
     if (wb != null && rels != null) {
-      final first = XmlDocument.parse(wb).findAllElements('sheet').firstOrNull;
-      final id = first?.attributes.where((a) => a.name.local == 'id').firstOrNull?.value;
-      for (final r in XmlDocument.parse(rels).findAllElements('Relationship')) {
-        if (r.getAttribute('Id') == id) {
-          final t = r.getAttribute('Target')!;
-          return t.startsWith('/') ? t.substring(1) : 'xl/$t';
-        }
+      final targets = {
+        for (final r in XmlDocument.parse(rels).findAllElements('Relationship'))
+          r.getAttribute('Id'): r.getAttribute('Target') ?? '',
+      };
+      final out = <(String, String)>[];
+      for (final sh in XmlDocument.parse(wb).findAllElements('sheet')) {
+        final id = sh.attributes.where((a) => a.name.local == 'id').firstOrNull?.value;
+        final t = targets[id];
+        if (t == null) continue;
+        out.add((sh.getAttribute('name') ?? 'Sheet${out.length + 1}', t.startsWith('/') ? t.substring(1) : 'xl/$t'));
       }
+      if (out.isNotEmpty) return out;
     }
-    final sheets = zip.files.map((f) => f.name).where((n) => n.startsWith('xl/worksheets/sheet')).toList()..sort();
-    return sheets.firstOrNull;
+    final files = zip.files.map((f) => f.name).where((n) => n.startsWith('xl/worksheets/sheet')).toList()..sort();
+    return [for (var i = 0; i < files.length; i++) ('Sheet${i + 1}', files[i])];
   }
 
   /// "AB12" → 27.

@@ -3475,6 +3475,258 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Some amounts are older than every stored rate and use today\'s rate.'**
   String get todayRateFallback;
+
+  /// No description provided for @wbImport.
+  ///
+  /// In en, this message translates to:
+  /// **'Import from Excel'**
+  String get wbImport;
+
+  /// No description provided for @wbImportHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything: accounts, transactions, assets, prices, rates, people'**
+  String get wbImportHint;
+
+  /// No description provided for @wbModeSimple.
+  ///
+  /// In en, this message translates to:
+  /// **'Simple'**
+  String get wbModeSimple;
+
+  /// No description provided for @wbModeFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Full'**
+  String get wbModeFull;
+
+  /// No description provided for @wbSimpleInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'One \"Transactions\" tab: date, type (income / expense / transfer), amount, account, category, note, currency. Unknown accounts and categories are created.'**
+  String get wbSimpleInfo;
+
+  /// No description provided for @wbFullInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'One workbook, several tabs, any subset: Accounts, Categories, Transactions, Transfers, Platforms, Assets, People, Trades, Prices, FX rates. Tab and column names can be English or Persian; other tabs (like README) are ignored. Google Sheets → Download → .xlsx works.'**
+  String get wbFullInfo;
+
+  /// No description provided for @wbTemplate.
+  ///
+  /// In en, this message translates to:
+  /// **'Download sample sheet'**
+  String get wbTemplate;
+
+  /// No description provided for @wbPick.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose file (.xlsx / .csv)'**
+  String get wbPick;
+
+  /// No description provided for @wbNoTabs.
+  ///
+  /// In en, this message translates to:
+  /// **'No known tab found. Name tabs like the sample (e.g. Transactions / تراکنش‌ها).'**
+  String get wbNoTabs;
+
+  /// No description provided for @wbSheetCounts.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} to import · {dup} duplicates skipped'**
+  String wbSheetCounts(int n, int dup);
+
+  /// No description provided for @wbErrors.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} rows have problems — fix them in the file or import the rest'**
+  String wbErrors(int n);
+
+  /// No description provided for @wbRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Row {row}: {problem}'**
+  String wbRow(int row, String problem);
+
+  /// No description provided for @wbImportN.
+  ///
+  /// In en, this message translates to:
+  /// **'Import {n} items'**
+  String wbImportN(int n);
+
+  /// No description provided for @wbDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Imported {n} items'**
+  String wbDone(int n);
+
+  /// No description provided for @wbNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing new to import'**
+  String get wbNothing;
+
+  /// No description provided for @wbFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Import failed, nothing was saved: {msg}'**
+  String wbFailed(String msg);
+
+  /// No description provided for @wbExport.
+  ///
+  /// In en, this message translates to:
+  /// **'Export my data (Full layout)'**
+  String get wbExport;
+
+  /// No description provided for @wbSheet_accounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Accounts'**
+  String get wbSheet_accounts;
+
+  /// No description provided for @wbSheet_categories.
+  ///
+  /// In en, this message translates to:
+  /// **'Categories'**
+  String get wbSheet_categories;
+
+  /// No description provided for @wbSheet_transactions.
+  ///
+  /// In en, this message translates to:
+  /// **'Transactions'**
+  String get wbSheet_transactions;
+
+  /// No description provided for @wbSheet_transfers.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfers'**
+  String get wbSheet_transfers;
+
+  /// No description provided for @wbSheet_platforms.
+  ///
+  /// In en, this message translates to:
+  /// **'Platforms'**
+  String get wbSheet_platforms;
+
+  /// No description provided for @wbSheet_assets.
+  ///
+  /// In en, this message translates to:
+  /// **'Assets'**
+  String get wbSheet_assets;
+
+  /// No description provided for @wbSheet_people.
+  ///
+  /// In en, this message translates to:
+  /// **'People'**
+  String get wbSheet_people;
+
+  /// No description provided for @wbSheet_trades.
+  ///
+  /// In en, this message translates to:
+  /// **'Trades'**
+  String get wbSheet_trades;
+
+  /// No description provided for @wbSheet_prices.
+  ///
+  /// In en, this message translates to:
+  /// **'Prices'**
+  String get wbSheet_prices;
+
+  /// No description provided for @wbSheet_rates.
+  ///
+  /// In en, this message translates to:
+  /// **'FX rates'**
+  String get wbSheet_rates;
+
+  /// No description provided for @wbErrMissingColumn.
+  ///
+  /// In en, this message translates to:
+  /// **'required column \"{col}\" is missing'**
+  String wbErrMissingColumn(String col);
+
+  /// No description provided for @wbErrDate.
+  ///
+  /// In en, this message translates to:
+  /// **'date not understood'**
+  String get wbErrDate;
+
+  /// No description provided for @wbErrAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'amount must be a positive number'**
+  String get wbErrAmount;
+
+  /// No description provided for @wbErrType.
+  ///
+  /// In en, this message translates to:
+  /// **'type must be income, expense or transfer'**
+  String get wbErrType;
+
+  /// No description provided for @wbErrUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'\"{name}\" not found — add it in its tab or in Kaka first'**
+  String wbErrUnknown(String name);
+
+  /// No description provided for @wbErrCurrency.
+  ///
+  /// In en, this message translates to:
+  /// **'currency not understood'**
+  String get wbErrCurrency;
+
+  /// No description provided for @wbErrCurrencyMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'currency differs from the account currency'**
+  String get wbErrCurrencyMismatch;
+
+  /// No description provided for @wbErrSameAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'from and to are the same account'**
+  String get wbErrSameAccount;
+
+  /// No description provided for @wbErrQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'quantity must be a positive number'**
+  String get wbErrQuantity;
+
+  /// No description provided for @wbErrTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'total amount is required'**
+  String get wbErrTotal;
+
+  /// No description provided for @wbErrKind.
+  ///
+  /// In en, this message translates to:
+  /// **'kind not understood (buy, sell, opening, gift in, gift out, income, adjust in/out)'**
+  String get wbErrKind;
+
+  /// No description provided for @wbErrRate.
+  ///
+  /// In en, this message translates to:
+  /// **'rate must be a positive number (not for the base currency)'**
+  String get wbErrRate;
+
+  /// No description provided for @wbErrDirection.
+  ///
+  /// In en, this message translates to:
+  /// **'direction must be \"they owe me\" or \"I owe\"'**
+  String get wbErrDirection;
+
+  /// No description provided for @wbErrRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'a required cell is empty'**
+  String get wbErrRequired;
+
+  /// No description provided for @wbErrOther.
+  ///
+  /// In en, this message translates to:
+  /// **'invalid value'**
+  String get wbErrOther;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

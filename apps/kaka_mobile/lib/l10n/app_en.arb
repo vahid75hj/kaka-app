@@ -892,5 +892,109 @@
   },
   "notMapped": "—",
   "duplicateTag": "duplicate",
-  "todayRateFallback": "Some amounts are older than every stored rate and use today's rate."
+  "todayRateFallback": "Some amounts are older than every stored rate and use today's rate.",
+  "wbImport": "Import from Excel",
+  "wbImportHint": "Everything: accounts, transactions, assets, prices, rates, people",
+  "wbModeSimple": "Simple",
+  "wbModeFull": "Full",
+  "wbSimpleInfo": "One \"Transactions\" tab: date, type (income / expense / transfer), amount, account, category, note, currency. Unknown accounts and categories are created.",
+  "wbFullInfo": "One workbook, several tabs, any subset: Accounts, Categories, Transactions, Transfers, Platforms, Assets, People, Trades, Prices, FX rates. Tab and column names can be English or Persian; other tabs (like README) are ignored. Google Sheets → Download → .xlsx works.",
+  "wbTemplate": "Download sample sheet",
+  "wbPick": "Choose file (.xlsx / .csv)",
+  "wbNoTabs": "No known tab found. Name tabs like the sample (e.g. Transactions / تراکنش‌ها).",
+  "wbSheetCounts": "{n} to import · {dup} duplicates skipped",
+  "@wbSheetCounts": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "dup": {
+        "type": "int"
+      }
+    }
+  },
+  "wbErrors": "{n} rows have problems — fix them in the file or import the rest",
+  "@wbErrors": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "wbRow": "Row {row}: {problem}",
+  "@wbRow": {
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "problem": {
+        "type": "String"
+      }
+    }
+  },
+  "wbImportN": "Import {n} items",
+  "@wbImportN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "wbDone": "Imported {n} items",
+  "@wbDone": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "wbNothing": "Nothing new to import",
+  "wbFailed": "Import failed, nothing was saved: {msg}",
+  "@wbFailed": {
+    "placeholders": {
+      "msg": {
+        "type": "String"
+      }
+    }
+  },
+  "wbExport": "Export my data (Full layout)",
+  "wbSheet_accounts": "Accounts",
+  "wbSheet_categories": "Categories",
+  "wbSheet_transactions": "Transactions",
+  "wbSheet_transfers": "Transfers",
+  "wbSheet_platforms": "Platforms",
+  "wbSheet_assets": "Assets",
+  "wbSheet_people": "People",
+  "wbSheet_trades": "Trades",
+  "wbSheet_prices": "Prices",
+  "wbSheet_rates": "FX rates",
+  "wbErrMissingColumn": "required column \"{col}\" is missing",
+  "@wbErrMissingColumn": {
+    "placeholders": {
+      "col": {
+        "type": "String"
+      }
+    }
+  },
+  "wbErrDate": "date not understood",
+  "wbErrAmount": "amount must be a positive number",
+  "wbErrType": "type must be income, expense or transfer",
+  "wbErrUnknown": "\"{name}\" not found — add it in its tab or in Kaka first",
+  "@wbErrUnknown": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "wbErrCurrency": "currency not understood",
+  "wbErrCurrencyMismatch": "currency differs from the account currency",
+  "wbErrSameAccount": "from and to are the same account",
+  "wbErrQuantity": "quantity must be a positive number",
+  "wbErrTotal": "total amount is required",
+  "wbErrKind": "kind not understood (buy, sell, opening, gift in, gift out, income, adjust in/out)",
+  "wbErrRate": "rate must be a positive number (not for the base currency)",
+  "wbErrDirection": "direction must be \"they owe me\" or \"I owe\"",
+  "wbErrRequired": "a required cell is empty",
+  "wbErrOther": "invalid value"
 }

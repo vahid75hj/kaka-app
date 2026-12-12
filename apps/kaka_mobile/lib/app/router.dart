@@ -11,6 +11,7 @@ import '../features/fx/rates_screen.dart';
 import '../features/report/report_screen.dart';
 import '../features/budgets/budgets_screen.dart';
 import '../features/import/import_screen.dart';
+import '../features/import/workbook_import_screen.dart';
 import '../features/recurring/recurring_screen.dart';
 import '../features/sms/learn_bank_screen.dart';
 import '../features/accounts/accounts_screen.dart';
@@ -42,6 +43,7 @@ abstract final class Routes {
   static const report = '/report';
   static const budgets = '/budgets';
   static const importCsv = '/import';
+  static const importWorkbook = '/import/workbook';
   static const recurring = '/recurring';
   static const filteredTransactions = '/transactions-filtered';
   static const learnBank = '/sms/learn';
@@ -98,6 +100,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: Routes.report, builder: (_, _) => const ReportScreen()),
       GoRoute(path: Routes.budgets, builder: (_, _) => const BudgetsScreen()),
       GoRoute(path: Routes.importCsv, builder: (_, _) => const ImportScreen()),
+      GoRoute(path: Routes.importWorkbook, builder: (_, _) => const WorkbookImportScreen()),
       GoRoute(
         path: Routes.filteredTransactions,
         builder: (_, state) => TransactionsScreen(initialQuery: state.extra as TransactionQuery?),
